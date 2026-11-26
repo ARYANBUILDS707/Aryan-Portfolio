@@ -1,0 +1,123 @@
+import AxeBuilder from "@axe-core/playwright";
+import { expect, test } from "@playwright/test";
+
+/** M1 layout shell: navigation, mobile menu, links, accessibility. */
+
+const NAV = [
+  { label: "Home", path: "/" },
+  { label: "About", path: "/about" },
+  { label: "Projects", path: "/projects" },
+  { label: "Experience", path: "/experience" },
+  { label: "Achievements", path: "/achievements" },
+  { label: "Contact", path: "/contact" },
+] as const;
+
+for (const { path } of NAV) {
+  test(`${path} has one h1 and no WCAG A/AA axe violations`, async ({
+    page,
+  }) => {
+    const response = await page.goto(path);
+    expect(response?.status()).toBe(200);
+    await expect(page.locator("h1")).toHaveCount(1);
+    const results = await new AxeBuilder({ page })
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
+      .analyze();
+    expect(results.violations).toEqual([]);
+  });
+}
+
+test("no placeholder or empty links on any route", async ({ page }) => {
+  for (const { path } of NAV) {
+    await page.goto(path);
+    const hrefs = await page
+      .locator("a")
+      .evaluateAll((as) => as.map((a) => a.getAttribute("href")));
+    for (const href of hrefs) {
+      expect(href, `bad href on ${path}`).toBeTruthy();
+      expect(href).not.toBe("#");
+      expect(href).not.toContain("example.com");
+    }
+  }
+});
+
+test("external links open safely in a new tab", async ({ page }) => {
+  await page.goto("/");
+  const external = page.locator('a[target="_blank"]');
+  const count = await external.count();
+  expect(count).toBeGreaterThan(0);
+  for (let i = 0; i < count; i++) {
+    await expect(external.nth(i)).toHaveAttribute("rel", /noopener/);
+  }
+});
+
+test("skip link is the first focusable element and targets main", async ({
+  page,
+}) => {
+  await page.goto("/");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to content" });
+  await expect(skip).toBeFocused();
+  await expect(skip).toHaveAttribute("href", "#main");
+});
+
+test.describe("desktop navigation", () => {
+  test.skip(({ isMobile }) => isMobile, "desktop only");
+
+  test("every nav item reaches its page and is marked current", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const nav = page.getByRole("navigation", { name: "Primary" });
+    for (const { label, path } of NAV) {
+      await nav.getByRole("link", { name: label, exact: true }).click();
+      await expect(page).toHaveURL(path);
+      await expect(
+        nav.getByRole("link", { name: label, exact: true }),
+      ).toHaveAttribute("aria-current", "page");
+      await expect(nav.locator('[aria-current="page"]')).toHaveCount(1);
+    }
+  });
+
+  test("Let's Build CTA goes to contact", async ({ page }) => {
+    await page.goto("/");
+    await page
+      .getByRole("banner")
+      .getByRole("link", { name: "Let’s Build" })
+      .click();
+    await expect(page).toHaveURL("/contact");
+  });
+});
+
+test.describe("mobile navigation", () => {
+  test.skip(({ isMobile }) => !isMobile, "mobile only");
+
+  test("menu opens, is keyboard operable and closes with Escape", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    const toggle = page.getByRole("button", { name: "Open menu" });
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+
+    await toggle.click();
+    const dialog = page.getByRole("dialog", { name: "Site menu" });
+    await expect(dialog).toBeVisible();
+    await expect(toggle).toHaveAttribute("aria-expanded", "true");
+    await expect(
+      dialog.getByRole("link", { name: "Home", exact: true }),
+    ).toHaveAttribute("aria-current", "page");
+
+    await page.keyboard.press("Escape");
+    await expect(dialog).toBeHidden();
+    await expect(toggle).toBeFocused();
+    await expect(toggle).toHaveAttribute("aria-expanded", "false");
+  });
+
+  test("choosing a link navigates and closes the menu", async ({ page }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const dialog = page.getByRole("dialog", { name: "Site menu" });
+    await dialog.getByRole("link", { name: "Achievements" }).click();
+    await expect(page).toHaveURL("/achievements");
+    await expect(dialog).toBeHidden();
+  });
+});

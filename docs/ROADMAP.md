@@ -6,7 +6,7 @@ Build one milestone at a time. A milestone is **done** only when its acceptance 
 | --- | ------------------------------------------------- | --------------------------------------------- | --------------------- |
 | M-1 | Project foundation and documentation              | —                                             | ✅ Done (26 Nov 2026) |
 | M0  | Scaffold and tooling                              | M-1                                           | ✅ Done (26 Nov 2026) |
-| M1  | Design tokens, fonts, layout shell                | M0, reference mockups                         |                       |
+| M1  | Design tokens, fonts, layout shell                | M0, reference mockups                         | ✅ Done (26 Nov 2026) |
 | M2  | Home                                              | M1, home art, resume PDF                      |                       |
 | M3  | About                                             | M1, tech-stack list, about art                |                       |
 | M4  | Projects                                          | M1, approved project content, 3 illustrations |                       |
@@ -30,18 +30,21 @@ Completed 26 Nov 2026:
 
 **Left for the owner:** delete the redundant parent-folder `package.json`, `package-lock.json` and `node_modules` (ARCHITECTURE.md §3).
 
-## M1 — Design tokens, fonts, layout shell
+## M1 — Design tokens, fonts, layout shell ✅
 
-- `tokens.css` (`@theme`) with colours, fonts, radii, shadows and keyframes. A `.pixelated` utility and a reduced-motion base layer.
-- `next/font` setup for the chosen pixel and body fonts.
-- `SiteFrame`, `SiteHeader` (brand, nav, Let's Build), `MobileMenu`, `SiteFooter`, `SkipLink`, `PixelButton`, `PixelHeading`, `SocialLinks`, `BrandMark`, `SceneLayer`.
-- `content/site.ts` with nav and social links.
-- Empty route stubs for all six pages, each with only its `h1`, so navigation can be tested.
-- **Accept:** TR-1, TR-2, TR-4 pass. The header matches the mockup at 390, 1024 and 1440 widths.
+Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
+
+- `styles/tokens.css`: the brief palette plus the reference-measured palette, and fluid frame and nav metrics.
+- Fonts: Press Start 2P (display) and Lexend (UI), both OFL, through `next/font`.
+- Components: `SiteFrame`, `SiteHeader`, `NavLinks`, `MobileMenu` (native dialog), `SkipLink`, `BrandMark`, `PixelButton`, `PixelHeading`, `PixelDivider`, `SocialLinks`, `PageStub`.
+- `content/site.ts` holds the brand, nav, CTA and social links.
+- Route stubs for all six pages, so no nav link 404s. Home shows the hero **text column only**, to validate the typography. The scene waits for artwork.
+- Tests: `tests/e2e/layout.spec.ts` covers axe on all six routes, nav and `aria-current`, the CTA, the mobile menu (keyboard and Esc), the skip link, external-link safety and the placeholder-link check.
+- Screenshots: `docs/screenshots/m1/`.
 
 ## M2 — Home
 
-- Hero text column, CTAs and socials. Castle island, avatar, clouds and mountains as layers. Idle float animations with CSS.
+- Hero text column (done in M1), plus the View Resume button once the PDF exists. Castle island, avatar, clouds and mountains as layers. Idle float animations with CSS.
 - **Accept:** FR-HOME-1–3, LCP image prioritised, no CLS from art, visual check against the mockup.
 
 ## M3 — About

@@ -24,8 +24,9 @@ Home · About · Projects · Experience · Achievements · Contact. Header CTA: 
 
 ## Home ✅
 
-- Name: **Aryan Singh**
-- Role: **Full-Stack Developer**
+- Eyebrow ✅: **Hello, I'm** (shown in the approved Home reference)
+- Name: **Aryan Singh** (rendered uppercase as ARYAN SINGH)
+- Role: **Full-Stack Developer** (rendered uppercase)
 - Tagline: **Turning ideas into things that actually work.**
 - Primary CTA: **View Resume** → ❓ resume PDF not supplied (see "Missing content")
 - Secondary CTA: **Explore My World** → `/about`

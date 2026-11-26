@@ -1,30 +1,38 @@
-import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import type { Metadata, Viewport } from "next";
+import { SiteFrame } from "@/components/layout/SiteFrame";
+import { SiteHeader } from "@/components/layout/SiteHeader";
+import { SkipLink } from "@/components/layout/SkipLink";
+import { site } from "@/content/site";
+import { pixelFont, sansFont } from "@/lib/fonts";
 import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const defaultTitle = `${site.name} — ${site.role}`;
 
 export const metadata: Metadata = {
-  title: "Aryan Singh — Full-Stack Developer",
-  description:
-    "Aryan Singh is a full-stack developer turning ideas into things that actually work.",
+  title: { default: defaultTitle, template: `%s · ${defaultTitle}` },
+  description: site.description,
+};
+
+export const viewport: Viewport = {
+  themeColor: "#0261be",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <body className="min-h-full flex flex-col">{children}</body>
+    <html lang="en" className={`${pixelFont.variable} ${sansFont.variable}`}>
+      <body>
+        <SkipLink />
+        <SiteFrame>
+          <SiteHeader />
+          <main
+            id="main"
+            tabIndex={-1}
+            className="flex flex-1 flex-col outline-none"
+          >
+            {children}
+          </main>
+        </SiteFrame>
+      </body>
     </html>
   );
 }

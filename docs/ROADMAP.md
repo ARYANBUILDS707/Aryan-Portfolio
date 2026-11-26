@@ -44,8 +44,12 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 
 ## M2 — Home
 
-- Hero text column (done in M1), plus the View Resume button once the PDF exists. Castle island, avatar, clouds and mountains as layers. Idle float animations with CSS.
-- **Accept:** FR-HOME-1–3, LCP image prioritised, no CLS from art, visual check against the mockup.
+**Ready for artwork** (prep done 26 Nov 2026): asset folders exist, the ASSETS.md §2a spec is final, the CTA row is sized for both buttons, and `npm run screenshots` captures production-build review shots.
+
+- On arrival: add `home-scene.png` (desktop) and `home-scene-mobile.png` as `next/image` (`priority`, `fill`, `sizes="100vw"`, `object-fit: cover`, right-centre anchor) inside the frame, behind the header and hero (`alt=""`, decorative).
+- Optional ambient layers (clouds, small islands, petals, shimmer) use CSS keyframes and are disabled under reduced motion.
+- Add **View Resume** once `public/resume/aryan-singh-resume.pdf` exists (set `resumeHref` in `content/site.ts`).
+- **Accept:** FR-HOME-1–3, no CLS from the art, LCP < 2.5s, text contrast over the art, and a production screenshot comparison against the reference at 1672×941.
 
 ## M3 — About
 

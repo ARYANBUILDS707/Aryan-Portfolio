@@ -65,8 +65,9 @@ npm run format      # Prettier write
 npm run build       # production build
 npm run test:e2e    # Playwright (Chromium desktop + mobile, axe)
 npm run verify      # all of the above, in order
+npm run screenshots # production build → docs/screenshots/latest/ (visual review)
 ```
 
-Before saying a change is done, run `npm run verify` and report the actual results.
+Before saying a change is done, run `npm run verify` and report the actual results. Visual review screenshots always come from the production build (`npm run screenshots`), never `next dev`.
 
 Next.js 16.4 differs from older versions. Check `node_modules/next/dist/docs/` before using an API (see `AGENTS.md`).

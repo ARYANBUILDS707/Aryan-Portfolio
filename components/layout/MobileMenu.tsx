@@ -62,7 +62,7 @@ export function MobileMenu() {
         }}
         className="mobile-menu m-0 ml-auto h-dvh max-h-none w-full max-w-sm bg-transparent p-[var(--frame-gutter-top)] text-cream backdrop:bg-ink/60 xl:hidden"
       >
-        <div className="mobile-menu__panel flex h-full flex-col gap-8 overflow-y-auto rounded-[var(--frame-radius)] border-[3px] border-frame-line p-5">
+        <div className="mobile-menu__panel flex h-full flex-col gap-8 overflow-y-auto rounded-[var(--frame-radius)] border-[length:var(--frame-border)] border-frame-line p-5">
           <div className="flex items-center justify-between gap-4">
             <BrandMark compact />
             <button type="button" className="pixel-press" onClick={closeMenu}>

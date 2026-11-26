@@ -44,7 +44,12 @@ export function HeroIntro() {
         {site.tagline}
       </p>
 
-      <div className="mt-[clamp(18px,1.8vw,30px)] max-w-none! flex flex-wrap gap-[clamp(14px,1.8vw,30px)]">
+      {/*
+       * CTA row sized for BOTH buttons (ref: 298 + 30 + 345 = 673px at 1672,
+       * x 152→826). One row from sm up; stacks only on narrow phones. The
+       * scene artwork must keep this band clear (docs/ASSETS.md §2a).
+       */}
+      <div className="mt-[clamp(18px,1.8vw,30px)] flex max-w-none! flex-wrap gap-[clamp(14px,1.8vw,30px)] sm:flex-nowrap">
         {site.resumeHref ? (
           <PixelButton
             href={site.resumeHref}

@@ -35,16 +35,17 @@ npm install
 npm run dev            # http://localhost:3000
 ```
 
-| Script                            | What it does                                                                       |
-| --------------------------------- | ---------------------------------------------------------------------------------- |
-| `npm run dev`                     | Start the dev server                                                               |
-| `npm run build`                   | Production build (static)                                                          |
-| `npm run start`                   | Serve the production build                                                         |
-| `npm run lint`                    | ESLint                                                                             |
-| `npm run typecheck`               | `tsc --noEmit`                                                                     |
-| `npm run format` / `format:check` | Prettier                                                                           |
-| `npm run test:e2e`                | Playwright: builds, starts on port 3100, runs Chromium desktop and mobile with axe |
-| `npm run verify`                  | `format:check`, `lint`, `typecheck`, `build` and `test:e2e`, in order              |
+| Script                            | What it does                                                                                                                                  |
+| --------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run dev`                     | Start the dev server                                                                                                                          |
+| `npm run build`                   | Production build (static)                                                                                                                     |
+| `npm run start`                   | Serve the production build                                                                                                                    |
+| `npm run lint`                    | ESLint                                                                                                                                        |
+| `npm run typecheck`               | `tsc --noEmit`                                                                                                                                |
+| `npm run format` / `format:check` | Prettier                                                                                                                                      |
+| `npm run test:e2e`                | Playwright: builds, starts on port 3100, runs Chromium desktop and mobile with axe                                                            |
+| `npm run verify`                  | `format:check`, `lint`, `typecheck`, `build` and `test:e2e`, in order                                                                         |
+| `npm run screenshots`             | Production build, then review screenshots at 1672/1440/1280/1024/390 into `docs/screenshots/latest/` (`SHOT_LABEL=name` to change the folder) |
 
 ## Development workflow
 

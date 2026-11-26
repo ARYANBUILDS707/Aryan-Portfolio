@@ -47,6 +47,13 @@
     font-family: var(--font-pixel);
     color: var(--color-cream);
     line-height: 1;
+    /*
+     * Faux-bold: a stroke in the fill colour widens every glyph pixel by
+     * 1px per side at 88px (0.0227em), matching the reference's heavier
+     * strokes while keeping edges on whole pixels (88px = 11px glyph pixels).
+     * Same colour as the fill, so paint-order support is irrelevant.
+     */
+    -webkit-text-stroke: 0.0227em var(--color-cream);
     --o: 0.025em; /* outline */
     --ink: var(--color-ink);
     --g: var(--color-extrude);
@@ -209,11 +216,10 @@
     overflow: clip;
     border: var(--frame-border) solid var(--color-frame-line);
     border-radius: var(--frame-radius);
+    /* Reference: a thin bright line with ~1px of soft falloff, no halo. */
     box-shadow:
-      0 0 0 1px color-mix(in srgb, var(--color-frame-line) 35%, transparent),
-      0 0 18px color-mix(in srgb, var(--color-frame-line) 45%, transparent),
-      inset 0 0 14px
-        color-mix(in srgb, var(--color-frame-line) 22%, transparent);
+      0 0 0 1px color-mix(in srgb, var(--color-frame-line) 18%, transparent),
+      0 0 5px color-mix(in srgb, var(--color-frame-line) 20%, transparent);
     background-color: var(--color-scene-mid);
     background-image:
       radial-gradient(
@@ -238,8 +244,8 @@
       var(--color-scene-top) 0%,
       var(--color-scene-mid) 100%
     );
-    box-shadow: 0 0 18px
-      color-mix(in srgb, var(--color-frame-line) 45%, transparent);
+    box-shadow: 0 0 5px
+      color-mix(in srgb, var(--color-frame-line) 20%, transparent);
   }
 }
 

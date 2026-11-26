@@ -25,7 +25,7 @@
   --color-scene-low: #015caf; /* ref: frame interior, lower */
   --color-scene-glow: #0a6fc4; /* ref: light bloom behind the sun */
   --color-gutter: #0261be; /* ref: outside the frame */
-  --color-frame-line: #9befff; /* ref: frame border */
+  --color-frame-line: #92e9fd; /* ref: frame border core */
 
   /* Typography */
   --font-pixel: var(--font-press-start), ui-monospace, monospace;
@@ -44,7 +44,7 @@
   --frame-gutter-top: clamp(8px, 1.2vw, 20px);
   --frame-gutter-bottom: clamp(8px, 1.75vw, 29px);
   --frame-radius: clamp(18px, 2.65vw, 44px);
-  --frame-border: 3px;
+  --frame-border: 2px; /* ref: ~2px bright core + 1px antialiased falloff */
   --frame-pad-x: clamp(16px, 3.65vw, 61px);
 
   --header-pad-top: clamp(12px, 1.55vw, 26px);

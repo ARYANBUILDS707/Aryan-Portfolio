@@ -21,7 +21,7 @@ interface PixelButtonProps {
 
 const sizeClasses: Record<Size, string> = {
   md: "h-[clamp(44px,3.65vw,61px)] px-[clamp(16px,1.9vw,32px)] text-[clamp(15px,1.32vw,22px)] gap-[clamp(8px,0.84vw,14px)]",
-  lg: "h-[clamp(48px,4.2vw,70px)] px-[clamp(18px,2.1vw,36px)] text-[clamp(16px,1.4vw,23px)] gap-[clamp(10px,1vw,16px)]",
+  lg: "h-[clamp(48px,4.2vw,70px)] px-[clamp(16px,1.9vw,32px)] text-[clamp(16px,1.4vw,23px)] gap-[clamp(10px,1vw,16px)]",
 };
 
 /**

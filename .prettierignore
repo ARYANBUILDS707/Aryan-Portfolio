@@ -1,0 +1,12 @@
+node_modules
+.next
+out
+build
+coverage
+test-results
+playwright-report
+blob-report
+package-lock.json
+next-env.d.ts
+# Managed by `next dev`; leave its formatting to Next.js.
+AGENTS.md

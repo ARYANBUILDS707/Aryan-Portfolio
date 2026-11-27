@@ -9,8 +9,8 @@ Build one milestone at a time. A milestone is **done** only when its acceptance 
 | M1  | Design tokens, fonts, layout shell                | M0, reference mockups                         | ✅ Done (26 Nov 2026) |
 | M2  | Home                                              | M1, home art, resume PDF                      | ✅ Done (27 Nov 2026) |
 | M3  | About                                             | M1, tech-stack list, about art                | ✅ Done (27 Nov 2026) |
-| M4  | Projects                                          | M1, approved project content, 3 illustrations | 🟡 Awaiting review    |
-| M5  | Experience and Achievements                       | M1, experience/trophy art                     |                       |
+| M4  | Projects                                          | M1, approved project content, 3 illustrations | ✅ Done (27 Nov 2026) |
+| M5  | Experience (Achievements follows separately)      | M1, experience art                            | 🟡 Awaiting review    |
 | M6  | Contact                                           | M1, portal art                                |                       |
 | M7  | Motion polish                                     | M2–M6                                         |                       |
 | M8  | QA: accessibility, performance, SEO, cross-device | M7                                            |                       |
@@ -67,7 +67,7 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - **Accept:** FR-ABT-1–2, logical tab and reading order, no rigid single-row layout, and Aryan's visual approval.
 - ✅ **Architecture revision — continuous scrolling page** (27 Nov 2026, Aryan's decision): Home and About are blocks of one root page (`/#home`, `/#about`) under one sticky header and one frame; active section tracked while scrolling; `/about` → 308 → `/#about`; smooth anchor scrolling with reduced-motion support. Tests in `tests/e2e/scroll.spec.ts` (+ updated home/about/layout specs); screenshots in `docs/screenshots/m3-scroll-layout/`. See ARCHITECTURE.md AD-1 and §2b.
 
-## M4 — Projects and details 🟡 Implemented, awaiting review (27 Nov 2026)
+## M4 — Projects and details ✅ Done (accepted and committed by Aryan, 27 Nov 2026)
 
 - ✅ `#projects` section after About (`PortfolioSection` + `SectionSeam`); Projects nav → `/#projects`; `/projects` → 308 → `/#projects`; placeholder route removed.
 - ✅ Heading group and three independent cards matching `references/03-projects.png`; one row from xl, two columns on tablets, one on phones.
@@ -79,10 +79,20 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - The same section recipe applies to M5 (Experience, Achievements) and M6 (Contact; the Let's Build CTA then targets `/#contact`).
 - **Accept:** FR-PRJ-1–4, TR-3 (no placeholder links), every claim traceable to CONTENT.md, and Aryan's visual approval.
 
-## M5 — Experience and Achievements
+## M5 — Experience 🟡 Implemented, awaiting review (28 Nov 2026)
 
-- Timeline entries. A single featured achievement.
-- **Accept:** FR-EXP-1, FR-ACH-1. No fourth-place content anywhere.
+- ✅ `#experience` block after Projects (`PortfolioSection` + `SectionSeam`); Experience nav → `/#experience`; `/experience` → 308 → `/#experience`; placeholder route removed.
+- ✅ **Decision (Aryan, 28 Nov 2026): only the Dhyana internship is shown**; the Social Media Head / THE BIG O / Tech Habba content is not on the site. One card, composition rebalanced (scene left, card right on desktop; card then scene on tablet portrait and phones).
+- ✅ Original Dhyana logo on a neutral backing inside the grass tile; approved copy and five tags in `content/experience.ts`. Components: `ExperienceSection`, `InternshipCard`, `ExperienceScene`, `ExperienceTag`.
+- ✅ Environment: Projects' landscape dissolves at its bottom; the lantern scene is masked into the shared sky; a `wide` landscape variant on desktop. The fixed `--sky-span` holds: Home, About and Projects are pixel-identical to the approved M4 screenshots (apart from the intended fade at the bottom of the Projects landscape).
+- ✅ Tests: `tests/e2e/experience.spec.ts`, Projects→Experience seam in `transition.spec.ts`; screenshots in `docs/screenshots/m5-experience/`.
+- ✅ **Refinement (28 Nov 2026):** View Certificate button (approved, unmodified PDF in `public/certificates/`, new tab, ≥44px) under the tags; the logo is now a transparent derivative set into the stone face with a soft local glow instead of a white box. Tests extended (certificate link, PDF status/type, new tab, logo asset, no backing box); screenshots in `docs/screenshots/m5-experience-refined/`.
+- **Accept:** FR-EXP-1–3, FR-NAV-6, and Aryan's visual approval.
+
+## M5b — Achievements
+
+- A single featured achievement.
+- **Accept:** FR-ACH-1. No fourth-place content anywhere.
 
 ## M6 — Contact
 

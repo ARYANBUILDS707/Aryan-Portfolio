@@ -11,6 +11,11 @@ interface LandscapeFooterProps {
   fadeBottom?: boolean;
   /** Mirror horizontally, so a second use on the page is not a repeat. */
   mirror?: boolean;
+  /**
+   * Wider, right-anchored crop (the central mountain slides left, under a
+   * section's own foreground art), for a third use on the page.
+   */
+  wide?: boolean;
   className?: string;
 }
 
@@ -27,6 +32,7 @@ interface LandscapeFooterProps {
 export function LandscapeFooter({
   fadeBottom = false,
   mirror = false,
+  wide = false,
   className,
 }: LandscapeFooterProps) {
   return (
@@ -36,6 +42,7 @@ export function LandscapeFooter({
         "landscape-footer pointer-events-none absolute inset-x-0 bottom-0 z-0",
         fadeBottom && "landscape-footer--fade-bottom",
         mirror && "landscape-footer--mirror",
+        wide && "landscape-footer--wide",
         className,
       )}
     >

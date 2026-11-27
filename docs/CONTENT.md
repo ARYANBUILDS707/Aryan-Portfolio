@@ -98,20 +98,29 @@ Not needed for M4: details open in an on-page dialog (ARCHITECTURE.md §2b). `/p
 
 A full Projects UI mockup that arrived as `public/images/projects/image.png` (headings, cards and buttons baked into the image) was never production artwork or referenced by the site. **Removed at Aryan's request (27 Nov 2026).** The approved reference remains `docs/references/03-projects.png`.
 
-## Experience
+## Experience ✅ (approved by Aryan for M5, 28 Nov 2026)
 
-### Full-Stack Developer Intern ✅
+Rendered from `content/experience.ts`. **Decision (Aryan, 28 Nov 2026): the website shows only the Dhyana internship.** The Social Media Head role (THE BIG O, Tech Habba 2026) is not shown anywhere on the site; it stays recorded below for reference only. The resume PDF is unchanged and may still mention it.
+
+- Eyebrow: **EXPERIENCE**
+- Heading: **My Journey So Far** (mixed case, not uppercased)
+- Subtitle: **Building real products, learning through experience.**
+
+### Full-Stack Developer Intern ✅ (shown)
 
 - Organisation: **Dhyana Arc Creation LLP**
-- Dates: **July – September 2026**
-- Work: **Dhyana Stays, Discovery Search, AI Trip Planner, backend APIs and database integration.**
-- ❓ Optional: a one-line summary, the tech used, company URL and logo (with permission).
+- Dates: **July – September 2026**, displayed as **Jul 2026 – Sep 2026** (`<time datetime="2026-07">` / `"2026-09"`)
+- Tags (in this order, each with a Lucide icon): **Dhyana Stays** (BedDouble), **Discovery Search** (Search), **AI Trip Planner** (Sparkles), **Backend APIs** (Code), **Database Integration** (Database)
+- Logo: the original Dhyana Arc logo supplied by Aryan, not the AI-recreated mark in the reference, shown as a transparent-background derivative (`dhyana-logo-transparent.png`, ASSETS.md). It is decorative (`alt=""`) because the company name is in the text next to it.
+- Certificate ✅: **View Certificate** button → `/certificates/dhyana-certificate.pdf` (new tab). Accessible name: "View Certificate: Dhyana Arc Creation LLP internship certificate (PDF) (opens in a new tab)". **Public distribution approved by Aryan on 28 Nov 2026**, including the company representative's name, phone number and email on page 2 and the institute name on page 1. The PDF is published as supplied (unmodified). As with the resume, facts in the PDF (e.g. the exact 19 July – 20 September 2026 dates) are not website copy unless approved here.
+- ❓ Optional, not rendered: a one-line summary, the tech used, a company URL.
 
-### Leadership — Social Media Head ✅
+### Leadership — Social Media Head (not shown on the website)
 
-- Organisation: **THE BIG O (Coding Club)**
-- Context: **Tech Habba 2026**
-- Dates: **do not show exact dates** (none supplied; do not invent them). "Tech Habba 2026" is the only time reference.
+- Organisation: THE BIG O (Coding Club)
+- Context: Tech Habba 2026
+- Dates: none supplied; do not invent them.
+- **Not rendered** (Aryan's M5 decision above). Do not add it back without a new decision.
 
 ## Achievements ✅
 
@@ -135,7 +144,7 @@ No other achievement appears on the website (no fourth-place entries).
 
 ## Copy in the page references ⏳
 
-The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-achievements.png`) show eyebrows, headings, subtitles, project blurbs and experience tags that are **not yet in this file** (About is done: its copy above was approved in M3) (for example "Things I've Built", "My Journey So Far", "Quest Completed"). Each page's milestone transcribes that copy here for Aryan's approval before it is rendered.
+The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-achievements.png`) show eyebrows, headings, subtitles, project blurbs and experience tags that are **not yet in this file** (About, Projects and Experience are done: their copy above was approved in M3, M4 and M5) (for example "Things I've Built", "My Journey So Far", "Quest Completed"). Each page's milestone transcribes that copy here for Aryan's approval before it is rendered.
 
 ## Contact ✅
 

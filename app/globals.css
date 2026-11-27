@@ -344,12 +344,13 @@
     );
   }
   /*
-   * Desktop: About and Projects are each viewport-sized below the sticky
-   * header, so an anchor jump shows the whole composition (M3, M4).
+   * Desktop: About, Projects and Experience are each viewport-sized below
+   * the sticky header, so an anchor jump shows the whole composition.
    */
   @media (width >= 1024px) {
     .about-section,
-    .projects-section {
+    .projects-section,
+    .experience-section {
       display: flex;
       flex-direction: column;
       min-height: calc(100svh - var(--header-h));
@@ -471,6 +472,15 @@
   /* A second landscape on the page is mirrored so it never reads as a repeat. */
   .landscape-footer--mirror img {
     transform: scaleX(-1);
+  }
+  /*
+   * A third landscape uses a wider, right-anchored crop: 135% wide from the
+   * bottom-right corner, so the central mountain slides left (behind
+   * Experience's cliff) and the framing differs from About's and Projects'.
+   */
+  .landscape-footer--wide img {
+    transform: scale(1.35);
+    transform-origin: 100% 100%;
   }
 
   /*
@@ -600,6 +610,135 @@
     font-size: 14px;
     font-weight: 600;
     line-height: 1.3;
+  }
+
+  /*
+   * Experience (ref 04-experience.png, one internship card). The card is the
+   * shared notched `.pixel-box` shape at a larger step: a thin sky-blue line
+   * and a deep-blue body; its soft shadow sits on the slot (clip-path would
+   * cut a box-shadow). Width: 820u from lg (min 300px), never stretched to
+   * fill the room the old second card used; up to 640px on tablets and
+   * phones.
+   */
+  .experience-card-slot {
+    margin-inline: auto;
+    width: min(100%, 640px);
+    filter: drop-shadow(
+      0 max(6px, calc(var(--u) * 10)) max(12px, calc(var(--u) * 22))
+        color-mix(in srgb, var(--color-ink) 45%, transparent)
+    );
+  }
+  @media (width >= 1024px) {
+    .experience-card-slot {
+      width: min(100%, max(300px, calc(var(--u) * 820)));
+    }
+  }
+  /* Tablet landscape: right-align the card so the lantern scene keeps room. */
+  @media (1024px <= width < 1280px) {
+    .experience-card-slot {
+      margin-right: 0;
+    }
+  }
+  .experience-card {
+    --s: max(4px, calc(var(--u) * 6));
+    --line: 2px;
+    --box-outline: var(--color-frame-line);
+    --box-fill: color-mix(
+      in srgb,
+      var(--color-panel) 82%,
+      var(--color-scene-mid)
+    );
+  }
+  .experience-card__body {
+    padding: max(20px, calc(var(--u) * 36)) max(18px, calc(var(--u) * 40));
+  }
+  .experience-period,
+  .experience-tag {
+    border: 2px solid color-mix(in srgb, var(--color-cream) 60%, transparent);
+    border-radius: max(10px, calc(var(--u) * 14));
+    padding: max(7px, calc(var(--u) * 9)) max(12px, calc(var(--u) * 20));
+  }
+  .experience-tile__art {
+    filter: drop-shadow(
+      0 max(3px, calc(var(--u) * 6)) max(2px, calc(var(--u) * 4))
+        color-mix(in srgb, var(--color-ink) 55%, transparent)
+    );
+  }
+  /*
+   * The original Dhyana logo (200×200, its mark ~68×83px centred at
+   * 102,96 on white) on its own white backing, softly rounded. The file's
+   * white margin is cropped by scaling inside the clipped square around the
+   * mark's centre, so the mark fills the backing; the file, its colours and
+   * its proportions are untouched (uniform scale).
+   */
+  /*
+   * Dhyana emblem set into the tile's stone face: the transparent derivative
+   * of the original logo (no backing box), centred, ~94% of the face height.
+   * The navy figure and green wordmark are dark on dark stone, so a soft
+   * elliptical glow (lantern-like, fading to nothing, no edge) lights the
+   * stone behind it, and a faint cream rim lifts its outline.
+   */
+  .experience-logo {
+    display: grid;
+    place-items: center;
+    isolation: isolate;
+  }
+  .experience-logo::before {
+    content: "";
+    position: absolute;
+    inset: -4% 2%;
+    z-index: -1;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in oklab, var(--color-cream) 78%, transparent) 0%,
+      color-mix(in oklab, var(--color-cream) 46%, transparent) 55%,
+      transparent 100%
+    );
+  }
+  .experience-logo__img {
+    width: auto;
+    height: 94%;
+    filter: drop-shadow(
+      0 0 1px color-mix(in oklab, var(--color-cream) 70%, transparent)
+    );
+  }
+
+  /*
+   * Experience scene: no rectangular edges. Below lg it follows the card at
+   * full width and its sky dissolves at the top (it closes the page, so its
+   * forest meets the frame's rounded bottom). From lg it stands bottom-left
+   * at the section's full height; its sky dissolves at the top and its own
+   * mountains and forest dissolve to the right (the shared landscape is the
+   * ground there), leaving lantern, avatar and cliff.
+   */
+  .experience-scene {
+    position: relative;
+    margin-top: max(-80px, -16vw);
+    pointer-events: none;
+  }
+  .experience-scene__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mask-image: linear-gradient(180deg, transparent 0%, black 34%);
+  }
+  @media (width >= 1024px) {
+    .experience-scene {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      z-index: 1;
+      height: 100%;
+      margin: 0;
+    }
+    .experience-scene__img {
+      width: auto;
+      height: 100%;
+      mask-image:
+        linear-gradient(180deg, transparent 0%, black 32%),
+        linear-gradient(90deg, black 36%, transparent 58%);
+      mask-composite: intersect;
+    }
   }
 
   /* Open sky between two portfolio sections (SectionSeam). */

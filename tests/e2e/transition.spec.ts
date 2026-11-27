@@ -23,6 +23,8 @@ const SEAMS: readonly Seam[] = [
   // third of the fade that the smoothness check reads, and a wide band
   // averages out single pixel-art features (a flower, a trunk).
   { from: "about", to: "projects", column: [0.05, 0.9] },
+  // Projects' landscape below the cards, same reasoning.
+  { from: "projects", to: "experience", column: [0.05, 0.9] },
 ];
 
 interface SeamProfile {
@@ -193,8 +195,9 @@ test("sections are transparent over the one shared page sky", async ({
     ),
   );
   for (const bg of backgrounds) expect(bg).toBe("rgba(0, 0, 0, 0) none");
-  // One seam between each pair of built sections (Home, About, Projects).
-  await expect(page.locator(".section-seam")).toHaveCount(2);
+  // One seam between each pair of built sections (Home, About, Projects,
+  // Experience).
+  await expect(page.locator(".section-seam")).toHaveCount(3);
 
   // The page sky (frame and gutter gradients) has a fixed span, never the
   // document height, so adding a section can't recolour the ones above.

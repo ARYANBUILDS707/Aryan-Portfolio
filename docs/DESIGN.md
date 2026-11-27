@@ -184,7 +184,7 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 - **640–1279:** brand + Let's Build + menu button.
 - **<640:** brand + menu button. Let's Build moves inside the menu.
 - **Sticky** (continuous page, M3 revision): one header for the whole page, `position: sticky` at the top of the viewport inside the frame. At the top of the page it is transparent over Home's sky, exactly as in the reference; once the page scrolls it shows a solid sky panel (`--color-scene-top` at 94%, a faint frame-line edge and a soft shadow) so it stays legible over the sections beneath. Its height is the `--header-h` token (padding + 48px menu button below xl, padding + 61u CTA from xl).
-- Links: Home → `/#home`, About → `/#about`; Projects, Experience, Achievements, Contact keep their routes until those sections are built. The logo goes to `/#home`. The active item follows the section in view.
+- Links: Home → `/#home`, About → `/#about`, Projects → `/#projects`, Experience → `/#experience`; Achievements and Contact keep their routes until those sections are built. The logo goes to `/#home`. The active item follows the section in view.
 
 ### Home `/`
 
@@ -206,7 +206,7 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 
 ### Continuous page (M3 revision, 27 Nov 2026)
 
-- **Order:** Home, About & Tech Stack (built), then Projects, Experience, Achievements, Contact as they are built. All on `/`; see ARCHITECTURE.md §2b.
+- **Order:** Home, About & Tech Stack, Projects, Experience (built), then Achievements and Contact as they are built. All on `/`; see ARCHITECTURE.md §2b.
 - **One frame** around the whole scrolling document (rounded at the very top and bottom), **one sticky header**, sections transparent over **one continuous sky**: the frame's vertical gradient (`scene-top → scene-mid → scene-low`) spans the whole page and the sun bloom stays in the first viewport. No per-section boxes or repeated frames.
 - **Environmental blending (reusable; M3 refinement, 27 Nov 2026).** The page must read as one world, never as stacked pages. Three rules, used for every section boundary:
   1. **One sky.** Sections and seams are transparent (no backgrounds of their own); only the frame paints the sky. Nothing may fade _to a colour_: decorative art fades _to transparency_, so the shared sky shows through and there is no colour break. **The sky never stretches with the page** (fixed in M4): the frame gradient spans `--sky-span` (desktop: exactly the approved M3 header + Home + seam + About; below lg: 2240px, the measured M3 phone pages) and then holds `scene-low`; the gutter gradient on `<body>` spans the same plus the gutters and holds `gutter-low`. Adding a section can't recolour the ones above (Home and About are pixel-identical to M3 after M4).
@@ -236,13 +236,23 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 - **Details:** View Project opens a native modal `<dialog>` on the page (no route change): name, category, artwork, overview, problem (when documented), "What's built", tech-stack chips, "Status and limits", and the GitHub button. Escape, Close and the backdrop close it; focus returns to View Project. The panel scrolls inside on short screens.
 - **Environment:** About's landscape now dissolves at its bottom too (`LandscapeFooter fadeBottom`), a `SectionSeam` of open sky follows, and Projects has its own copy of the shared landscape **mirrored** (`LandscapeFooter mirror`) behind the lower cards, so the scenery doesn't read as a repeat and no mountain covers content (cards are opaque and above it).
 
+**Experience `#experience` (M5, implemented against `references/04-experience.png`, reduced to one card)**
+
+- **Content decision:** only the Dhyana internship is shown (CONTENT.md, Experience). The reference's second card (leadership) is gone, so the composition is rebalanced around one card instead of leaving its slot empty.
+- **Heading group (centred):** eyebrow EXPERIENCE (Lexend 700, 19u, 0.3em), "My Journey So Far" (`PixelHeading` size `feature`, 44u, mixed case, green extrusion), the subtitle (Lexend, cream), then the `PixelDivider`.
+- **Internship card** (`InternshipCard`, an `<article>` labelled by its role): the notched `.pixel-box` shape (`--s` 6u, 2px frame line, deep-blue fill `panel` 82% toward `scene-mid`), soft drop shadow. Header row: the grass tile (`experience-tile-trimmed.png`, 150u, ≥104px) with the **original Dhyana emblem set into its stone face** (transparent derivative, centred, no backing box, lit by a soft elliptical cream glow that fades to nothing; ASSETS.md); a thin vertical rule; the role (`PixelHeading` size `card`, 30u, ≥20px, mixed case, h3), the company, and the dates in an outlined pill with a calendar icon (`<time>` elements). Below a rule: five outlined tags with Lucide icons, centred and wrapping. Then **View Certificate**, centred under the tags: the lime primary `PixelButton` (size `sm`, 50u / ≥44px) with a document-badge icon and the same up-right arrow as View Resume, opening the PDF in a new tab. It renders only while `certificate` is set in `content/experience.ts`. The card grows to fit it (it still fits one viewport on 16:9 and 16:10 desktops); on phones the header stacks (tile above the text).
+- **Scene** (`ExperienceScene`, decorative, `aria-hidden`): the lantern cliff with the avatar.
+  - **Desktop (lg, 1024px+):** the section is one viewport tall below the header. The scene is absolutely positioned at the bottom-left, full section height, at its own aspect ratio. It is opaque, so CSS masks dissolve it: its top fades in over 32% of its height, and a horizontal mask (solid to 36%, transparent by 58%) dissolves its right side into the sky, intersected (`mask-composite: intersect`), so no rectangle edge shows. The card (≤820u, ≥300px) sits right of the avatar and cliff. From 1280 it is centred in the content width; at 1024–1279 it is right-aligned so it clears the avatar.
+  - **Tablet portrait and phones:** the card (up to 640px, full width on phones) comes first, then the scene in flow under it at full width. It slides up 16vw (≤80px) behind the card's end and fades in over its top 34%.
+- **Landscape:** a third copy of the shared `LandscapeFooter`, `wide` variant (scaled 1.35× from the bottom-right corner) so the right side has rolling ground under the card and it doesn't read as a repeat of Projects; desktop only (below lg the scene fills that role). Projects' landscape now also dissolves at its bottom (`fadeBottom`) into the Projects→Experience `SectionSeam`.
+- **Measured:** `tests/e2e/experience.spec.ts` (copy, one card, logo, tags, layouts at 1920–1024, 768 and phones, redirect, nav, axe) and the Projects→Experience seam in `transition.spec.ts`.
+
 Still unchanged from the brief **[verify against their references]**:
 
-- **Experience:** a timeline / quest log.
 - **Achievements:** the single featured 1st Place.
 - **Contact:** "Let's Build Together", three link buttons and a portal scene. No form.
 
-Experience, Achievements and Contact are still heading-only stubs.
+Achievements and Contact are still heading-only stubs.
 
 ## 7. Content density
 

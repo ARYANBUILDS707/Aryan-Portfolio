@@ -1,6 +1,6 @@
 # Asset Inventory — ARYAN.DEV
 
-> **Status (M2, 27 Nov 2026):** the approved Home reference is [`references/home-desktop.png`](references/home-desktop.png) (canonical; a pixel-identical re-export was removed). Page references for About, Projects, Experience and Achievements arrived on 27 Nov 2026; Contact is still missing. **Desktop artwork delivered and integrated:** `public/images/home/home-scene.png`, **1672×941** (the spec below asks for 3840×2160; higher resolution is deferred, see §2a). **Portrait artwork delivered and integrated** (27 Nov 2026): `public/images/home/home-scene-mobile.png`, **1007×1562** (the spec asked for 1290×2000; used at its native size, not upscaled). No tablet artwork is needed: tablets reuse these two files (§2a). The resume PDF is in place and published. The asset folders are ready (`public/images/home/`, `public/images/shared/`, `public/resume/`). Home follows the **full-scene illustration** approach approved for M2 (§2a).
+> **Status (M2, 27 Nov 2026):** the approved Home reference is [`references/home-desktop.png`](references/home-desktop.png) (canonical; a pixel-identical re-export was removed). Page references for About, Projects, Experience and Achievements arrived on 27 Nov 2026; Contact is still missing. **Desktop artwork delivered and integrated:** `public/images/home/home-scene.png`, **1672×941** (the spec below asks for 3840×2160; higher resolution is deferred, see §2a). **Portrait artwork delivered and integrated** (27 Nov 2026): `public/images/home/home-scene-mobile.png`, **1007×1562** (the spec asked for 1290×2000; used at its native size, not upscaled). No tablet artwork is needed: tablets reuse these two files (§2a). The resume PDF is in place and published. The internship certificate (`public/certificates/dhyana-certificate.pdf`, 2 pages, PDF 1.7, 664 KB, unmodified) is published with Aryan's approval (28 Nov 2026). The asset folders are ready (`public/images/home/`, `public/images/shared/`, `public/resume/`). Home follows the **full-scene illustration** approach approved for M2 (§2a).
 
 ## 1. Production rules
 
@@ -72,13 +72,18 @@ The earlier `about-island.png` / CSS inventory-tile plan is superseded by the M3
 
 A stray full-page Projects UI mockup (`image.png`) was removed on 27 Nov 2026 at Aryan's request; it was never used. Served through `next/image` (AVIF/WebP, responsive `sizes`): on the cards at 16:9 with `object-fit: cover` (no distortion), in the details dialog at full width. The originals are unchanged. Project screenshots for detail pages remain optional (M6b).
 
-### Experience (`public/images/experience/`)
+### Experience (`public/images/experience/`) ✅ (M5, 28 Nov 2026)
 
-| File                   | Size (px) | Format  | Alpha | Notes                                                                          | Status             |
-| ---------------------- | --------- | ------- | ----- | ------------------------------------------------------------------------------ | ------------------ |
-| `experience-scene.png` | 1600×1200 | PNG     | yes   | A workshop or crafting island (crafting table, tools) to decorate the timeline | Missing            |
-| `logo-dhyana-arc.svg`  | vector    | SVG/PNG | yes   | _Optional, needs permission_                                                   | Missing (optional) |
-| `logo-the-big-o.svg`   | vector    | SVG/PNG | yes   | _Optional, needs permission_                                                   | Missing (optional) |
+| File                          | Size (px)          | Format | Alpha | Notes                                                                                                                                  | Status                    |
+| ----------------------------- | ------------------ | ------ | ----- | -------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `experience-scene.png`        | 1122×1402, 1.87 MB | PNG    | no    | Avatar on a cliff with lanterns and a waterfall. Opaque, so its top and right edges are faded with CSS masks                           | ✅ Delivered, used        |
+| `experience-tile.png`         | 1254×1254, 1.26 MB | PNG    | yes   | Grass block that holds the company logo. Visible art spans about (133,128) to (1118,1125); kept as the source                          | ✅ Delivered, source only |
+| `experience-tile-trimmed.png` | 480×485, 295 KB    | PNG    | yes   | Derived from `experience-tile.png`: cropped to the visible art (129,124, 994×1006) and resampled. This is the file used                | ✅ Derived, used          |
+| `dhyana-logo.png`             | 200×200, 16 KB     | PNG    | no    | **Original** Dhyana Arc logo supplied by Aryan (white background; the mark spans about 69,55 to 136,137). Kept unaltered as the source | ✅ Delivered, source only |
+| `dhyana-logo-transparent.png` | 72×87, alpha       | PNG    | yes   | Derived from `dhyana-logo.png` (28 Nov 2026), not redrawn. This is the file used                                                       | ✅ Derived, used          |
+| `logo-the-big-o.svg`          | —                  | —      | —     | Not needed: the leadership role is not shown on the site (CONTENT.md, Experience)                                                      | Dropped                   |
+
+**Logo treatment (refined, 28 Nov 2026).** No transparent version was supplied, so `dhyana-logo-transparent.png` was derived from the original by _colour-to-alpha against white_: each pixel gets the least opacity that reproduces it exactly over white, and its colour is un-blended accordingly. That removes the white background without a hard cut-out edge, keeps the anti-aliasing, and keeps the emblem's own colours, proportions and pale leaf. Near-white noise (< 6/255) is dropped, then the image is cropped to the emblem and the DHYANA wordmark (+2px). Nothing was redrawn or upscaled. On the card the emblem sits straight on the tile's stone face, centred, at 94% of the face height, with **no backing box**. Its navy figure and green wordmark are dark on dark stone, so a soft elliptical cream glow (a radial gradient that fades to nothing, no edge) lights the stone behind it, and a 1px cream drop-shadow lifts its outline. The original `dhyana-logo.png` is kept unaltered and no longer rendered. A higher-resolution original would sharpen the emblem on 2×/3× screens.
 
 ### Achievements (`public/images/achievements/`)
 
@@ -173,6 +178,6 @@ No separate laptop artwork is needed or planned.
 - **Still needed:** the Contact reference mockup, plus mobile references if they exist.
 - **About:** ✅ complete (cabin, tile, shared landscape).
 - **Projects:** ✅ complete (three illustrations; the shared landscape, mirrored).
-- **Blocking per page:** Experience (scene), Achievements (trophy), Contact (portal). These page plans may move to the same full-scene approach once their references arrive.
+- **Blocking per page:** Achievements (trophy), Contact (portal). Experience art was delivered for M5. These page plans may move to the same full-scene approach once their references arrive.
 - **Shared:** app icons and the OG image. The shared clouds, mountains and islands become optional if each scene is a full illustration.
 - **Built in code (no artwork needed):** the brand bracket SVG, pixel buttons and tiles, the frame, sky gradients and the portal glow.

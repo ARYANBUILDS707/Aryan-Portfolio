@@ -199,7 +199,7 @@ test("section links on other routes return to the root page section", async ({
   page,
   isMobile,
 }) => {
-  await page.goto("/experience");
+  await page.goto("/achievements");
   const nav = await primaryNav(page, isMobile);
   await nav.getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL("/#about");

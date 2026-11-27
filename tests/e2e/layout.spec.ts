@@ -8,13 +8,13 @@ const NAV = [
   { label: "Home", path: "/#home" },
   { label: "About", path: "/#about" },
   { label: "Projects", path: "/#projects" },
-  { label: "Experience", path: "/experience" },
+  { label: "Experience", path: "/#experience" },
   { label: "Achievements", path: "/achievements" },
   { label: "Contact", path: "/contact" },
 ] as const;
 
-/** Every distinct document (About and Projects are sections of "/"). */
-const ROUTES = ["/", "/experience", "/achievements", "/contact"];
+/** Every distinct document (About, Projects, Experience are sections of "/"). */
+const ROUTES = ["/", "/achievements", "/contact"];
 
 for (const path of ROUTES) {
   test(`${path} has one h1 and no WCAG A/AA axe violations`, async ({

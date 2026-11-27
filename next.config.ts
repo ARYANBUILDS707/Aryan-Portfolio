@@ -33,7 +33,7 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   /*
-   * About and Projects live on the continuous root page
+   * About, Projects and Experience live on the continuous root page
    * (docs/ARCHITECTURE.md). Their old routes and bookmarks land on the
    * section; the fragment is carried
    * in the Location header and browsers scroll to it.
@@ -42,6 +42,7 @@ const nextConfig: NextConfig = {
     return [
       { source: "/about", destination: "/#about", permanent: true },
       { source: "/projects", destination: "/#projects", permanent: true },
+      { source: "/experience", destination: "/#experience", permanent: true },
     ];
   },
 };

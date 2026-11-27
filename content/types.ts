@@ -44,7 +44,7 @@ export interface PageCopy {
   heading: string;
 }
 
-export type PageKey = "experience" | "achievements" | "contact";
+export type PageKey = "achievements" | "contact";
 
 /** Logos available for tech tiles (components/sections/about/TechLogo.tsx). */
 export type TechLogoKey =
@@ -119,4 +119,44 @@ export interface ProjectsSectionContent {
   heading: string;
   subtitle: string;
   projects: readonly Project[];
+}
+
+/** Icons for experience tags (components/sections/experience). */
+export type ExperienceTagIcon =
+  "stays" | "search" | "sparkles" | "code" | "database";
+
+export interface ExperienceTag {
+  label: string;
+  icon: ExperienceTagIcon;
+}
+
+export interface Internship {
+  role: string;
+  company: string;
+  /** Displayed period ends, each with a machine-readable month (YYYY-MM). */
+  period: {
+    start: { label: string; dateTime: string };
+    end: { label: string; dateTime: string };
+  };
+  /** Work and contribution areas, exactly as approved. */
+  tags: readonly ExperienceTag[];
+  /**
+   * The internship certificate PDF in /public. Omit it while the file is
+   * missing or its publication is not approved: the "View Certificate"
+   * button is then not rendered (no placeholder links).
+   */
+  certificate?: {
+    href: InternalHref;
+    label: string;
+    /** Full link name; "(opens in a new tab)" is appended automatically. */
+    accessibleName: string;
+  };
+}
+
+export interface ExperienceSectionContent {
+  eyebrow: string;
+  /** Section heading (h2), rendered in mixed case. */
+  heading: string;
+  subtitle: string;
+  internship: Internship;
 }

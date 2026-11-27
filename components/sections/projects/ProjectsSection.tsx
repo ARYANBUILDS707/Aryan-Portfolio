@@ -14,7 +14,8 @@ export function ProjectsSection() {
   const { eyebrow, heading, subtitle, projects } = projectsSection;
   return (
     <>
-      <LandscapeFooter mirror />
+      {/* Experience follows, so the landscape dissolves at its bottom too. */}
+      <LandscapeFooter mirror fadeBottom />
       <section
         aria-labelledby="projects-heading"
         className="relative z-10 mx-auto w-full max-w-[calc(var(--u)*1436+2*var(--frame-pad-x))] px-[var(--frame-pad-x)] pt-[max(16px,calc(var(--u)*14))] pb-[12%] lg:pb-[max(32px,calc(var(--u)*90))]"

@@ -1,8 +1,9 @@
 import { getImageProps } from "next/image";
+import { DESKTOP_SCENE_QUERY } from "@/lib/scene";
 import homeScene from "@/public/images/home/home-scene.png";
 
-/** 1×1 transparent GIF: below `xl` no scene source matches, so nothing loads. */
-const EMPTY_IMAGE =
+/** 1×1 transparent GIF: where no scene source matches, nothing loads. */
+export const EMPTY_IMAGE =
   "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 
 /*
@@ -14,9 +15,9 @@ const EMPTY_IMAGE =
  * the reference puts it.
  *
  * Art direction via <picture> (Next 16 `getImageProps`): the desktop source
- * only matches from `xl` (1280px, where the desktop nav starts). Below that
- * the single 16:9 painting crowds the text column, and the portrait mobile
- * artwork is still to come, so the layer is hidden and the CSS sky remains.
+ * only matches DESKTOP_SCENE_QUERY (1280px+, plus tablet landscape from
+ * 1024px). Phones and tablet portrait get HomeScenePortrait instead and never
+ * download this file.
  */
 export function HomeScene() {
   const {
@@ -31,10 +32,10 @@ export function HomeScene() {
   });
 
   return (
-    <div aria-hidden="true" className="home-scene hidden xl:block">
+    <div aria-hidden="true" className="home-scene hidden scene:block">
       <picture>
         <source
-          media="(min-width: 1280px)"
+          media={DESKTOP_SCENE_QUERY}
           srcSet={desktopSrcSet}
           sizes="100vw"
         />

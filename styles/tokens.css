@@ -63,6 +63,16 @@
    */
   --u-lag: min(var(--u-slack) * 0.4, var(--u) * 50);
 
+  /*
+   * Hero name (PixelHeading "display"): 88 reference px. Where the portrait
+   * scene is used (phones, tablet portrait) --u is tiny, so the name follows
+   * the window width instead: 9vw, 32–64px (35px at 390, 64px at 768+).
+   */
+  --text-display: max(32px, calc(var(--u) * 88));
+  /* Hero text unit for eyebrow, role and tagline: --u, except with the
+     portrait scene, where it follows the name (--text-display / 88). */
+  --u-text: var(--u);
+
   --frame-gutter-x: max(8px, calc(var(--u) * 29));
   --frame-gutter-top: max(8px, calc(var(--u) * 20));
   --frame-gutter-bottom: max(8px, calc(var(--u) * 29));
@@ -79,6 +89,14 @@
 
   /* Pixel-cut corner step (one "pixel" of the notch) */
   --notch: 2px;
+}
+
+/* Mirrors PORTRAIT_SCENE_QUERY in lib/scene.ts. */
+@media (width < 1024px), (width < 1280px) and (orientation: portrait) {
+  :root {
+    --text-display: max(32px, min(9vw, 64px));
+    --u-text: calc(min(9vw, 64px) / 88);
+  }
 }
 
 @media (min-width: 1280px) {

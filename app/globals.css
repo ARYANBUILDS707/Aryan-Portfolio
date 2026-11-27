@@ -1,6 +1,32 @@
 @import "tailwindcss";
 @import "../styles/tokens.css";
 
+/*
+ * `scene:` = windows that get the DESKTOP Home scene: 1280px+ (the frozen
+ * desktop layout) and tablet landscape from 1024px. Mirrors
+ * DESKTOP_SCENE_QUERY in lib/scene.ts.
+ */
+@custom-variant scene {
+  @media (width >= 1280px) {
+    @slot;
+  }
+  @media (width >= 1024px) and (orientation: landscape) {
+    @slot;
+  }
+}
+
+/*
+ * `tabletland:` = tablet landscape only (1024–1279px, wider than tall): the
+ * desktop scene at a scale where phone px floors would make the hero CTAs
+ * larger than the reference proportion and push them into the waterfall.
+ * Never matches from 1280px up.
+ */
+@custom-variant tabletland {
+  @media (1024px <= width < 1280px) and (orientation: landscape) {
+    @slot;
+  }
+}
+
 /* ---------- Base ---------- */
 @layer base {
   html {
@@ -267,8 +293,11 @@
    * top colour into the painting's measured top-edge colour, and the
    * painting's top fades in over up to 48u so there is no seam. Strictly
    * taller only: at exactly 1672×941 the cover rules above apply untouched.
+   * Tablet landscape (1024px+, wider than tall, e.g. 1024×768, 1180×820) uses
+   * the same rules; from 1280px up nothing changed.
    */
-  @media (width >= 1280px) and (aspect-ratio < 1672 / 941) {
+  @media (width >= 1280px) and (aspect-ratio < 1672 / 941),
+    (width >= 1024px) and (orientation: landscape) and (aspect-ratio < 1672 / 941) {
     .home-scene {
       --art-top: calc(100% - var(--u) * 941);
       background-image: linear-gradient(
@@ -303,6 +332,24 @@
       color-mix(in srgb, var(--color-scene-top) 50%, transparent) 34%,
       transparent 50%
     );
+  }
+
+  /*
+   * Portrait scene (phones and tablet portrait, home-scene-mobile.png): in
+   * flow under the hero, full frame width, never cropped or stretched (the
+   * box has the art's own aspect ratio, so it also reserves its space: no
+   * CLS). The painting's top ~28% is plain sky on the left: the box slides
+   * up behind the end of the hero by 43% of its width (= 28% of its height)
+   * and fades in over its top 16%, so the castle starts just under the social
+   * icons, with no empty band and no seam. The hero sits above it (z-10).
+   */
+  .home-scene-portrait {
+    position: relative;
+    z-index: 0;
+    aspect-ratio: 1007 / 1562;
+    margin-top: -43%;
+    pointer-events: none;
+    mask-image: linear-gradient(180deg, transparent 0%, black 16%);
   }
 
   .mobile-menu[open] {

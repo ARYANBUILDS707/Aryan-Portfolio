@@ -3,6 +3,7 @@
  *
  *   npm run screenshots              -> docs/screenshots/latest/
  *   SHOT_LABEL=m2 npm run screenshots -> docs/screenshots/m2/
+ *   SHOT_SET=mobile-tablet ...           -> the phone/tablet review set
  *
  * `npm run screenshots` runs `next build` first, then this script starts
  * `next start` on a private port, captures each viewport and shuts it down.
@@ -15,7 +16,7 @@ const PORT = 3300;
 const BASE = `http://localhost:${PORT}`;
 const OUT = `docs/screenshots/${process.env.SHOT_LABEL ?? "latest"}`;
 
-const VIEWPORTS = [
+const DESKTOP_VIEWPORTS = [
   ["desktop-2560x1440", { viewport: { width: 2560, height: 1440 } }],
   ["desktop-1920x1080", { viewport: { width: 1920, height: 1080 } }],
   ["desktop-1672x941", { viewport: { width: 1672, height: 941 } }], // reference
@@ -28,6 +29,44 @@ const VIEWPORTS = [
   ["tablet-1024x768", { viewport: { width: 1024, height: 768 } }],
   ["mobile-390x844", { ...devices["iPhone 13"] }],
 ];
+
+// Phones and tablets use the touch emulation of a real device of that size.
+const touch = { isMobile: true, hasTouch: true };
+const MOBILE_TABLET_VIEWPORTS = [
+  [
+    "mobile-360x800",
+    { viewport: { width: 360, height: 800 }, deviceScaleFactor: 3, ...touch },
+  ],
+  ["mobile-390x844", { ...devices["iPhone 13"] }],
+  [
+    "mobile-430x932",
+    { viewport: { width: 430, height: 932 }, deviceScaleFactor: 3, ...touch },
+  ],
+  [
+    "tablet-768x1024",
+    { viewport: { width: 768, height: 1024 }, deviceScaleFactor: 2, ...touch },
+  ],
+  [
+    "tablet-820x1180",
+    { viewport: { width: 820, height: 1180 }, deviceScaleFactor: 2, ...touch },
+  ],
+  [
+    "tablet-1024x768",
+    { viewport: { width: 1024, height: 768 }, deviceScaleFactor: 2, ...touch },
+  ],
+  [
+    "tablet-1180x820",
+    { viewport: { width: 1180, height: 820 }, deviceScaleFactor: 2, ...touch },
+  ],
+  ["laptop-1280x800", { viewport: { width: 1280, height: 800 } }],
+  ["laptop-1512x982", { viewport: { width: 1512, height: 982 } }],
+  ["desktop-1920x1080", { viewport: { width: 1920, height: 1080 } }],
+];
+
+const VIEWPORTS =
+  process.env.SHOT_SET === "mobile-tablet"
+    ? MOBILE_TABLET_VIEWPORTS
+    : DESKTOP_VIEWPORTS;
 
 async function waitForServer(url, timeoutMs = 60_000) {
   const start = Date.now();
@@ -76,6 +115,16 @@ try {
       ),
     );
     await page.screenshot({ path: `${OUT}/${name}-home.png` });
+    // Pages that scroll (phones, tablet portrait) also get a full-page shot.
+    const scrolls = await page.evaluate(
+      () => document.documentElement.scrollHeight > window.innerHeight,
+    );
+    if (scrolls) {
+      await page.screenshot({
+        path: `${OUT}/${name}-full.png`,
+        fullPage: true,
+      });
+    }
 
     const menu = page.getByRole("button", { name: "Open menu" });
     if (await menu.isVisible()) {

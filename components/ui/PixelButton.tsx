@@ -10,7 +10,7 @@ interface PixelButtonProps {
   href: InternalHref | ExternalHref;
   children: ReactNode;
   variant?: Variant;
-  /** md = header CTA (61px at reference width), lg = hero CTA (72px). */
+  /** md = header CTA (61px at reference width), lg = hero CTA (72px); exact reference proportion on tablet landscape, where the px floors would push it into the scene art. */
   size?: Size;
   iconStart?: ReactNode;
   iconEnd?: ReactNode;
@@ -21,7 +21,7 @@ interface PixelButtonProps {
 
 const sizeClasses: Record<Size, string> = {
   md: "h-[max(44px,calc(var(--u)*61))] px-[max(16px,calc(var(--u)*32))] text-[max(15px,calc(var(--u)*22))] gap-[max(8px,calc(var(--u)*14))]",
-  lg: "h-[max(48px,calc(var(--u)*72))] px-[max(16px,calc(var(--u)*33))] text-[max(16px,calc(var(--u)*23))] gap-[max(10px,calc(var(--u)*16))]",
+  lg: "h-[max(48px,calc(var(--u)*72))] px-[max(16px,calc(var(--u)*33))] text-[max(16px,calc(var(--u)*23))] gap-[max(10px,calc(var(--u)*16))] tabletland:h-[calc(var(--u)*72)] tabletland:px-[calc(var(--u)*33)] tabletland:text-[length:calc(var(--u)*23)] tabletland:gap-[calc(var(--u)*16)]",
 };
 
 /**

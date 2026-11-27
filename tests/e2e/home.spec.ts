@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test, type Page } from "@playwright/test";
 
 /** M2 Home: hero CTAs and the resume PDF (FR-HOME-1, FR-HOME-2). */
 
@@ -46,7 +46,7 @@ test("hero CTAs appear in order: View Resume, then Explore My World", async ({
 });
 
 /** M2 Home scene artwork (FR-HOME-3, NFR-A11Y-4, NFR-RESP-3). */
-test.describe("home scene artwork (desktop, xl+)", () => {
+test.describe("home scene artwork (desktop)", () => {
   test.skip(({ isMobile }) => isMobile, "desktop artwork only");
 
   test("loads as a decorative, optimised image covering the frame", async ({
@@ -100,38 +100,126 @@ test.describe("home scene artwork (desktop, xl+)", () => {
     );
     expect(overflow).toBeLessThanOrEqual(0);
   });
+});
 
-  test("below xl the desktop art is hidden and never downloaded", async ({
+/*
+ * M2 phones and tablet portrait: the portrait scene (home-scene-mobile.png)
+ * sits under the hero; the desktop scene is neither shown nor downloaded.
+ */
+const isDesktopArt = (url: string) => url.includes("home-scene.");
+const isPortraitArt = (url: string) => url.includes("home-scene-mobile");
+
+async function checkPortraitScene(page: Page) {
+  const requests: string[] = [];
+  page.on("request", (req) => requests.push(req.url()));
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await page.evaluate(() => document.fonts.ready);
+
+  // Exactly one artwork: the portrait one, optimised by next/image.
+  await expect(page.locator(".home-scene")).toBeHidden();
+  expect(requests.filter(isDesktopArt)).toEqual([]);
+  expect(requests.filter(isPortraitArt).length).toBeGreaterThan(0);
+  const art = page.locator(".home-scene-portrait");
+  await expect(art).toBeVisible();
+  const img = art.locator("img");
+  await expect(img).toHaveAttribute("alt", "");
+  await expect(art.locator("xpath=..")).toHaveAttribute("aria-hidden", "true");
+  await expect
+    .poll(() => img.evaluate((el: HTMLImageElement) => el.naturalWidth))
+    .toBeGreaterThan(1);
+  expect(await img.evaluate((el: HTMLImageElement) => el.currentSrc)).toContain(
+    "/_next/image",
+  );
+
+  const m = await page.evaluate(() => {
+    const rect = (el: Element | null) => {
+      if (!el) throw new Error("missing element");
+      const b = el.getBoundingClientRect();
+      return { x: b.x, y: b.y, w: b.width, h: b.height };
+    };
+    const tiles = document.querySelectorAll(
+      'section[aria-labelledby="hero-name"] ul .pixel-box',
+    );
+    const ctas = document.querySelectorAll(
+      'section[aria-labelledby="hero-name"] > div > a .pixel-box',
+    );
+    const lastTile = tiles[tiles.length - 1] ?? null;
+    const h1 = document.querySelector("h1");
+    if (!h1) throw new Error("h1 missing");
+    return {
+      art: rect(document.querySelector(".home-scene-portrait")),
+      frame: rect(document.querySelector(".site-frame")),
+      lastTile: rect(lastTile),
+      ctaHeights: [...ctas].map((el) => el.getBoundingClientRect().height),
+      tileWidths: [...tiles].map((el) => el.getBoundingClientRect().width),
+      nameSize: parseFloat(getComputedStyle(h1).fontSize),
+      overflowX: document.documentElement.scrollWidth - window.innerWidth,
+    };
+  });
+
+  // Not stretched: the box keeps the painting's 1007×1562 aspect ratio.
+  expect(m.art.h / m.art.w).toBeCloseTo(1562 / 1007, 2);
+  // Full frame width (border 2px each side) and ends at the frame bottom.
+  expect(m.art.w).toBeCloseTo(m.frame.w - 4, 0);
+  expect(m.art.y + m.art.h).toBeCloseTo(m.frame.y + m.frame.h - 2, 0);
+  // Only the plain-sky top 28% may sit behind the hero: the painted content
+  // starts below the last social icon.
+  expect(m.art.y + m.art.h * 0.28).toBeGreaterThanOrEqual(
+    m.lastTile.y + m.lastTile.h,
+  );
+  // Readable name and 44px+ touch targets; no sideways scrolling.
+  expect(m.nameSize).toBeGreaterThanOrEqual(32);
+  for (const h of m.ctaHeights) expect(h).toBeGreaterThanOrEqual(44);
+  for (const w of m.tileWidths) expect(w).toBeGreaterThanOrEqual(44);
+  expect(m.overflowX).toBeLessThanOrEqual(0);
+}
+
+test.describe("home portrait scene on phones", () => {
+  test.skip(({ isMobile }) => !isMobile, "mobile only");
+
+  test("portrait art under the hero; desktop art never downloaded", async ({
     page,
   }) => {
-    const sceneRequests: string[] = [];
-    page.on("request", (req) => {
-      if (req.url().includes("home-scene")) sceneRequests.push(req.url());
-    });
-    await page.setViewportSize({ width: 1024, height: 768 });
-    await page.goto("/");
-    await page.waitForLoadState("networkidle");
-    await expect(page.locator(".home-scene")).toBeHidden();
-    expect(sceneRequests).toEqual([]);
+    await checkPortraitScene(page);
   });
 });
 
-test.describe("home scene on phones (mobile art pending)", () => {
-  test.skip(({ isMobile }) => !isMobile, "mobile only");
+test.describe("home portrait scene on tablet portrait", () => {
+  test.skip(({ isMobile }) => isMobile, "tablet viewports");
 
-  test("desktop art is not shown or downloaded on mobile", async ({ page }) => {
-    const sceneRequests: string[] = [];
-    page.on("request", (req) => {
-      if (req.url().includes("home-scene")) sceneRequests.push(req.url());
+  for (const [width, height] of [
+    [768, 1024],
+    [820, 1180],
+  ] as const) {
+    test(`${width}×${height}: portrait art under the hero, name 64px`, async ({
+      page,
+    }) => {
+      await page.setViewportSize({ width, height });
+      await checkPortraitScene(page);
+      const nameSize = await page
+        .locator("h1")
+        .evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+      expect(nameSize).toBeCloseTo(64, 0);
     });
+  }
+});
+
+test.describe("home desktop scene on tablet landscape", () => {
+  test.skip(({ isMobile }) => isMobile, "tablet viewports");
+
+  test("1024×768 uses the desktop art and never downloads the portrait art", async ({
+    page,
+  }) => {
+    const requests: string[] = [];
+    page.on("request", (req) => requests.push(req.url()));
+    await page.setViewportSize({ width: 1024, height: 768 });
     await page.goto("/");
     await page.waitForLoadState("networkidle");
-    await expect(page.locator(".home-scene")).toBeHidden();
-    expect(sceneRequests).toEqual([]);
-    const overflow = await page.evaluate(
-      () => document.documentElement.scrollWidth - window.innerWidth,
-    );
-    expect(overflow).toBeLessThanOrEqual(0);
+    await expect(page.locator(".home-scene")).toBeVisible();
+    await expect(page.locator(".home-scene-portrait")).toBeHidden();
+    expect(requests.filter(isPortraitArt)).toEqual([]);
+    expect(requests.filter(isDesktopArt).length).toBeGreaterThan(0);
   });
 });
 
@@ -165,6 +253,8 @@ const DESKTOP_VIEWPORTS = [
   [1280, 800],
   [1280, 720],
   [1280, 1024],
+  [1180, 820], // tablet landscape: desktop scene
+  [1024, 768],
 ] as const;
 
 test.describe("responsive desktop composition", () => {
@@ -227,7 +317,8 @@ test.describe("responsive desktop composition", () => {
       const first = m.tiles[0];
       const last = m.tiles.at(-1);
       if (!first || !last) throw new Error("social tiles missing");
-      expect(first.w).toBeCloseTo(66 * u, 0);
+      // Social tiles keep a 44px touch-target floor below 1280px.
+      expect(first.w).toBeCloseTo(Math.max(44, 66 * u), 0);
       expect(m.overflow).toEqual({ x: 0, y: 0 });
 
       // Art: never stretched; width-fitted + bottom-anchored when taller
@@ -280,7 +371,13 @@ test.describe("responsive desktop composition", () => {
       const slack = height - 941 * u;
       const lag = Math.min(slack * 0.4, 50 * u);
       const gap = m.frame.y + m.frame.h - (last.y + last.h);
-      expect(Math.abs(gap - (129 * u + 0.25 * lag))).toBeLessThan(6);
+      if (width >= 1280) {
+        expect(Math.abs(gap - (129 * u + 0.25 * lag))).toBeLessThan(6);
+      } else {
+        // Tablet landscape: px floors make the column slightly taller than
+        // the reference proportion; it must still end well inside the frame.
+        expect(gap).toBeGreaterThan(48 * u);
+      }
     });
   }
 });

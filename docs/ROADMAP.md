@@ -49,8 +49,8 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - ✅ **Desktop scene** (27 Nov 2026): `home-scene.png` (1672×941) integrated through `next/image` (`getImageProps`, `fill`, `sizes="100vw"`, eager, high fetch priority, `alt=""`, `aria-hidden`), only from `xl` up (not downloaded below).
 - ✅ **Hero scaling** (27 Nov 2026): one reference unit `--u` (fit 1672×941) replaces the vw clamps, so the hero no longer freezes at 1672px on large monitors.
 - ✅ **Responsive desktop composition** (27 Nov 2026): 16:9 and wider keep `cover`/right-centre; taller laptop windows width-fit the painting, bottom-anchored, with a seamless CSS sky strip, and the hero follows with a capped lag (DESIGN.md §6 Home). Regression tests at 2560×1440, 1920×1080, 1672×941, 1512×982, 1440×900, 1366×768, 1280×800, 1280×720 and 1280×1024; live-resize sweep clean; screenshots in `docs/screenshots/m2-responsive/`. No separate laptop artwork.
-- ⏳ **Pending:** `home-scene-mobile.png` and the tablet treatment (below 1280px the CSS sky shows).
-- ⏸ **Deferred:** a 3840×2160 re-export of `home-scene.png` for sharper 1920px+ displays (track in M8).
+- ✅ **Mobile and tablet** (27 Nov 2026): `home-scene-mobile.png` (1007×1562) integrated under the hero on phones and tablet portrait (in flow, sky top tucked behind the hero, no crop or stretch); tablet landscape (1024px+) reuses the desktop scene, with exact-proportion CTAs. Each device downloads only its own artwork. Regression tests for phones, 768×1024, 820×1180, 1024×768 and 1180×820; screenshots in `docs/screenshots/m2-mobile-tablet/`. No dedicated tablet artwork.
+- ⏸ **Deferred:** a 3840×2160 re-export of `home-scene.png` for sharper 1920px+ displays, and a 1290×2000 re-export of `home-scene-mobile.png` (track in M8).
 - Optional ambient layers (clouds, small islands, petals, shimmer) use CSS keyframes and are disabled under reduced motion. Not started: animation is out of scope until approved.
 - ✅ **View Resume** (27 Nov 2026): the PDF is published (approved), `resumeHref` is set in `content/site.ts`, and `tests/e2e/home.spec.ts` covers the new-tab link and the PDF response.
 - ✅ Cleanup (27 Nov 2026): hero and stub copy moved to `content/home.ts` and `content/pages.ts`; remaining raw hex moved into tokens (`lib/theme.ts` for the meta theme colour).
@@ -89,7 +89,7 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 ## M8 — QA
 
 - axe on every route and viewport. Keyboard walkthrough. 200% zoom and 320px reflow. Lighthouse mobile on a preview deployment. Safari and iOS check. Metadata, OG, sitemap and robots. Security headers.
-- Deferred from M2: swap in a 3840×2160 re-export of `home-scene.png` (current 1672×941 is soft at 2560×1440) if it has been delivered. No code change needed.
+- Deferred from M2: swap in a 3840×2160 re-export of `home-scene.png` (current 1672×941 is soft at 2560×1440) and a 1290×2000 re-export of `home-scene-mobile.png` (current 1007×1562) if they have been delivered. No code change needed.
 - **Accept:** every NFR is met or explicitly waived in writing.
 
 ## M9 — Launch

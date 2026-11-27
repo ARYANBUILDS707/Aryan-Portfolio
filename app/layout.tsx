@@ -4,6 +4,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { site } from "@/content/site";
 import { pixelFont, sansFont } from "@/lib/fonts";
+import { THEME_COLOR } from "@/lib/theme";
 import "./globals.css";
 
 const defaultTitle = `${site.name} — ${site.role}`;
@@ -14,7 +15,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0261be",
+  themeColor: THEME_COLOR,
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {

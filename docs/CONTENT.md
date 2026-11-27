@@ -28,7 +28,7 @@ Home · About · Projects · Experience · Achievements · Contact. Header CTA: 
 - Name: **Aryan Singh** (rendered uppercase as ARYAN SINGH)
 - Role: **Full-Stack Developer** (rendered uppercase)
 - Tagline: **Turning ideas into things that actually work.**
-- Primary CTA: **View Resume** → ❓ resume PDF not supplied (see "Missing content")
+- Primary CTA ✅: **View Resume** → `/resume/aryan-singh-resume.pdf`, opens in a new tab (see "Resume" below)
 - Secondary CTA: **Explore My World** → `/about`
 - Social: GitHub, LinkedIn, Email
 
@@ -111,7 +111,19 @@ Only one:
 - **NITK Surathkal**
 - Winning project: **DigiVault** (per Aryan's resume)
 
-❓ Optional: month and year.
+- Date ✅: **September 2026** (approved by Aryan, 27 Nov 2026)
+
+No other achievement appears on the website (no fourth-place entries).
+
+## Resume ✅
+
+- File: `public/resume/aryan-singh-resume.pdf` (one page, text-selectable, 37 KB).
+- **Publication approved by Aryan on 27 Nov 2026**, including the personal contact details it contains (phone number, email, LinkedIn, GitHub, X).
+- The website exclusions (education, fourth-place awards) apply to **website content only**. The PDF is published as supplied and may contain them. Facts in the PDF are not a source for website copy unless they are also approved in this file.
+
+## Copy in the page references ⏳
+
+The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-achievements.png`) show eyebrows, headings, subtitles, an About intro, project blurbs and experience tags that are **not yet in this file** (for example "Things I've Built", "My Journey So Far", "Quest Completed"). Each page's milestone transcribes that copy here for Aryan's approval before it is rendered.
 
 ## Contact ✅
 
@@ -129,13 +141,15 @@ Only one:
 
 | #   | Item                                                       | Blocks                    |
 | --- | ---------------------------------------------------------- | ------------------------- |
-| 1   | Resume PDF                                                 | Home "View Resume"        |
 | 2   | Approved About intro (draft above)                         | About                     |
 | 3   | Approved project descriptions and Aryan's role per project | Projects                  |
 | 4   | DigiVault: link to show, team credit wording               | Projects (DigiVault card) |
 | 5   | PaySetu sign-in issue verified or resolved                 | PaySetu live-demo link    |
 | 6   | Project detail-page content                                | Deferred detail routes    |
-| 7   | Achievement month and year (optional)                      | Achievements              |
 | 8   | Production domain                                          | SEO / metadata            |
 
 Resolved in M0: the tech-stack list, the public status of the KAVACH and PaySetu repos, DigiVault as the hackathon project, and the leadership dates (not shown).
+
+Resolved on 27 Nov 2026: the resume PDF (supplied, publication approved) and the achievement date (September 2026). Remaining rows keep their original numbers.
+
+KAVACH and PaySetu live-demo links stay excluded until verified. DigiVault attribution and other project-specific decisions are deferred to the Projects milestone (M4).

@@ -2,7 +2,7 @@
 
 The personal portfolio of **Aryan Singh, Full-Stack Developer**. It is a premium, Minecraft-inspired voxel world built with Next.js.
 
-> **Status:** M0 (tooling) is complete. No portfolio pages are built yet. See [docs/ROADMAP.md](docs/ROADMAP.md).
+> **Status:** M0 (tooling) and M1 (design system and shared layout) are complete. M2 (Home) is in progress: the hero text column and **View Resume** are live, and the Home scene artwork is still to be delivered. The other five pages are heading-only stubs. See [docs/ROADMAP.md](docs/ROADMAP.md).
 
 ## Stack
 

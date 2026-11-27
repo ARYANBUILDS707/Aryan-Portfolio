@@ -7,7 +7,7 @@ Build one milestone at a time. A milestone is **done** only when its acceptance 
 | M-1 | Project foundation and documentation              | —                                             | ✅ Done (26 Nov 2026) |
 | M0  | Scaffold and tooling                              | M-1                                           | ✅ Done (26 Nov 2026) |
 | M1  | Design tokens, fonts, layout shell                | M0, reference mockups                         | ✅ Done (26 Nov 2026) |
-| M2  | Home                                              | M1, home art, resume PDF                      |                       |
+| M2  | Home                                              | M1, home art, resume PDF                      | 🟡 In progress        |
 | M3  | About                                             | M1, tech-stack list, about art                |                       |
 | M4  | Projects                                          | M1, approved project content, 3 illustrations |                       |
 | M5  | Experience and Achievements                       | M1, experience/trophy art                     |                       |
@@ -28,7 +28,7 @@ Completed 26 Nov 2026:
 - Playwright: Chromium desktop and Chromium mobile projects, tests run against the production build, axe scan. `tests/e2e/scaffold.spec.ts` only.
 - `.gitignore` covers Playwright output. The boilerplate page has been replaced with a bare `h1` placeholder, and the starter SVGs removed.
 
-**Left for the owner:** delete the redundant parent-folder `package.json`, `package-lock.json` and `node_modules` (ARCHITECTURE.md §3).
+The redundant parent-folder `package.json`, `package-lock.json` and `node_modules` were removed with the owner's approval on 27 Nov 2026 (ARCHITECTURE.md §3).
 
 ## M1 — Design tokens, fonts, layout shell ✅
 
@@ -48,7 +48,8 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 
 - On arrival: add `home-scene.png` (desktop) and `home-scene-mobile.png` as `next/image` (`priority`, `fill`, `sizes="100vw"`, `object-fit: cover`, right-centre anchor) inside the frame, behind the header and hero (`alt=""`, decorative).
 - Optional ambient layers (clouds, small islands, petals, shimmer) use CSS keyframes and are disabled under reduced motion.
-- Add **View Resume** once `public/resume/aryan-singh-resume.pdf` exists (set `resumeHref` in `content/site.ts`).
+- ✅ **View Resume** (27 Nov 2026): the PDF is published (approved), `resumeHref` is set in `content/site.ts`, and `tests/e2e/home.spec.ts` covers the new-tab link and the PDF response.
+- ✅ Cleanup (27 Nov 2026): hero and stub copy moved to `content/home.ts` and `content/pages.ts`; remaining raw hex moved into tokens (`lib/theme.ts` for the meta theme colour).
 - **Accept:** FR-HOME-1–3, no CLS from the art, LCP < 2.5s, text contrast over the art, and a production screenshot comparison against the reference at 1672×941.
 
 ## M3 — About

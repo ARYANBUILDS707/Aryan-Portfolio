@@ -27,3 +27,22 @@ export interface SiteContent {
   /** Omitted until the PDF exists — the "View Resume" button is not rendered. */
   resumeHref?: InternalHref;
 }
+
+export interface HomeContent {
+  /** Small line above the name, e.g. "Hello, I'm". */
+  eyebrow: string;
+  /** Label of the primary CTA; its target is `site.resumeHref`. */
+  resumeLabel: string;
+  /** Secondary CTA into the rest of the site. */
+  explore: NavItem;
+}
+
+export interface PageCopy {
+  /** Document title segment (Metadata API template). */
+  title: string;
+  /** Visible h1. */
+  heading: string;
+}
+
+export type PageKey =
+  "about" | "projects" | "experience" | "achievements" | "contact";

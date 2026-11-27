@@ -1,6 +1,6 @@
 # Design System — ARYAN.DEV
 
-> **Status:** v1.1 (M1 accepted, with minor corrections). Home, header and the shared system come from the approved reference [`references/home-desktop.png`](references/home-desktop.png) (1672×941). Other pages still follow the written brief until their references arrive. Items marked **[verify]** are waiting on a reference.
+> **Status:** v1.1 (M1 accepted, with minor corrections). Home, header and the shared system come from the approved reference [`references/home-desktop.png`](references/home-desktop.png) (1672×941). Page references for About, Projects, Experience and Achievements arrived on 27 Nov 2026 (`references/02-…05-*.png`); `home-desktop.png` remains the canonical Home reference. Each page is analysed against its reference in its own milestone; until then those pages follow the written brief. Contact has no reference yet. Items marked **[verify]** are waiting on a reference.
 
 ## 0. Reference analysis — `home-desktop.png`
 
@@ -44,7 +44,7 @@
 
 A premium, cinematic, Minecraft-_inspired_ voxel world that is also a clean, professional portfolio. The world sets the mood and the content stays readable. The left ~40% of each scene is kept calm, solid blue sky for text; the art lives on the right and bleeds into the frame edges.
 
-**It is:** cinematic voxel artwork, royal-to-ocean blue skies, cream pixel lettering with ink outline and green block extrusion, lime pixel-cut buttons, dark outlined secondary buttons, a glowing rounded frame, and floating islands, waterfalls, clouds and mountains.
+**It is:** cinematic voxel artwork, royal-to-ocean blue skies, cream pixel lettering with ink outline and green block extrusion, lime pixel-cut buttons, dark outlined secondary buttons, a thin rounded sky-blue frame with minimal glow, and floating islands, waterfalls, clouds and mountains.
 
 **It is not:** generic SaaS layouts, gradient cards, heavy glassmorphism, neon cyberpunk, stock photography, skill bars, or a literal copy of Minecraft's UI, textures, logo or font.
 
@@ -79,7 +79,11 @@ Source of truth: [`styles/tokens.css`](../styles/tokens.css) (Tailwind v4 `@them
 | `--color-scene-low`      | `#015CAF` | Frame interior, lower                              |
 | `--color-scene-glow`     | `#0A6FC4` | Bloom behind the sun                               |
 | `--color-gutter`         | `#0261BE` | Outside the frame                                  |
-| `--color-frame-line`     | `#9BEFFF` | Frame border and glow                              |
+| `--color-frame-line`     | `#92E9FD` | Frame border and its subtle falloff                |
+| `--color-lime-hover`     | `#C6F977` | Lime button fill on hover                          |
+| `--color-panel-hover`    | `#12407A` | Secondary button fill on hover                     |
+| `--color-gutter-top`     | `#01407F` | Gutter gradient, top                               |
+| `--color-gutter-low`     | `#0157A6` | Gutter gradient, bottom                            |
 
 > **Approved (M1 acceptance):** keep the brighter reference lime `#B7F35C` as `--color-lime`. The brief's `#A8E17C` remains available as `--color-lime-soft`. The scene gradient uses the measured blues.
 
@@ -100,7 +104,7 @@ Text placed over artwork in later milestones needs a scrim or calm sky behind it
 
 ### Scene background
 
-The frame interior is a vertical gradient `scene-top → scene-mid (48%) → scene-low`, plus a radial `scene-glow` bloom at 59% / 32% (where the sun sits). The gutter outside the frame is a brighter blue gradient (`#01407F → gutter → #0157A6`), as in the reference. Production artwork sits on top of this gradient (see ASSETS.md).
+The frame interior is a vertical gradient `scene-top → scene-mid (48%) → scene-low`, plus a radial `scene-glow` bloom at 59% / 32% (where the sun sits). The gutter outside the frame is a brighter blue gradient (`gutter-top → gutter → gutter-low`), as in the reference. Production artwork sits on top of this gradient (see ASSETS.md).
 
 ## 3. Typography
 
@@ -149,13 +153,13 @@ The approach is static, has no blur, needs no images, works in every browser and
   - **Secondary** (`.pixel-box--secondary`): ink outline, then a 2px cream inner line, then `panel` fill, with a cream label.
 - **Press:** `.pixel-press` sinks 2px on `:active`. Because `clip-path` also clips outlines, the focusable `<a>`/`<button>` is the unclipped wrapper and carries the focus ring. The clipped `.pixel-box` sits inside it.
 - **Focus:** a 3px `lime-bright` outline with a 3px offset on every interactive element.
-- **Hover:** lime fill lightens to `#C6F977` and the panel to `#12407A`. Nav text turns lime with a 50% cream underline preview.
+- **Hover:** lime fill lightens to `lime-hover` (`#C6F977`) and the panel to `panel-hover` (`#12407A`). Nav text turns lime with a 50% cream underline preview.
 
 ## 5. Components (implemented in M1)
 
 | Component      | File                                                                    | Notes                                                                                     |
 | -------------- | ----------------------------------------------------------------------- | ----------------------------------------------------------------------------------------- |
-| `SiteFrame`    | [components/layout/SiteFrame.tsx](../components/layout/SiteFrame.tsx)   | Gutter, glowing rounded frame, scene gradient                                             |
+| `SiteFrame`    | [components/layout/SiteFrame.tsx](../components/layout/SiteFrame.tsx)   | Gutter, thin rounded frame, scene gradient                                                |
 | `SiteHeader`   | [components/layout/SiteHeader.tsx](../components/layout/SiteHeader.tsx) | Brand, divider, centred nav (xl+), Let's Build (sm+), menu button (<xl)                   |
 | `NavLinks`     | [components/layout/NavLinks.tsx](../components/layout/NavLinks.tsx)     | `aria-current="page"`, lime underline (bar) or left rail (stack)                          |
 | `MobileMenu`   | [components/layout/MobileMenu.tsx](../components/layout/MobileMenu.tsx) | Native modal `<dialog>`: focus contained, Esc closes, focus returns, closes on navigation |
@@ -185,7 +189,7 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 - **Desktop:** the text column on the left, using the measurements in §0. Behind the whole frame interior sits one **full-scene illustration** (`home-scene.png`): sky, sun, castle island with waterfalls, the character and dog, the grass cliff, the cherry tree and the mountains. It's drawn with `object-fit: cover` and anchored right-centre. Optional ambient layers (clouds, small islands, petals) float above it. The left 42% and the CTA band stay quiet (ASSETS.md §2a).
 - **Tablet (768–1279):** the same painting, cropped from the left (quiet sky) by the cover/right anchor. `home-scene-tablet.png` is used only if that crop doesn't hold up.
 - **Mobile (<768):** the text column first, then `home-scene-mobile.png` (portrait recomposition) below it, fading into the sky at the top.
-- **Status:** the text column is implemented. The CTA row is sized for **both** View Resume and Explore My World: one row from `sm` up (verified with a temporary resume link on production screenshots), stacking only on phones. View Resume stays hidden until the PDF exists. **The scene is not implemented** until the production artwork is delivered (M2).
+- **Status:** the text column is implemented, and **View Resume** is live (27 Nov 2026) next to Explore My World: one row from `sm` up, stacking only on phones. **The scene is not implemented** until the production artwork is delivered (M2).
 
 ### About, Projects, Experience, Achievements, Contact
 

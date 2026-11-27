@@ -17,14 +17,18 @@
   --color-lime-bright: #cff56a; /* ref: active nav text + underline, focus ring */
   --color-lime-highlight: #e4fb87; /* ref: 1–2px top bevel on lime buttons */
   --color-lime-shade: #3f7f1a; /* ref: bottom bevel on lime buttons */
+  --color-lime-hover: #c6f977; /* lime button fill on hover */
   --color-ink: #0a1a1f; /* ref: outlines, text on lime */
   --color-extrude: #1e4816; /* ref: green dimensional shadow on pixel type */
   --color-panel: #0b2d5c; /* ref: secondary button + social tile fill */
+  --color-panel-hover: #12407a; /* secondary button fill on hover */
   --color-scene-top: #013469; /* ref: frame interior, top */
   --color-scene-mid: #014b92; /* ref: frame interior, middle */
   --color-scene-low: #015caf; /* ref: frame interior, lower */
   --color-scene-glow: #0a6fc4; /* ref: light bloom behind the sun */
-  --color-gutter: #0261be; /* ref: outside the frame */
+  --color-gutter: #0261be; /* ref: outside the frame (also lib/theme.ts) */
+  --color-gutter-top: #01407f; /* ref: gutter gradient, top */
+  --color-gutter-low: #0157a6; /* ref: gutter gradient, bottom */
   --color-frame-line: #92e9fd; /* ref: frame border core */
 
   /* Typography */

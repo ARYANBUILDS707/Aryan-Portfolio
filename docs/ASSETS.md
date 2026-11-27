@@ -1,6 +1,6 @@
 # Asset Inventory — ARYAN.DEV
 
-> **Status (M2 prep, 26 Nov 2026):** the approved Home reference is [`references/home-desktop.png`](references/home-desktop.png). **No production artwork exists yet.** The asset folders are ready (`public/images/home/`, `public/images/shared/`, `public/resume/`). Home follows the **full-scene illustration** approach approved for M2 (§2a). Other scenes are still based on the brief until their references arrive.
+> **Status (M2, 27 Nov 2026):** the approved Home reference is [`references/home-desktop.png`](references/home-desktop.png) (canonical; a pixel-identical re-export was removed). Page references for About, Projects, Experience and Achievements arrived on 27 Nov 2026; Contact is still missing. **No production artwork exists yet.** The resume PDF is in place and published. The asset folders are ready (`public/images/home/`, `public/images/shared/`, `public/resume/`). Home follows the **full-scene illustration** approach approved for M2 (§2a).
 
 ## 1. Production rules
 
@@ -83,16 +83,17 @@ The full specification is in §2a below.
 
 ### Documents
 
-| File   | Path                                   | Format                         | Status                             |
-| ------ | -------------------------------------- | ------------------------------ | ---------------------------------- |
-| Resume | `public/resume/aryan-singh-resume.pdf` | PDF, < 500 KB, text-selectable | **Missing (blocks "View Resume")** |
+| File   | Path                                   | Format                         | Status                                               |
+| ------ | -------------------------------------- | ------------------------------ | ---------------------------------------------------- |
+| Resume | `public/resume/aryan-singh-resume.pdf` | PDF, < 500 KB, text-selectable | ✅ Present (37 KB), publication approved 27 Nov 2026 |
 
 ### Reference mockups (not shipped)
 
-| File                                                            | Path               | Format  | Status                    |
-| --------------------------------------------------------------- | ------------------ | ------- | ------------------------- |
-| `home-desktop.png` (1672×941)                                   | `docs/references/` | PNG     | ✅ Received (26 Nov 2026) |
-| Home mobile; About, Projects, Experience, Achievements, Contact | `docs/references/` | PNG/JPG | **Missing**               |
+| File                                                                                      | Path               | Format  | Status                    |
+| ----------------------------------------------------------------------------------------- | ------------------ | ------- | ------------------------- |
+| `home-desktop.png` (1672×941)                                                             | `docs/references/` | PNG     | ✅ Received (26 Nov 2026) |
+| `02-about.png`, `03-projects.png`, `04-experience.png`, `05-achievements.png` (≈1672×941) | `docs/references/` | PNG     | ✅ Received (27 Nov 2026) |
+| Contact desktop; mobile references for any page                                           | `docs/references/` | PNG/JPG | **Missing**               |
 
 ## 2a. Home scene: full-scene illustration (approved approach for M2)
 
@@ -145,8 +146,8 @@ The painting fills the frame interior behind the header. The header area (top �
 
 ## 3. Summary of gaps
 
-- **Blocking for M2 (Home scene):** `home-scene.png` and `home-scene-mobile.png`. The ambient layers are optional. The resume PDF is needed for **View Resume**.
-- **Still needed:** reference mockups for About, Projects, Experience, Achievements and Contact, plus a mobile Home reference if one exists.
+- **Blocking for M2 (Home scene):** `home-scene.png` and `home-scene-mobile.png`. The ambient layers are optional. The resume PDF is delivered and **View Resume** is live.
+- **Still needed:** the Contact reference mockup, plus mobile references if they exist.
 - **Blocking per page:** About (about island, grass block), Projects (3 illustrations), Experience (scene), Achievements (trophy), Contact (portal). These page plans may move to the same full-scene approach once their references arrive.
 - **Shared:** app icons and the OG image. The shared clouds, mountains and islands become optional if each scene is a full illustration.
 - **Built in code (no artwork needed):** the brand bracket SVG, pixel buttons and tiles, the frame, sky gradients and the portal glow.

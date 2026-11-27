@@ -32,7 +32,7 @@ IDs are stable. Reference them in commits, PRs and tests (for example `FR-NAV-3`
 | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | FR-NAV-1 | The header shows the brand (links to `/`), six nav links in this order: Home, About, Projects, Experience, Achievements, Contact, and a **Let's Build** CTA that goes to `/contact`. |
 | FR-NAV-2 | The current page is marked with `aria-current="page"` and is visibly distinct.                                                                                                       |
-| FR-NAV-3 | Below `lg`, the nav collapses into a menu button (`aria-expanded`, `aria-controls`). Esc closes it, focus is managed, and it closes on route change.                                 |
+| FR-NAV-3 | Below `xl` (1280px), the nav collapses into a menu button (`aria-expanded`, `aria-controls`). Esc closes it, focus is managed, and it closes on route change.                        |
 | FR-NAV-4 | A "Skip to content" link is the first focusable element and targets `<main id="main">`.                                                                                              |
 
 ### Pages

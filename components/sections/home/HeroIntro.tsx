@@ -1,4 +1,5 @@
 import { ArrowRight, ArrowUpRight, FileText, Gamepad2 } from "lucide-react";
+import { home } from "@/content/home";
 import { site } from "@/content/site";
 import { PixelButton } from "@/components/ui/PixelButton";
 import { PixelDivider } from "@/components/ui/PixelDivider";
@@ -6,10 +7,10 @@ import { PixelHeading } from "@/components/ui/PixelHeading";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 
 /*
- * Hero text column only (M1 typography/component check). The voxel scene is
- * added in M2 once production artwork exists.
+ * Home hero text column. The full-scene artwork (docs/ASSETS.md §2a) is added
+ * behind it in M2 once the production files arrive.
  * Reference (1672px): column starts 129px inside the frame, ~500px wide;
- * eyebrow 26px/0.3em, name 87px pixel type on two lines, role 27px/0.28em,
+ * eyebrow 26px/0.3em, name 88px pixel type on two lines, role 27px/0.28em,
  * tagline 29px/1.22, CTA row 30px gap, socials 64px tiles.
  */
 export function HeroIntro() {
@@ -20,7 +21,7 @@ export function HeroIntro() {
       className="flex w-full flex-col pt-[clamp(24px,3.4vw,56px)] pb-12 pl-[clamp(20px,7.7vw,129px)] pr-[var(--frame-pad-x)] *:max-w-[clamp(280px,30vw,500px)]"
     >
       <p className="font-sans text-[clamp(15px,1.55vw,26px)] font-bold uppercase leading-none tracking-[0.3em]">
-        Hello, I’m
+        {home.eyebrow}
       </p>
 
       <PixelHeading
@@ -66,11 +67,11 @@ export function HeroIntro() {
               />
             }
           >
-            View Resume
+            {home.resumeLabel}
           </PixelButton>
         ) : null}
         <PixelButton
-          href="/about"
+          href={home.explore.href}
           variant="secondary"
           size="lg"
           iconStart={<Gamepad2 aria-hidden="true" className="size-[1.4em]" />}
@@ -82,7 +83,7 @@ export function HeroIntro() {
             />
           }
         >
-          Explore My World
+          {home.explore.label}
         </PixelButton>
       </div>
 

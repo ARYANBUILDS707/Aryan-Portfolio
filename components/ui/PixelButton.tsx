@@ -54,7 +54,9 @@ export function PixelButton({
 
   const shared = cn("pixel-press", className);
 
-  if (href.startsWith("/")) {
+  // Client-side routing only for same-tab internal pages. New-tab targets
+  // (e.g. the resume PDF in /public) need a plain <a> with target/rel.
+  if (href.startsWith("/") && !newTab) {
     return (
       <Link href={href} className={shared}>
         {inner}

@@ -34,5 +34,6 @@ export const site: SiteContent = {
       href: "mailto:aryansingh345as@gmail.com",
     },
   ],
-  // resumeHref: "/resume/aryan-singh-resume.pdf", // ❓ add once the PDF exists
+  // Publication approved by Aryan on 27 Nov 2026 (docs/CONTENT.md).
+  resumeHref: "/resume/aryan-singh-resume.pdf",
 };

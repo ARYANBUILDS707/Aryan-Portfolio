@@ -13,9 +13,9 @@
     background-color: var(--color-gutter);
     background-image: linear-gradient(
       180deg,
-      #01407f 0%,
+      var(--color-gutter-top) 0%,
       var(--color-gutter) 55%,
-      #0157a6 100%
+      var(--color-gutter-low) 100%
     );
     color: var(--color-cream);
     font-family: var(--font-sans);
@@ -152,7 +152,7 @@
     color: var(--color-ink);
   }
   .pixel-press:hover .pixel-box--primary {
-    --box-fill: #c6f977;
+    --box-fill: var(--color-lime-hover);
   }
 
   /*
@@ -176,7 +176,7 @@
     inset: calc(var(--line) + 2px);
   }
   .pixel-press:hover .pixel-box--secondary {
-    --box-fill: #12407a;
+    --box-fill: var(--color-panel-hover);
   }
 
   /* Tactile press: the block sinks by its bevel */

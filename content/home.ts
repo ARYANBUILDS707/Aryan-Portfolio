@@ -4,5 +4,5 @@ import type { HomeContent } from "./types";
 export const home: HomeContent = {
   eyebrow: "Hello, I’m",
   resumeLabel: "View Resume",
-  explore: { label: "Explore My World", href: "/about" },
+  explore: { label: "Explore My World", href: "/#about" },
 };

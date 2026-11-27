@@ -32,15 +32,20 @@ Home · About · Projects · Experience · Achievements · Contact. Header CTA: 
 - Secondary CTA: **Explore My World** → `/about`
 - Social: GitHub, LinkedIn, Email
 
-## About
+## About ✅ (approved by Aryan for M3, 27 Nov 2026)
 
-- Heading ✅: **A Curious Builder**
+- Eyebrow ✅: **About me** (rendered uppercase as ABOUT ME)
+- Heading ✅: **A Curious Builder** (rendered in mixed case)
+- Intro ✅ (three paragraphs, exactly):
+  1. I'm a developer who enjoys turning ideas into things that actually work.
+  2. Curious about how software works under the hood — from interfaces and APIs to databases and architecture.
+  3. Currently exploring full-stack engineering, AI and scalable systems.
 - Signature ✅: **Build. Break. Debug. Ship. Repeat.**
-- Intro 📝 (draft that follows the brief's themes; replace or approve):
-  > I build full-stack products end to end, from interface to API to database.
-  > I'm driven by curiosity, especially around AI and systems that scale.
-  > I like turning messy problems into software that holds up.
-- Tech Stack ✅ (exactly these 22 items, labelled as written, with no proficiency levels or percentages):
+- Section heading ✅: **Tech Stack** (rendered uppercase as TECH STACK)
+- Cabin illustration alt text: _Pixel-art wooden cabin with glowing windows, a stone path and a fence, between two blocky trees._ (describes the supplied artwork; no claims)
+- Featured technologies on About ✅, in this order (upper row, then the offset lower row): **TypeScript, React, Next.js, Node.js, PostgreSQL** · **Prisma, Redis, FastAPI, Tailwind CSS, Playwright**. These ten are a selection from the full approved stack below; the other items stay approved and may appear elsewhere (for example the resume or project stacks).
+- No education, generic filler or other personal details on this page.
+- Full tech stack ✅ (exactly these 22 items, labelled as written, with no proficiency levels or percentages):
 
   | Group (proposed for layout) | Items                                             |
   | --------------------------- | ------------------------------------------------- |
@@ -123,7 +128,7 @@ No other achievement appears on the website (no fourth-place entries).
 
 ## Copy in the page references ⏳
 
-The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-achievements.png`) show eyebrows, headings, subtitles, an About intro, project blurbs and experience tags that are **not yet in this file** (for example "Things I've Built", "My Journey So Far", "Quest Completed"). Each page's milestone transcribes that copy here for Aryan's approval before it is rendered.
+The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-achievements.png`) show eyebrows, headings, subtitles, project blurbs and experience tags that are **not yet in this file** (About is done: its copy above was approved in M3) (for example "Things I've Built", "My Journey So Far", "Quest Completed"). Each page's milestone transcribes that copy here for Aryan's approval before it is rendered.
 
 ## Contact ✅
 
@@ -141,7 +146,6 @@ The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-
 
 | #   | Item                                                       | Blocks                    |
 | --- | ---------------------------------------------------------- | ------------------------- |
-| 2   | Approved About intro (draft above)                         | About                     |
 | 3   | Approved project descriptions and Aryan's role per project | Projects                  |
 | 4   | DigiVault: link to show, team credit wording               | Projects (DigiVault card) |
 | 5   | PaySetu sign-in issue verified or resolved                 | PaySetu live-demo link    |
@@ -150,6 +154,6 @@ The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-
 
 Resolved in M0: the tech-stack list, the public status of the KAVACH and PaySetu repos, DigiVault as the hackathon project, and the leadership dates (not shown).
 
-Resolved on 27 Nov 2026: the resume PDF (supplied, publication approved) and the achievement date (September 2026). Remaining rows keep their original numbers.
+Resolved on 27 Nov 2026: the resume PDF (supplied, publication approved), the achievement date (September 2026) and the About copy (row 2, approved for M3). Remaining rows keep their original numbers.
 
 KAVACH and PaySetu live-demo links stay excluded until verified. DigiVault attribution and other project-specific decisions are deferred to the Projects milestone (M4).

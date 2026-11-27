@@ -32,6 +32,19 @@
   --color-gutter-low: #0157a6; /* ref: gutter gradient, bottom */
   --color-frame-line: #92e9fd; /* ref: frame border core */
 
+  /*
+   * Third-party technology logo colours (Simple Icons brand hex) for the
+   * About tech tiles. Next.js and Prisma ship dark marks; on the dark stone
+   * tiles they use their official light variant (cream).
+   */
+  --color-tech-typescript: #3178c6;
+  --color-tech-react: #61dafb;
+  --color-tech-nodejs: #5fa04e;
+  --color-tech-postgresql: #7d9bf0; /* brand #4169e1 lifted 30% toward white: legible on dark stone */
+  --color-tech-redis: #ff4438;
+  --color-tech-fastapi: #009688;
+  --color-tech-tailwindcss: #06b6d4;
+
   /* Typography */
   --font-pixel: var(--font-press-start), ui-monospace, monospace;
   --font-sans: var(--font-lexend), ui-sans-serif, system-ui, sans-serif;
@@ -86,6 +99,23 @@
     calc(var(--u) * 22.5)
   ); /* ref: "Experience" 123px wide */
   --nav-gap: max(18px, calc(var(--u) * 40));
+  /*
+   * Sticky header height, exactly: top padding + its tallest control (the
+   * 48px menu button below xl; the 61u "Let's Build" CTA from xl). Used to
+   * size the Home section to the first viewport and to offset anchor scrolls
+   * (scroll-margin-top) so sections never hide under the header.
+   */
+  --header-h: calc(var(--header-pad-top) + 48px);
+
+  /*
+   * Environmental seams between portfolio sections (DESIGN.md §6, continuous
+   * page): a section's decorative art dissolves into the shared page sky over
+   * --seam-fade (eased, `.env-fade`), then --seam-gap of open sky
+   * (`SectionSeam`) separates it from the next section's content.
+   * 190px at the 1672 reference, 120px floor on phones, 220px cap.
+   */
+  --seam-fade: clamp(120px, calc(var(--u) * 190), 220px);
+  --seam-gap: max(40px, calc(var(--u) * 72));
 
   /* Pixel-cut corner step (one "pixel" of the notch) */
   --notch: 2px;
@@ -101,6 +131,7 @@
 
 @media (min-width: 1280px) {
   :root {
+    --header-h: calc(var(--header-pad-top) + max(44px, var(--u) * 61));
     --notch: 3px;
   }
 }

@@ -7,8 +7,8 @@ Build one milestone at a time. A milestone is **done** only when its acceptance 
 | M-1 | Project foundation and documentation              | —                                             | ✅ Done (26 Nov 2026) |
 | M0  | Scaffold and tooling                              | M-1                                           | ✅ Done (26 Nov 2026) |
 | M1  | Design tokens, fonts, layout shell                | M0, reference mockups                         | ✅ Done (26 Nov 2026) |
-| M2  | Home                                              | M1, home art, resume PDF                      | 🟡 In progress        |
-| M3  | About                                             | M1, tech-stack list, about art                |                       |
+| M2  | Home                                              | M1, home art, resume PDF                      | ✅ Done (27 Nov 2026) |
+| M3  | About                                             | M1, tech-stack list, about art                | 🟡 Awaiting review    |
 | M4  | Projects                                          | M1, approved project content, 3 illustrations |                       |
 | M5  | Experience and Achievements                       | M1, experience/trophy art                     |                       |
 | M6  | Contact                                           | M1, portal art                                |                       |
@@ -56,13 +56,20 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - ✅ Cleanup (27 Nov 2026): hero and stub copy moved to `content/home.ts` and `content/pages.ts`; remaining raw hex moved into tokens (`lib/theme.ts` for the meta theme colour).
 - **Accept:** FR-HOME-1–3, no CLS from the art, LCP < 2.5s, text contrast over the art, and a production screenshot comparison against the reference at 1672×941.
 
-## M3 — About
+## M3 — About 🟡 Implemented, awaiting review (27 Nov 2026)
 
-- Heading, intro and signature. Scattered inventory tiles on desktop, a grid on mobile, with semantic `<ul>`.
-- **Accept:** FR-ABT-1–2, logical tab and reading order, no rigid single-row layout.
+- ✅ Approved copy in `content/about.ts` (eyebrow, mixed-case h1, three paragraphs, signature, ten featured technologies).
+- ✅ Two-column intro (cabin card + text) matching `references/02-about.png`; stacks below lg.
+- ✅ Tech Stack: TECH STACK rule with pixel ornaments; ten tiles on the supplied tile art with real logos and labels; staggered 5 + 5 rows from md up (11-column grid), a wrapping grid on phones; semantic `<ul>`.
+- ✅ Reusable `LandscapeFooter` (shared landscape art) behind the content.
+- ✅ `PixelHeading` gained `uppercase={false}` and a `title` size (Home unchanged).
+- ✅ Tests: `tests/e2e/about.spec.ts` (copy, active nav, ten technologies, staggered/grid geometry, image loading and single tile request, no overflow, fit on desktops, axe at 768×1024) plus axe on `/about` in both projects; screenshots in `docs/screenshots/m3-about/`.
+- **Accept:** FR-ABT-1–2, logical tab and reading order, no rigid single-row layout, and Aryan's visual approval.
+- ✅ **Architecture revision — continuous scrolling page** (27 Nov 2026, Aryan's decision): Home and About are blocks of one root page (`/#home`, `/#about`) under one sticky header and one frame; active section tracked while scrolling; `/about` → 308 → `/#about`; smooth anchor scrolling with reduced-motion support. Tests in `tests/e2e/scroll.spec.ts` (+ updated home/about/layout specs); screenshots in `docs/screenshots/m3-scroll-layout/`. See ARCHITECTURE.md AD-1 and §2b.
 
 ## M4 — Projects and details
 
+- **Built as the `#projects` section of the continuous root page** (ARCHITECTURE.md §2b): add a `PortfolioSection` after About, switch the Projects nav href to `/#projects`, redirect `/projects` → `/#projects`, and remove its placeholder route. The same applies to M5 (Experience, Achievements) and M6 (Contact; the Let's Build CTA then targets `/#contact`).
 - Three independent vertical cards. Detail routes are **deferred** (see M6b).
 - **Accept:** FR-PRJ-1–3, TR-3 (no placeholder links), every claim traceable to CONTENT.md.
 

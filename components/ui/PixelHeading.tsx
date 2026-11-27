@@ -2,13 +2,18 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type Level = 1 | 2 | 3;
-type Size = "display" | "page" | "section";
+type Size = "display" | "page" | "title" | "section";
 
 interface PixelHeadingProps {
   level?: Level;
   size?: Size;
   children: ReactNode;
   className?: string;
+  /**
+   * Uppercase the text (default). Pass `false` for mixed-case headings such
+   * as About's "A Curious Builder"; Press Start 2P has true lowercase glyphs.
+   */
+  uppercase?: boolean;
 }
 
 /*
@@ -18,6 +23,8 @@ interface PixelHeadingProps {
 const sizeClasses: Record<Size, string> = {
   display: "text-[length:var(--text-display)] leading-[1.12]",
   page: "text-[max(28px,calc(var(--u)*60))] leading-[1.15]",
+  /* About h1 (ref "A Curious Builder", 02-about.png): 40u, two lines on phones. */
+  title: "text-[max(26px,calc(var(--u)*40))] leading-[1.25]",
   section: "text-[max(20px,calc(var(--u)*34))] leading-[1.2]",
 };
 
@@ -27,12 +34,14 @@ export function PixelHeading({
   size = "page",
   children,
   className,
+  uppercase = true,
 }: PixelHeadingProps) {
   const Tag = `h${level}` as const;
   return (
     <Tag
       className={cn(
-        "text-pixel-3d uppercase pb-[0.15em] pr-[0.15em]",
+        "text-pixel-3d pb-[0.15em] pr-[0.15em]",
+        uppercase && "uppercase",
         sizeClasses[size],
         className,
       )}

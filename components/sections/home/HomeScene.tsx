@@ -32,7 +32,7 @@ export function HomeScene() {
   });
 
   return (
-    <div aria-hidden="true" className="home-scene hidden scene:block">
+    <div aria-hidden="true" className="home-scene env-fade hidden scene:block">
       <picture>
         <source
           media={DESKTOP_SCENE_QUERY}

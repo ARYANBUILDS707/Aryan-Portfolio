@@ -9,8 +9,10 @@ export const site: SiteContent = {
   description:
     "Aryan Singh is a full-stack developer turning ideas into things that actually work.",
   nav: [
-    { label: "Home", href: "/" },
-    { label: "About", href: "/about" },
+    // Sections on the continuous root page (docs/ARCHITECTURE.md); the rest
+    // keep their routes until each section is built onto the page.
+    { label: "Home", href: "/#home" },
+    { label: "About", href: "/#about" },
     { label: "Projects", href: "/projects" },
     { label: "Experience", href: "/experience" },
     { label: "Achievements", href: "/achievements" },

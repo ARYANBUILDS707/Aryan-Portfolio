@@ -41,15 +41,17 @@ test("hero CTAs appear in order: View Resume, then Explore My World", async ({
     ? resumeBox.x < exploreBox.x
     : resumeBox.y < exploreBox.y;
   expect(resumeFirst).toBe(true);
+  // Continuous page: Explore My World scrolls to the About section.
   await hero.getByRole("link", { name: "Explore My World" }).click();
-  await expect(page).toHaveURL("/about");
+  await expect(page).toHaveURL("/#about");
+  await expect(page.locator("#about")).toBeInViewport();
 });
 
 /** M2 Home scene artwork (FR-HOME-3, NFR-A11Y-4, NFR-RESP-3). */
 test.describe("home scene artwork (desktop)", () => {
   test.skip(({ isMobile }) => isMobile, "desktop artwork only");
 
-  test("loads as a decorative, optimised image covering the frame", async ({
+  test("loads as a decorative, optimised image covering the first viewport", async ({
     page,
   }) => {
     await page.goto("/");
@@ -65,14 +67,17 @@ test.describe("home scene artwork (desktop)", () => {
     expect(src).toContain("/_next/image");
     expect(src).toContain("home-scene");
 
-    // Art covers the whole frame interior (no gaps).
+    // Art covers the frame across the whole first viewport (no gaps) and is
+    // exactly one window tall: it never stretches over the scrolling page.
     const frame = await page.locator(".site-frame").boundingBox();
     const art = await scene.boundingBox();
-    if (!frame || !art) throw new Error("frame or scene not rendered");
+    const viewport = page.viewportSize();
+    if (!frame || !art || !viewport) throw new Error("scene not rendered");
     expect(art.x).toBeLessThanOrEqual(frame.x);
     expect(art.y).toBeLessThanOrEqual(frame.y);
     expect(art.x + art.width).toBeGreaterThanOrEqual(frame.x + frame.width);
-    expect(art.y + art.height).toBeGreaterThanOrEqual(frame.y + frame.height);
+    expect(art.y).toBeCloseTo(0, 0);
+    expect(art.height).toBeCloseTo(viewport.height, 0);
   });
 
   test("text and controls stay above the art and the page never scrolls sideways", async ({
@@ -150,6 +155,7 @@ async function checkPortraitScene(page: Page) {
     return {
       art: rect(document.querySelector(".home-scene-portrait")),
       frame: rect(document.querySelector(".site-frame")),
+      home: rect(document.getElementById("home")),
       lastTile: rect(lastTile),
       ctaHeights: [...ctas].map((el) => el.getBoundingClientRect().height),
       tileWidths: [...tiles].map((el) => el.getBoundingClientRect().width),
@@ -160,9 +166,10 @@ async function checkPortraitScene(page: Page) {
 
   // Not stretched: the box keeps the painting's 1007×1562 aspect ratio.
   expect(m.art.h / m.art.w).toBeCloseTo(1562 / 1007, 2);
-  // Full frame width (border 2px each side) and ends at the frame bottom.
+  // Full frame width (border 2px each side) and ends at the bottom of the
+  // Home section, where About begins.
   expect(m.art.w).toBeCloseTo(m.frame.w - 4, 0);
-  expect(m.art.y + m.art.h).toBeCloseTo(m.frame.y + m.frame.h - 2, 0);
+  expect(m.art.y + m.art.h).toBeCloseTo(m.home.y + m.home.h, 0);
   // Only the plain-sky top 28% may sit behind the hero: the painted content
   // starts below the last social icon.
   expect(m.art.y + m.art.h * 0.28).toBeGreaterThanOrEqual(
@@ -302,13 +309,21 @@ test.describe("responsive desktop composition", () => {
           ].map(box),
           tiles: [...hero.querySelectorAll("ul .pixel-box")].map(box),
           frame: box(document.querySelector(".site-frame")),
+          home: box(document.getElementById("home")),
+          // The frame as it reads in the first viewport: down to the old
+          // frame edge (gutter + 2px border above the window bottom).
+          viewFrameBottom:
+            window.innerHeight -
+            parseFloat(
+              getComputedStyle(
+                document.querySelector(".site-gutter") ?? document.body,
+              ).paddingBottom,
+            ) -
+            2,
           scene: box(scene),
           fit: cs.objectFit,
           pos: cs.objectPosition.split(" ").map((v) => parseFloat(v) / 100),
-          overflow: {
-            x: document.documentElement.scrollWidth - window.innerWidth,
-            y: document.documentElement.scrollHeight - window.innerHeight,
-          },
+          overflowX: document.documentElement.scrollWidth - window.innerWidth,
         };
       });
 
@@ -319,7 +334,10 @@ test.describe("responsive desktop composition", () => {
       if (!first || !last) throw new Error("social tiles missing");
       // Social tiles keep a 44px touch-target floor below 1280px.
       expect(first.w).toBeCloseTo(Math.max(44, 66 * u), 0);
-      expect(m.overflow).toEqual({ x: 0, y: 0 });
+      // Never sideways; Home fills exactly the first viewport (the page
+      // continues into About below it).
+      expect(m.overflowX).toBeLessThanOrEqual(0);
+      expect(m.home.y + m.home.h).toBeCloseTo(height, 0);
 
       // Art: never stretched; width-fitted + bottom-anchored when taller
       // than 16:9, the approved right-centre cover otherwise.
@@ -357,20 +375,21 @@ test.describe("responsive desktop composition", () => {
         );
       }
 
-      // The developer character and dog stay fully inside the frame.
+      // The developer character and dog stay fully inside the frame, within
+      // the first viewport.
       for (const subject of [ART.character, ART.dog]) {
         const r = place(subject);
         expect(r.x).toBeGreaterThanOrEqual(m.frame.x);
         expect(r.x + r.w).toBeLessThanOrEqual(m.frame.x + m.frame.w);
         expect(r.y).toBeGreaterThanOrEqual(m.frame.y);
-        expect(r.y + r.h).toBeLessThanOrEqual(m.frame.y + m.frame.h);
+        expect(r.y + r.h).toBeLessThanOrEqual(m.viewFrameBottom);
       }
 
       // Spare height: the hero lags the dropped scene by min(40% of the
       // slack, 50u); a quarter of that lag stays under the socials.
       const slack = height - 941 * u;
       const lag = Math.min(slack * 0.4, 50 * u);
-      const gap = m.frame.y + m.frame.h - (last.y + last.h);
+      const gap = m.viewFrameBottom - (last.y + last.h);
       if (width >= 1280) {
         expect(Math.abs(gap - (129 * u + 0.25 * lag))).toBeLessThan(6);
       } else {

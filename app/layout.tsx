@@ -1,4 +1,7 @@
 import type { Metadata, Viewport } from "next";
+import { ActiveSectionProvider } from "@/components/layout/ActiveSectionProvider";
+import { HeaderScrollState } from "@/components/layout/HeaderScrollState";
+import { SectionNavigation } from "@/components/layout/SectionNavigation";
 import { SiteFrame } from "@/components/layout/SiteFrame";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
@@ -21,10 +24,20 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${pixelFont.variable} ${sansFont.variable}`}>
-      <body>
+      {/*
+       * suppressHydrationWarning: browser extensions (e.g. ColorZilla's
+       * `cz-shortcut-listen`) add attributes to <body> before React hydrates.
+       * It only covers <body>'s own attributes; mismatches anywhere inside
+       * still surface.
+       */}
+      <body suppressHydrationWarning>
         <SkipLink />
+        <HeaderScrollState />
+        <SectionNavigation />
         <SiteFrame>
-          <SiteHeader />
+          <ActiveSectionProvider>
+            <SiteHeader />
+          </ActiveSectionProvider>
           <main
             id="main"
             tabIndex={-1}

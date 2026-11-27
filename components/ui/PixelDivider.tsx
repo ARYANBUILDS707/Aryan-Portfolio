@@ -31,6 +31,22 @@ const ornamentPath = ORNAMENT_CELLS.map(
   ([x, y, w, h]) => `M${x} ${y}h${w}v${h}h-${w}z`,
 ).join("");
 
+/** The four-petal pixel ornament on its own (decorative). */
+export function PixelOrnament({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 11 11"
+      shapeRendering="crispEdges"
+      aria-hidden="true"
+      focusable="false"
+      className={cn("text-cream", className)}
+    >
+      <path d={ornamentPath} fill="currentColor" />
+      <rect x="5" y="5" width="1" height="1" fill="var(--color-scene-mid)" />
+    </svg>
+  );
+}
+
 export function PixelDivider({ className }: { className?: string }) {
   return (
     <div

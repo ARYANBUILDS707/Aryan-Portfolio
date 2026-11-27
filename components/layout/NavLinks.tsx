@@ -2,13 +2,24 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import type { NavItem } from "@/content/types";
+import type { InternalHref, NavItem } from "@/content/types";
 import { cn } from "@/lib/cn";
+import { sectionIdOf } from "@/lib/sections";
+import { useActiveSection } from "./ActiveSectionProvider";
 
-export function isActive(pathname: string, href: string): boolean {
-  return href === "/"
-    ? pathname === "/"
-    : pathname === href || pathname.startsWith(`${href}/`);
+/**
+ * Section links (`/#about`) are active while their section is in view on the
+ * root page (Home until tracking starts); route links (`/projects`) are
+ * active on their own route.
+ */
+export function isActive(
+  pathname: string,
+  href: InternalHref,
+  activeSection: string | null,
+): boolean {
+  const section = sectionIdOf(href);
+  if (section) return pathname === "/" && (activeSection ?? "home") === section;
+  return pathname === href || pathname.startsWith(`${href}/`);
 }
 
 interface NavLinksProps {
@@ -20,6 +31,7 @@ interface NavLinksProps {
 
 export function NavLinks({ items, layout, onNavigate }: NavLinksProps) {
   const pathname = usePathname();
+  const activeSection = useActiveSection();
 
   return (
     <ul
@@ -30,7 +42,7 @@ export function NavLinks({ items, layout, onNavigate }: NavLinksProps) {
       )}
     >
       {items.map((item) => {
-        const active = isActive(pathname, item.href);
+        const active = isActive(pathname, item.href, activeSection);
         return (
           <li key={item.href}>
             <Link

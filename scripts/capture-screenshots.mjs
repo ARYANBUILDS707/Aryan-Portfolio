@@ -4,6 +4,9 @@
  *   npm run screenshots              -> docs/screenshots/latest/
  *   SHOT_LABEL=m2 npm run screenshots -> docs/screenshots/m2/
  *   SHOT_SET=mobile-tablet ...           -> the phone/tablet review set
+ *   SHOT_SET=pages SHOT_PATH=/about ...  -> inner-page review set for a route
+ *   SHOT_SECTIONS=home,about ...         -> plus one shot per page section
+ *   SHOT_TRANSITIONS=home ...            -> plus the home→next seam, mid-viewport
  *
  * `npm run screenshots` runs `next build` first, then this script starts
  * `next start` on a private port, captures each viewport and shuts it down.
@@ -63,10 +66,88 @@ const MOBILE_TABLET_VIEWPORTS = [
   ["desktop-1920x1080", { viewport: { width: 1920, height: 1080 } }],
 ];
 
+// Inner pages (M3+): desktop, laptop, tablet and phone sizes.
+const PAGE_VIEWPORTS = [
+  ["desktop-1920x1080", { viewport: { width: 1920, height: 1080 } }],
+  ["desktop-1672x941", { viewport: { width: 1672, height: 941 } }],
+  ["laptop-1512x982", { viewport: { width: 1512, height: 982 } }],
+  ["laptop-1440x900", { viewport: { width: 1440, height: 900 } }],
+  ["laptop-1280x800", { viewport: { width: 1280, height: 800 } }],
+  [
+    "tablet-1024x768",
+    {
+      viewport: { width: 1024, height: 768 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+    },
+  ],
+  [
+    "tablet-768x1024",
+    {
+      viewport: { width: 768, height: 1024 },
+      deviceScaleFactor: 2,
+      isMobile: true,
+      hasTouch: true,
+    },
+  ],
+  ["mobile-390x844", { ...devices["iPhone 13"] }],
+  [
+    "mobile-360x800",
+    {
+      viewport: { width: 360, height: 800 },
+      deviceScaleFactor: 3,
+      isMobile: true,
+      hasTouch: true,
+    },
+  ],
+];
+
+const ROUTE = process.env.SHOT_PATH ?? "/";
+// Sections of the continuous page to capture one by one, e.g. "home,about".
+const SECTIONS = (process.env.SHOT_SECTIONS ?? "").split(",").filter(Boolean);
+// Section seams to capture with the viewport centred between a section and
+// the next one, e.g. "home" → <name>-transition-home-about.png.
+const TRANSITIONS = (process.env.SHOT_TRANSITIONS ?? "")
+  .split(",")
+  .filter(Boolean);
+
+/** Waits until every image currently in the viewport is loaded and decoded. */
+async function waitForVisibleImages(page) {
+  const inView = () =>
+    Array.from(document.images).filter((img) => {
+      const r = img.getBoundingClientRect();
+      return (
+        img.offsetParent !== null && r.bottom > 0 && r.top < window.innerHeight
+      );
+    });
+  await page.waitForFunction(
+    (src) =>
+      new Function(`return (${src})()`)().every(
+        (img) => img.complete && img.naturalWidth > 1,
+      ),
+    inView.toString(),
+  );
+  await page.evaluate(
+    (src) =>
+      Promise.all(
+        new Function(`return (${src})()`)().map((img) =>
+          img.decode().catch(() => undefined),
+        ),
+      ),
+    inView.toString(),
+  );
+}
+// File suffix: "home" for /, otherwise the route slug (e.g. "about").
+const SLUG =
+  ROUTE === "/" ? "home" : ROUTE.replace(/^\/+|\/+$/g, "").replace(/\//g, "-");
+
 const VIEWPORTS =
   process.env.SHOT_SET === "mobile-tablet"
     ? MOBILE_TABLET_VIEWPORTS
-    : DESKTOP_VIEWPORTS;
+    : process.env.SHOT_SET === "pages"
+      ? PAGE_VIEWPORTS
+      : DESKTOP_VIEWPORTS;
 
 async function waitForServer(url, timeoutMs = 60_000) {
   const start = Date.now();
@@ -98,38 +179,81 @@ try {
       reducedMotion: "reduce",
     });
     const page = await context.newPage();
-    await page.goto(`${BASE}/`);
+    await page.goto(`${BASE}${ROUTE}`);
     await page.evaluate(() => document.fonts.ready);
-    // Wait for visible artwork to finish decoding (hidden layers are skipped).
-    await page.waitForFunction(() =>
-      Array.from(document.images).every(
-        (img) =>
-          img.complete && (img.offsetParent === null || img.naturalWidth > 1),
-      ),
-    );
-    await page.evaluate(() =>
-      Promise.all(
-        Array.from(document.images)
-          .filter((img) => img.offsetParent !== null)
-          .map((img) => img.decode().catch(() => undefined)),
-      ),
-    );
-    await page.screenshot({ path: `${OUT}/${name}-home.png` });
-    // Pages that scroll (phones, tablet portrait) also get a full-page shot.
+    await waitForVisibleImages(page);
+    await page.screenshot({ path: `${OUT}/${name}-${SLUG}.png` });
+
+    // Continuous page: one view per section, scrolled to its anchor offset.
+    for (const id of SECTIONS) {
+      await page.evaluate((target) => {
+        document.getElementById(target)?.scrollIntoView();
+      }, id);
+      await page.waitForTimeout(150);
+      await waitForVisibleImages(page);
+      await page.screenshot({ path: `${OUT}/${name}-section-${id}.png` });
+    }
+
+    // Seams: both sections visible at once, the boundary mid-viewport.
+    for (const id of TRANSITIONS) {
+      await page.evaluate(() => {
+        for (const img of document.querySelectorAll("img[loading=lazy]")) {
+          img.loading = "eager";
+        }
+      });
+      const next = await page.evaluate((target) => {
+        const sections = [...document.querySelectorAll("[data-section]")];
+        const i = sections.findIndex((el) => el.id === target);
+        const a = sections[i];
+        const b = sections[i + 1];
+        if (!a || !b) return null;
+        const mid =
+          (a.getBoundingClientRect().bottom + b.getBoundingClientRect().top) /
+            2 +
+          window.scrollY;
+        window.scrollTo({
+          top: mid - window.innerHeight / 2,
+          behavior: "instant",
+        });
+        return b.id;
+      }, id);
+      if (!next) continue;
+      await page.waitForTimeout(150);
+      await waitForVisibleImages(page);
+      await page.screenshot({
+        path: `${OUT}/${name}-transition-${id}-${next}.png`,
+      });
+    }
+
+    // Pages that scroll also get a full-page shot (lazy images forced in).
     const scrolls = await page.evaluate(
       () => document.documentElement.scrollHeight > window.innerHeight,
     );
     if (scrolls) {
+      await page.evaluate(() => {
+        for (const img of document.querySelectorAll("img[loading=lazy]")) {
+          img.loading = "eager";
+        }
+        window.scrollTo(0, 0);
+      });
+      await page.waitForFunction(() =>
+        Array.from(document.images).every(
+          (img) =>
+            img.offsetParent === null || (img.complete && img.naturalWidth > 1),
+        ),
+      );
+      await page.waitForTimeout(150);
       await page.screenshot({
-        path: `${OUT}/${name}-full.png`,
+        path: `${OUT}/${name}-${SLUG}-full.png`,
         fullPage: true,
       });
+      await page.evaluate(() => window.scrollTo(0, 0));
     }
 
     const menu = page.getByRole("button", { name: "Open menu" });
     if (await menu.isVisible()) {
       await menu.click();
-      await page.screenshot({ path: `${OUT}/${name}-menu.png` });
+      await page.screenshot({ path: `${OUT}/${name}-${SLUG}-menu.png` });
     }
     await context.close();
   }

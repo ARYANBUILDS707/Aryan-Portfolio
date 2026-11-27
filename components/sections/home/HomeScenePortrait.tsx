@@ -26,7 +26,7 @@ export function HomeScenePortrait() {
 
   return (
     <div aria-hidden="true" className="mt-auto shrink-0 scene:hidden">
-      <div className="home-scene-portrait">
+      <div className="home-scene-portrait env-fade">
         <picture>
           <source media={PORTRAIT_SCENE_QUERY} srcSet={srcSet} sizes="100vw" />
           <img {...img} src={EMPTY_IMAGE} alt="" className="object-cover" />

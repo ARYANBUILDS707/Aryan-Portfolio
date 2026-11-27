@@ -64,7 +64,7 @@ interface BrandMarkProps {
 export function BrandMark({ className, compact = false }: BrandMarkProps) {
   return (
     <Link
-      href="/"
+      href="/#home"
       aria-label={`${site.brand}, home`}
       className={cn(
         "inline-flex shrink-0 items-center gap-[max(8px,calc(var(--u)*18))]",

@@ -6,6 +6,21 @@
  * desktop layout) and tablet landscape from 1024px. Mirrors
  * DESKTOP_SCENE_QUERY in lib/scene.ts.
  */
+/*
+ * `.env-fade` lengths (components layer): typed, default 0, and NOT
+ * inherited, so a nested decorative layer never picks up its parent's fade.
+ */
+@property --env-fade-top {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+@property --env-fade-bottom {
+  syntax: "<length-percentage>";
+  inherits: false;
+  initial-value: 0px;
+}
+
 @custom-variant scene {
   @media (width >= 1280px) {
     @slot;
@@ -32,6 +47,8 @@
   html {
     color-scheme: dark;
     -webkit-text-size-adjust: 100%;
+    /* In-page section links glide; reduced motion turns this off below. */
+    scroll-behavior: smooth;
   }
 
   body {
@@ -247,6 +264,11 @@
       0 0 0 1px color-mix(in srgb, var(--color-frame-line) 18%, transparent),
       0 0 5px color-mix(in srgb, var(--color-frame-line) 20%, transparent);
     background-color: var(--color-scene-mid);
+    /*
+     * One continuous sky for the whole scrolling page: the vertical gradient
+     * spans every section (sections are transparent, so there are no seams),
+     * while the sun bloom stays in the first viewport, behind Home.
+     */
     background-image:
       radial-gradient(
         ellipse 38% 42% at 59% 32%,
@@ -259,12 +281,68 @@
         var(--color-scene-mid) 48%,
         var(--color-scene-low) 100%
       );
+    background-size:
+      100% 100svh,
+      100% 100%;
+    background-repeat: no-repeat;
   }
 
   /*
-   * Home scene: covers the whole gutter box (frame border + gutters) so the
-   * full-window painting lines up with the reference; .site-frame clips it to
-   * the rounded interior.
+   * Sticky header (one for the whole page). Transparent over Home's sky at
+   * the top of the page, as approved; once the page scrolls it gets a solid
+   * sky panel so it stays legible over the sections passing beneath it.
+   * `data-scrolled` is set on <html> by HeaderScrollState.
+   */
+  .site-header {
+    transition:
+      background-color 200ms ease,
+      box-shadow 200ms ease;
+  }
+  html[data-scrolled] .site-header {
+    background-color: color-mix(
+      in srgb,
+      var(--color-scene-top) 94%,
+      transparent
+    );
+    box-shadow:
+      0 1px 0 color-mix(in srgb, var(--color-frame-line) 28%, transparent),
+      0 6px 18px color-mix(in srgb, var(--color-ink) 30%, transparent);
+  }
+
+  /*
+   * Portfolio sections on the continuous page. Anchor scrolls stop just under
+   * the sticky header. Home fills exactly the first viewport below the
+   * header (its artwork is sized to the window, not to the document).
+   */
+  .portfolio-section {
+    scroll-margin-top: var(--header-h);
+  }
+  .home-section {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(
+      100svh - var(--frame-gutter-top) - var(--frame-border) - var(--header-h)
+    );
+    /* /#home returns to the very top of the page. */
+    scroll-margin-top: calc(
+      var(--header-h) + var(--frame-gutter-top) + var(--frame-border)
+    );
+  }
+  /* Desktop: About is viewport-sized below the sticky header, as in M3. */
+  @media (width >= 1024px) {
+    .about-section {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(100svh - var(--header-h));
+    }
+  }
+
+  /*
+   * Home scene: exactly one window in size (100svh), reaching up behind the
+   * sticky header and out over the gutters, so the full-window painting lines
+   * up with the reference; .site-frame clips it to the rounded interior. It
+   * belongs to the Home section, never to the whole scrolling document. Its
+   * bottom dissolves into the page sky over --seam-fade (`.env-fade`).
    *
    * 16:9 and WIDER (1920×1080, 2560×1440, 1366×768…): `cover`, anchored
    * right-centre. The painting scales with the window width like the hero
@@ -273,10 +351,15 @@
   .home-scene {
     position: absolute;
     z-index: 0;
-    inset: calc(-1 * (var(--frame-gutter-top) + var(--frame-border)))
-      calc(-1 * (var(--frame-gutter-x) + var(--frame-border)))
-      calc(-1 * (var(--frame-gutter-bottom) + var(--frame-border)));
+    top: calc(
+      -1 * (var(--frame-gutter-top) + var(--frame-border) + var(--header-h))
+    );
+    right: calc(-1 * (var(--frame-gutter-x) + var(--frame-border)));
+    left: calc(-1 * (var(--frame-gutter-x) + var(--frame-border)));
+    height: 100svh;
     pointer-events: none;
+    /* Painting, sky wash and sky strip dissolve together (`.env-fade`). */
+    --env-fade-bottom: var(--seam-fade);
   }
   .home-scene__image {
     object-fit: cover;
@@ -349,7 +432,68 @@
     aspect-ratio: 1007 / 1562;
     margin-top: -43%;
     pointer-events: none;
-    mask-image: linear-gradient(180deg, transparent 0%, black 16%);
+    /* Top: sky tucked behind the hero. Bottom: dissolves into the page sky. */
+    --env-fade-top: 16%;
+    --env-fade-bottom: var(--seam-fade);
+  }
+
+  /*
+   * Inner-page landscape (LandscapeFooter): the painting's sky starts at
+   * #014ca8 and brightens toward the horizon; fading its top 40% lets it
+   * dissolve into the frame's scene gradient with no visible top edge.
+   */
+  .landscape-footer img {
+    --env-fade-top: 40%;
+  }
+
+  /*
+   * Environmental blending (reusable). Any decorative scene layer that meets
+   * another section gets `.env-fade` and sets how far it dissolves at the top
+   * and/or bottom (default 0 = hard edge). The bottom fade is eased: the art
+   * keeps most of its strength through the first third of the fade, then
+   * thins out, reaching full transparency before its edge. Fading to
+   * transparency (never to a colour) lets the one shared page sky show
+   * through, so sections can't disagree about the background.
+   */
+  .env-fade {
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0,
+      black var(--env-fade-top),
+      black calc(100% - var(--env-fade-bottom)),
+      color-mix(in srgb, black 80%, transparent)
+        calc(100% - var(--env-fade-bottom) * 0.62),
+      color-mix(in srgb, black 45%, transparent)
+        calc(100% - var(--env-fade-bottom) * 0.34),
+      color-mix(in srgb, black 14%, transparent)
+        calc(100% - var(--env-fade-bottom) * 0.12),
+      transparent 100%
+    );
+  }
+
+  /* Open sky between two portfolio sections (SectionSeam). */
+  .section-seam {
+    height: var(--seam-gap);
+  }
+
+  /*
+   * About: signature frame (ref 02-about.png): a 3u lime line with a 2px ink
+   * edge inside and out, softly rounded, over a light sky tint.
+   */
+  .signature-quote {
+    border: max(2px, calc(var(--u) * 3)) solid var(--color-lime);
+    border-radius: max(8px, calc(var(--u) * 12));
+    background: color-mix(in srgb, var(--color-scene-top) 35%, transparent);
+    box-shadow:
+      0 0 0 2px var(--color-ink),
+      inset 0 0 0 2px var(--color-ink);
+  }
+  /* About: tech tiles cast a short, soft shadow down onto the sky. */
+  .tech-tile__art {
+    filter: drop-shadow(
+      0 max(3px, calc(var(--u) * 6)) max(2px, calc(var(--u) * 4))
+        color-mix(in srgb, var(--color-ink) 55%, transparent)
+    );
   }
 
   .mobile-menu[open] {

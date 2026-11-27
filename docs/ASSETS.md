@@ -44,11 +44,23 @@ The full specification is in §2a below.
 
 ### About (`public/images/about/`)
 
-| File                 | Size (px) | Format                   | Alpha | Notes                                                                 | Status              |
-| -------------------- | --------- | ------------------------ | ----- | --------------------------------------------------------------------- | ------------------- |
-| `about-island.png`   | 1600×1200 | PNG                      | yes   | Grass-block island(s) the inventory tiles appear to scatter around    | Missing             |
-| Tech logos           | —         | SVG via `react-icons/si` | yes   | **No artwork needed**, rendered from icon components inside CSS tiles | Available (library) |
-| Inventory tile frame | —         | CSS                      | —     | Built with CSS bevels, no image                                       | Built in code       |
+| File                    | Size (px)                | Format                                  | Alpha | Notes                                                                                                                                                                                                                                      | Status                |
+| ----------------------- | ------------------------ | --------------------------------------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------- |
+| File                    | Size (px)                | Format                                  | Alpha | Notes                                                                                                                                                                                                                                      | Status                |
+| ---                     | ---                      | ---                                     | ---   | ---                                                                                                                                                                                                                                        | ---                   |
+| `about-cabin.png`       | 1672×941 (16:9), 2.38 MB | PNG                                     | no    | Cabin illustration in the About card. Served by `next/image` (AVIF/WebP), eager with high fetch priority (likely LCP).                                                                                                                     | ✅ Delivered, used    |
+| `tech-tile.png`         | 1254×1254, 1.38 MB       | PNG                                     | yes   | **Source, unchanged.** Grass-topped stone tile. Visible art is only x 148–1098, y 117–1109 (≈20% transparent margin each side).                                                                                                            | ✅ Delivered (source) |
+| `tech-tile-trimmed.png` | 480×501, 324 KB          | PNG                                     | yes   | **Derivative** used on the page: `tech-tile.png` cropped to its visible bounds plus a 4px margin (x 144, y 113, 959×1001), then resampled to 480 wide (2× the largest display size). Alpha preserved. All ten tiles share it: one request. | ✅ Generated in M3    |
+| `logo-playwright.svg`   | 400×400 vector, 5 KB     | SVG                                     | yes   | Official Playwright masks logo, copied unmodified from `playwright-core` (`lib/vite/traceViewer/playwright-logo.svg`, Apache-2.0). Simple Icons has no Playwright icon. Served as-is (Next never optimises SVG).                           | ✅ Added in M3        |
+| Other tech logos        | —                        | SVG via `react-icons/si` (Simple Icons) | yes   | TypeScript, React, Next.js, Node.js, PostgreSQL, Prisma, Redis, FastAPI, Tailwind CSS, in brand colours (`--color-tech-*`; Next.js/Prisma in cream, PostgreSQL lifted for contrast on stone)                                               | Available (library)   |
+
+The earlier `about-island.png` / CSS inventory-tile plan is superseded by the M3 reference: tiles use the supplied tile artwork.
+
+### Shared (`public/images/shared/`)
+
+| File                   | Size (px)               | Format | Alpha | Notes                                                                                                                                                                                                                                                                 | Status                      |
+| ---------------------- | ----------------------- | ------ | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------- |
+| `landscape-footer.png` | 2172×724 (3:1), 1.88 MB | PNG    | no    | Snowy mountains, forest, pixel clouds and a grassy foreground. Used by the reusable `LandscapeFooter` on inner pages (not Home): full frame width, bottom edge, top 40% faded into the page gradient (its sky starts at `#014ca8`). Lazy-loaded through `next/image`. | ✅ Delivered, used on About |
 
 ### Projects (`public/images/projects/`)
 
@@ -158,6 +170,7 @@ No separate laptop artwork is needed or planned.
 
 - **M2 (Home scene):** `home-scene.png` ✅ delivered (1672×941; 3840×2160 re-export deferred). `home-scene-mobile.png` ✅ delivered (1007×1562; a 1290×2000 re-export would sharpen 430px phones at 3× and tablet portrait, deferred with the desktop re-export). No tablet artwork needed. The ambient layers are optional. The resume PDF is delivered and **View Resume** is live.
 - **Still needed:** the Contact reference mockup, plus mobile references if they exist.
-- **Blocking per page:** About (about island, grass block), Projects (3 illustrations), Experience (scene), Achievements (trophy), Contact (portal). These page plans may move to the same full-scene approach once their references arrive.
+- **About:** ✅ complete (cabin, tile, shared landscape).
+- **Blocking per page:** Projects (3 illustrations), Experience (scene), Achievements (trophy), Contact (portal). These page plans may move to the same full-scene approach once their references arrive.
 - **Shared:** app icons and the OG image. The shared clouds, mountains and islands become optional if each scene is a full illustration.
 - **Built in code (no artwork needed):** the brand bracket SVG, pixel buttons and tiles, the frame, sky gradients and the portal glow.

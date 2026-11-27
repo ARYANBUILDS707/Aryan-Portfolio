@@ -32,6 +32,14 @@ const nextConfig: NextConfig = {
   async headers() {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
+  /*
+   * About lives on the continuous root page (docs/ARCHITECTURE.md). Old
+   * /about links and bookmarks land on its section; the fragment is carried
+   * in the Location header and browsers scroll to it.
+   */
+  async redirects() {
+    return [{ source: "/about", destination: "/#about", permanent: true }];
+  },
 };
 
 export default nextConfig;

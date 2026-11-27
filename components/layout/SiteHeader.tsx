@@ -11,10 +11,13 @@ import { NavLinks } from "./NavLinks";
  * (218×61) at the right inset. Nav labels sit 8u above the CTA's centre line
  * (ref: label caps y 63–79 vs CTA centre 78). Six items fit from xl (1280px) up; below that
  * the nav collapses into MobileMenu.
+ *
+ * One sticky header for the whole continuous page; its height is the
+ * --header-h token (tokens.css), which Home and anchor offsets rely on.
  */
 export function SiteHeader() {
   return (
-    <header className="relative z-20 flex items-center gap-4 px-[var(--frame-pad-x)] pt-[var(--header-pad-top)]">
+    <header className="site-header sticky top-0 z-30 flex h-[var(--header-h)] items-center gap-4 px-[var(--frame-pad-x)] pt-[var(--header-pad-top)]">
       <BrandMark />
 
       <span

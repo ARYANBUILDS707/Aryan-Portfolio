@@ -1,0 +1,36 @@
+import Image from "next/image";
+import landscape from "@/public/images/shared/landscape-footer.png";
+import { cn } from "@/lib/cn";
+
+interface LandscapeFooterProps {
+  className?: string;
+}
+
+/*
+ * Decorative lower environment for inner pages (docs/ASSETS.md,
+ * landscape-footer.png, 2172×724): snowy mountains, forest, clouds and a
+ * grassy foreground. Place it as the first child of a `relative` page wrapper
+ * that fills <main>: it spans the full frame width at its own aspect ratio,
+ * sits on the frame's bottom edge (the frame clips the corners) and its sky
+ * fades into the page gradient over the top 40% (`.env-fade`, length set in
+ * `.landscape-footer img`), so it never reads as a separate banner. Page content must be
+ * `relative z-10` to sit above it. Not used on Home.
+ */
+export function LandscapeFooter({ className }: LandscapeFooterProps) {
+  return (
+    <div
+      aria-hidden="true"
+      className={cn(
+        "landscape-footer pointer-events-none absolute inset-x-0 bottom-0 z-0",
+        className,
+      )}
+    >
+      <Image
+        src={landscape}
+        alt=""
+        sizes="100vw"
+        className="env-fade h-auto w-full"
+      />
+    </div>
+  );
+}

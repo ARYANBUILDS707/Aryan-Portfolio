@@ -41,6 +41,8 @@ If these documents disagree, the order of precedence is: **reference mockups →
 7. **Accessible by default:** semantic landmarks, one `h1` per page, visible focus, full keyboard support, `alt=""` for decorative art, WCAG 2.2 AA contrast, and `prefers-reduced-motion` respected everywhere.
 8. **No secrets in the repo.** This site needs none. If one ever appears necessary, stop and ask.
 9. **Ship small.** Follow [docs/ROADMAP.md](docs/ROADMAP.md) one milestone at a time. Do not build pages ahead of their milestone.
+10. **One continuous page.** The portfolio is a single scrolling homepage (decision of 27 Nov 2026). Every primary section (Home, About & Tech Stack, Projects, Experience, Achievements, Contact) is built as a `PortfolioSection` block of `app/page.tsx`, in that order, linked as `/#<id>`, with its old route redirecting to the anchor. Do not add new top-level page routes for primary sections; only future detail pages (e.g. `/projects/[slug]`) may be separate routes. Never add empty placeholder sections to the page. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §2b.
+11. **Seamless world between sections.** Sections are transparent over the one page sky; never give a section its own background or a rectangular band. Put a `SectionSeam` between every two `PortfolioSection`s, and give any decorative art that meets a boundary `.env-fade` with `--env-fade-top`/`--env-fade-bottom: var(--seam-fade)`, fading to transparency, never to a colour. Verify with a screenshot centred on the seam (`SHOT_TRANSITIONS`) and extend `tests/e2e/transition.spec.ts`. See [docs/DESIGN.md](docs/DESIGN.md) §6.
 
 ## Coding conventions
 

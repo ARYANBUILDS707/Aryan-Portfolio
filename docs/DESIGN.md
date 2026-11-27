@@ -121,6 +121,7 @@ Both load through `next/font/google` (self-hosted at build, `display: swap`), in
 | ---------------- | -------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------- |
 | Name (`display`) | Press Start 2P | 88 (floor 32px), lh 1.12               | 0        | Uppercase, `.text-pixel-3d`. 88px makes glyph pixels exactly 11px                      |
 | Page heading     | Press Start 2P | 60 (floor 28px)                        | 0        | `.text-pixel-3d`                                                                       |
+| Title (`title`)  | Press Start 2P | 40 (floor 26px), lh 1.25               | 0        | About h1, **mixed case** (`PixelHeading uppercase={false}`; default stays uppercase)   |
 | Wordmark         | Press Start 2P | 26 (floor 15px)                        | 0        | The "." gets −0.3em side margins so it reads ARYAN.DEV                                 |
 | Eyebrow          | Lexend 700     | 26 (floor 15px)                        | 0.3em    | Uppercase                                                                              |
 | Role             | Lexend 700     | 27 (floor 14px)                        | 0.28em   | Uppercase, one line                                                                    |
@@ -182,7 +183,8 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 - **≥1280 (xl):** brand, then a divider, then six links centred in the remaining space, then Let's Build. Achievements is accommodated by shrinking the nav text from 22px to 21px and the gaps from 72px to 44px at the reference width. At 1280 there's still room around each item.
 - **640–1279:** brand + Let's Build + menu button.
 - **<640:** brand + menu button. Let's Build moves inside the menu.
-- The header is static (not sticky) and sits inside the frame, as in the reference.
+- **Sticky** (continuous page, M3 revision): one header for the whole page, `position: sticky` at the top of the viewport inside the frame. At the top of the page it is transparent over Home's sky, exactly as in the reference; once the page scrolls it shows a solid sky panel (`--color-scene-top` at 94%, a faint frame-line edge and a soft shadow) so it stays legible over the sections beneath. Its height is the `--header-h` token (padding + 48px menu button below xl, padding + 61u CTA from xl).
+- Links: Home → `/#home`, About → `/#about`; Projects, Experience, Achievements, Contact keep their routes until those sections are built. The logo goes to `/#home`. The active item follows the section in view.
 
 ### Home `/`
 
@@ -202,15 +204,38 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 
 ### About, Projects, Experience, Achievements, Contact
 
-Unchanged from the brief **[verify against their references]**:
+### Continuous page (M3 revision, 27 Nov 2026)
 
-- **About:** "A Curious Builder", a short intro, the signature line, and scattered inventory tiles (a grid on mobile).
+- **Order:** Home, About & Tech Stack (built), then Projects, Experience, Achievements, Contact as they are built. All on `/`; see ARCHITECTURE.md §2b.
+- **One frame** around the whole scrolling document (rounded at the very top and bottom), **one sticky header**, sections transparent over **one continuous sky**: the frame's vertical gradient (`scene-top → scene-mid → scene-low`) spans the whole page and the sun bloom stays in the first viewport. No per-section boxes or repeated frames.
+- **Environmental blending (reusable; M3 refinement, 27 Nov 2026).** The page must read as one world, never as stacked pages. Three rules, used for every section boundary:
+  1. **One sky.** Sections and seams are transparent (no backgrounds of their own); only the frame paints the sky. Nothing may fade _to a colour_: decorative art fades _to transparency_, so the shared sky shows through and there is no colour break.
+  2. **Dissolve the art, eased.** A section's decorative scene layer gets `.env-fade` and sets `--env-fade-bottom` (and/or `--env-fade-top`) to `var(--seam-fade)`: 190u at the reference, **clamped 120–220px** (120px on phones and tablets, ~164px at 1440, 190px at 1672, 218px at 1920). The mask keeps the art strong through the first third of the fade (80% → 45% → 14% → 0%), so it thins out like distance haze rather than a gradient band, and reaches full transparency before the layer's edge. Fade lengths are `@property` lengths (typed, not inherited).
+  3. **Open sky between sections.** A `SectionSeam` (decorative, `aria-hidden`) of `--seam-gap` (72u, min 40px) sits between every pair of `PortfolioSection`s. It belongs to neither section, so anchor jumps and each section's own composition are untouched, and the next section's content never starts against the previous art.
+  - **Home → About today:** Home's desktop scene layer (painting, sky wash and sky strip together) and the portrait painting dissolve over `--seam-fade`; the About landscape uses the same class for its top 40%. The fade sits in the bottom of Home's first viewport, so the lowest forest and cliff thin out; the approved composition above it is unchanged.
+  - **Measured:** `tests/e2e/transition.spec.ts` samples the rendered pixels across the seam at five desktop/tablet sizes and on phones: no row-to-row colour step ≥ 8 (out of 255) over the fade's last third and the seam, Home's last rows match the open sky (< 6), seam ≥ 40px, fade 120–220px, all sections transparent.
+- **Sizing:** Home is exactly the first viewport. On desktop (lg+) About is one viewport tall below the sticky header (`100svh − --header-h`), so an anchor jump shows the whole composition at once. Phones and tablets keep natural content height and scroll.
+- **Motion:** section links glide (`scroll-behavior: smooth`); `prefers-reduced-motion` makes them instant. No scroll snapping.
+
+**About & Tech Stack `#about` (M3, implemented against `references/02-about.png`)**
+
+- **Desktop (lg, 1024px+):** content up to 1460u wide, centred. Two columns: the cabin card (620u wide at the painting's own 16:9 ratio, radius 40u, 4u cream border, soft ink shadow) and, 64u to its right, eyebrow ABOUT ME (Lexend 700, 19u, 0.3em), the h1 "A Curious Builder" (Press Start 2P 40u, mixed case, green extrusion), three paragraphs (Lexend 21u/1.3, up to 740u wide, p3 on one line as in the reference) and the signature frame (3u lime line with a 2px ink edge inside and out, radius 12u, pixel "66 … 99" marks in lime, Press Start 2P 15u text).
+- **Tech Stack:** the h2 TECH STACK (Lexend 700, 22u, 0.3em) between two 245u cream rules with the four-petal pixel ornament on each side (`PixelOrnament`, shared with `PixelDivider`). Ten tiles (`tech-tile-trimmed.png`, ~136u wide, real logo 38u and Lexend 18u label over the stone face, short soft drop shadow).
+  - **Staggered rows from md (768px) up:** an 11-column grid where every tile spans two columns. Upper-row tiles (TypeScript, React, Next.js, Node.js, PostgreSQL) start on odd columns, lower-row tiles (Prisma, Redis, FastAPI, Tailwind CSS, Playwright) on even columns, so the lower row sits half a step right. Small static drops (0–14u) give the reference's gentle arc; with the 12u row gap every pair of tiles stays at least 8u apart. No absolute positioning, no connecting lines, no animation.
+  - **Phones:** a centred wrapping row of 100px tiles (2–3 per row), no stagger.
+- **Landscape:** `LandscapeFooter` (reusable, `components/ui`) spans the full frame width at the bottom edge, behind the content, and fades in over its top 40%, so it reads as the lower part of the scene rather than a banner. Below lg the page keeps a bottom padding of 12% of its width so the grassy foreground shows under the tiles.
+- **Fit:** on 16:9 and 16:10 desktops (1280–2560) the whole About composition fits the viewport below the sticky header; tablets and phones scroll naturally. Headings on the continuous page: "A Curious Builder" is an `h2` (the page's `h1` is the Home name) and TECH STACK an `h3`; visuals unchanged.
+- **Tablet:** 1024×768 keeps the two columns (px floors apply); 768×1024 stacks the intro (cabin first) and keeps the staggered tiles.
+- **Phones:** cabin, then text; the h1 wraps to two lines; the signature frame is full width with the motto on two balanced lines.
+
+Still unchanged from the brief **[verify against their references]**:
+
 - **Projects:** three independent vertical cards. Detail routes are deferred.
 - **Experience:** a timeline / quest log.
 - **Achievements:** the single featured 1st Place.
 - **Contact:** "Let's Build Together", three link buttons and a portal scene. No form.
 
-In M1 each of these is a heading-only stub.
+Projects, Experience, Achievements and Contact are still heading-only stubs.
 
 ## 7. Content density
 

@@ -44,5 +44,39 @@ export interface PageCopy {
   heading: string;
 }
 
-export type PageKey =
-  "about" | "projects" | "experience" | "achievements" | "contact";
+export type PageKey = "projects" | "experience" | "achievements" | "contact";
+
+/** Logos available for tech tiles (components/sections/about/TechLogo.tsx). */
+export type TechLogoKey =
+  | "typescript"
+  | "react"
+  | "nextjs"
+  | "nodejs"
+  | "postgresql"
+  | "prisma"
+  | "redis"
+  | "fastapi"
+  | "tailwindcss"
+  | "playwright";
+
+export interface TechItem {
+  /** Visible label, exactly as approved in docs/CONTENT.md. */
+  name: string;
+  logo: TechLogoKey;
+}
+
+export interface AboutContent {
+  eyebrow: string;
+  /** Page h1, rendered in mixed case. */
+  heading: string;
+  paragraphs: readonly string[];
+  signature: string;
+  /** Alt text for the cabin illustration. */
+  cabinAlt: string;
+  techHeading: string;
+  /**
+   * Featured technologies on About, in display order: the first five form the
+   * upper row, the last five the offset lower row on wider screens.
+   */
+  featuredTech: readonly TechItem[];
+}

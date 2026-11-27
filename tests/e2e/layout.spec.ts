@@ -3,16 +3,20 @@ import { expect, test } from "@playwright/test";
 
 /** M1 layout shell: navigation, mobile menu, links, accessibility. */
 
+/** Nav targets: sections of the continuous page, then routes still separate. */
 const NAV = [
-  { label: "Home", path: "/" },
-  { label: "About", path: "/about" },
+  { label: "Home", path: "/#home" },
+  { label: "About", path: "/#about" },
   { label: "Projects", path: "/projects" },
   { label: "Experience", path: "/experience" },
   { label: "Achievements", path: "/achievements" },
   { label: "Contact", path: "/contact" },
 ] as const;
 
-for (const { path } of NAV) {
+/** Every distinct document (About is a section of "/"). */
+const ROUTES = ["/", "/projects", "/experience", "/achievements", "/contact"];
+
+for (const path of ROUTES) {
   test(`${path} has one h1 and no WCAG A/AA axe violations`, async ({
     page,
   }) => {
@@ -27,7 +31,7 @@ for (const { path } of NAV) {
 }
 
 test("no placeholder or empty links on any route", async ({ page }) => {
-  for (const { path } of NAV) {
+  for (const path of ROUTES) {
     await page.goto(path);
     const hrefs = await page
       .locator("a")
@@ -63,7 +67,7 @@ test("skip link is the first focusable element and targets main", async ({
 test.describe("desktop navigation", () => {
   test.skip(({ isMobile }) => isMobile, "desktop only");
 
-  test("every nav item reaches its page and is marked current", async ({
+  test("every nav item reaches its section or page and is marked current", async ({
     page,
   }) => {
     await page.goto("/");
@@ -71,6 +75,9 @@ test.describe("desktop navigation", () => {
     for (const { label, path } of NAV) {
       await nav.getByRole("link", { name: label, exact: true }).click();
       await expect(page).toHaveURL(path);
+      if (path.startsWith("/#")) {
+        await expect(page.locator(path.slice(1))).toBeInViewport();
+      }
       await expect(
         nav.getByRole("link", { name: label, exact: true }),
       ).toHaveAttribute("aria-current", "page");
@@ -119,5 +126,21 @@ test.describe("mobile navigation", () => {
     await dialog.getByRole("link", { name: "Achievements" }).click();
     await expect(page).toHaveURL("/achievements");
     await expect(dialog).toBeHidden();
+  });
+
+  test("choosing About scrolls the page to About and closes the menu", async ({
+    page,
+  }) => {
+    await page.goto("/");
+    await page.getByRole("button", { name: "Open menu" }).click();
+    const dialog = page.getByRole("dialog", { name: "Site menu" });
+    await dialog.getByRole("link", { name: "About", exact: true }).click();
+    await expect(dialog).toBeHidden();
+    await expect(page).toHaveURL("/#about");
+    await expect(page.locator("#about")).toBeInViewport();
+    await page.getByRole("button", { name: "Open menu" }).click();
+    await expect(
+      dialog.getByRole("link", { name: "About", exact: true }),
+    ).toHaveAttribute("aria-current", "page");
   });
 });

@@ -4,7 +4,7 @@
 
 ## 0. Reference analysis — `home-desktop.png`
 
-**Image:** 1672×941 px PNG (≈16:9), a single desktop viewport. All "ref px" values below are measured at that size. Implementation scales them fluidly with `clamp(min, ref/16.72 vw, ref)`, so the layout matches the reference exactly at 1672px wide and scales down proportionally.
+**Image:** 1672×941 px PNG (≈16:9), a single desktop viewport. All "ref px" values below are measured at that size. Implementation writes every metric as `max(floor, ref × --u)`, where `--u` is one reference pixel: the 1672×941 mockup scaled to **fit** the window, `min(100vw / 1672, 100dvh / 941)` (`styles/tokens.css`). The layout matches the reference exactly at 1672×941, scales up without a cap (×1.148 at 1920×1080) and down proportionally, and below 16:9 is width-limited, so it sizes exactly as a vw value would. See §9.
 
 ### Visual hierarchy (eye path)
 
@@ -115,18 +115,18 @@ The frame interior is a vertical gradient `scene-top → scene-mid (48%) → sce
 
 Both load through `next/font/google` (self-hosted at build, `display: swap`), in [`lib/fonts.ts`](../lib/fonts.ts). The Minecraft font is never used.
 
-### Type specs (ref px at 1672 → fluid)
+### Type specs (ref px at 1672 → `max(floor, ref × --u)`)
 
-| Use              | Font / weight  | Size (ref)                                                | Tracking | Notes                                                             |
-| ---------------- | -------------- | --------------------------------------------------------- | -------- | ----------------------------------------------------------------- |
-| Name (`display`) | Press Start 2P | `clamp(32px, 5.263vw, 88px)`, lh 1.12                     | 0        | Uppercase, `.text-pixel-3d`. 88px makes glyph pixels exactly 11px |
-| Page heading     | Press Start 2P | `clamp(28px, 3.6vw, 60px)`                                | 0        | `.text-pixel-3d`                                                  |
-| Wordmark         | Press Start 2P | `clamp(15px, 1.56vw, 26px)`                               | 0        | The "." gets −0.3em side margins so it reads ARYAN.DEV            |
-| Eyebrow          | Lexend 700     | `clamp(15px, 1.55vw, 26px)`                               | 0.3em    | Uppercase                                                         |
-| Role             | Lexend 700     | `clamp(14px, 1.62vw, 27px)`                               | 0.28em   | Uppercase, one line                                               |
-| Tagline          | Lexend 400     | `clamp(18px, 1.75vw, 29px)`, lh 1.22                      | 0        | Max 13.6em, so it breaks after "things"                           |
-| Nav              | Lexend 600     | `clamp(15px, 1.26vw, 21px)`                               | 0        | 21px instead of the ref's 22px to fit six items                   |
-| Buttons          | Lexend 600     | md `clamp(15px,1.32vw,22px)`, lg `clamp(16px,1.4vw,23px)` | 0        |                                                                   |
+| Use              | Font / weight  | Size (ref)                             | Tracking | Notes                                                                                  |
+| ---------------- | -------------- | -------------------------------------- | -------- | -------------------------------------------------------------------------------------- |
+| Name (`display`) | Press Start 2P | 88 (floor 32px), lh 1.12               | 0        | Uppercase, `.text-pixel-3d`. 88px makes glyph pixels exactly 11px                      |
+| Page heading     | Press Start 2P | 60 (floor 28px)                        | 0        | `.text-pixel-3d`                                                                       |
+| Wordmark         | Press Start 2P | 26 (floor 15px)                        | 0        | The "." gets −0.3em side margins so it reads ARYAN.DEV                                 |
+| Eyebrow          | Lexend 700     | 26 (floor 15px)                        | 0.3em    | Uppercase                                                                              |
+| Role             | Lexend 700     | 27 (floor 14px)                        | 0.28em   | Uppercase, one line                                                                    |
+| Tagline          | Lexend 400     | 28 (floor 18px), lh 1.22               | 0        | Max 13.6em, so it breaks after "things"                                                |
+| Nav              | Lexend 600     | 22.5 (floor 15px)                      | 0        | Six items. Labels sit 8u above the CTA centre line; underline 13u under the caps (ref) |
+| Buttons          | Lexend 600     | md 22 (floor 15px), lg 23 (floor 16px) | 0        | Hero CTAs 72u tall, 28u apart; social tiles 66u, 14u apart, icons 32u                  |
 
 ### Dimensional pixel type (`.text-pixel-3d`)
 
@@ -147,7 +147,7 @@ The approach is static, has no blur, needs no images, works in every browser and
 
 ## 4. Shape language
 
-- **Viewport frame:** `.site-frame`. A 2px `frame-line` (`#92E9FD`) border with radius `clamp(18px, 2.65vw, 44px)` and a subtle falloff (1px ring at 18% opacity and a 5px glow at 20%). The heavy neon halo was removed in M1 acceptance to match the reference. Gutter: `clamp(8px,1.75vw,29px)` at the sides and bottom, `clamp(8px,1.2vw,20px)` at the top.
+- **Viewport frame:** `.site-frame`. A 2px `frame-line` (`#92E9FD`) border with radius 44u (floor 18px) and a subtle falloff (1px ring at 18% opacity and a 5px glow at 20%). The heavy neon halo was removed in M1 acceptance to match the reference. Gutter: 29u (floor 8px) at the sides and bottom, 20u (floor 8px) at the top. The border stays 2px at every size.
 - **Pixel-cut boxes:** `.pixel-box`. Every corner is cut as a **3-step staircase** using `clip-path`, with step size `--notch` (2px, or 3px from xl up). The element paints the ink outline. `::before` paints the fill inset by 2px with the same notch, plus the bevels.
   - **Primary** (`.pixel-box--primary`): lime fill, `lime-highlight` 2px top bevel, `lime-shade` 3px bottom bevel, ink label.
   - **Secondary** (`.pixel-box--secondary`): ink outline, then a 2px cream inner line, then `panel` fill, with a cream label.
@@ -186,10 +186,15 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 
 ### Home `/`
 
-- **Desktop:** the text column on the left, using the measurements in §0. Behind the whole frame interior sits one **full-scene illustration** (`home-scene.png`): sky, sun, castle island with waterfalls, the character and dog, the grass cliff, the cherry tree and the mountains. It's drawn with `object-fit: cover` and anchored right-centre. Optional ambient layers (clouds, small islands, petals) float above it. The left 42% and the CTA band stay quiet (ASSETS.md §2a).
-- **Tablet (768–1279):** the same painting, cropped from the left (quiet sky) by the cover/right anchor. `home-scene-tablet.png` is used only if that crop doesn't hold up.
-- **Mobile (<768):** the text column first, then `home-scene-mobile.png` (portrait recomposition) below it, fading into the sky at the top.
-- **Status:** the text column is implemented, and **View Resume** is live (27 Nov 2026) next to Explore My World: one row from `sm` up, stacking only on phones. **The scene is not implemented** until the production artwork is delivered (M2).
+- **Desktop (xl, 1280px+):** the text column on the left, using the measurements in §0. Behind the whole frame interior sits one **full-scene illustration** (`home-scene.png`): sky, sun, castle island with waterfalls, the character and dog, the grass cliff, the cherry tree and the mountains. It spans the full window (frame and gutters) and the frame clips it. The left 42% and the CTA band stay quiet (ASSETS.md §2a). The responsive strategy (final, M2):
+  - **16:9 and wider** (1920×1080, 2560×1440, 1672×941, 1366×768, 1280×720): `object-fit: cover`, anchored right-centre. The painting and the text share one scale, so the approved composition is exact; only sky and ground rows crop on wider windows.
+  - **Taller than 16:9** (laptops: 1512×982, 1440×900, 1280×800, up to 5:4): `cover` would scale the painting by height and crop its left side, pushing the castle and small island into the text. Instead it is **width-fitted** (`object-fit: contain`), **bottom-anchored**, at the same scale as the text (`--u`), so every subject keeps its reference position relative to the text and nothing on the right is cropped. The strip it leaves at the top (`--u-slack` tall) is CSS sky, `scene-top → scene-art-edge` (the painting's measured top-edge colour), and the painting fades in over up to 48u, so there is no seam. Media query: `(width >= 1280px) and (aspect-ratio < 1672 / 941)`, so exactly 16:9 keeps the cover rules.
+  - **Hero spacing on taller windows:** the column follows the lowered painting but lags it by `--u-lag` = min(40% of the slack, 50u). That keeps the header from floating over an empty band on laptops while holding the reference clearances on very tall windows. The lag is shared out below the divider: ½ before the CTAs, ¼ before the socials, ¼ left at the bottom.
+  - **Clearances held at every desktop size** (`tests/e2e/home.spec.ts`, plus a live-resize sweep of 1,793 window sizes from 1280×700 to 2560×1500): no hero text, divider, CTA or social tile within 24u of the small island, castle slab or waterfall; the character and dog fully inside the frame; continuous change while resizing (≤ 8px per 8px step).
+  - **Known trade-off:** on very tall windows (5:4, e.g. 1280×1024) a tall band of plain sky sits between the header and the hero. The topmost cherry petals at the far right fade into the sky strip on all taller windows.
+- **Tablet (768–1279):** **pending.** The desktop scene is hidden and never downloaded below xl; the CSS sky gradient shows. A tablet treatment is decided with the tablet/mobile artwork task.
+- **Mobile (<768):** **pending.** Planned: the text column first, then `home-scene-mobile.png` (portrait recomposition) below it, fading into the sky at the top. The artwork has not been delivered.
+- **Status (27 Nov 2026):** the text column, **View Resume** and **Explore My World** are live, and the desktop scene is integrated with the responsive strategy above. Mobile and tablet artwork are pending.
 
 ### About, Projects, Experience, Achievements, Contact
 
@@ -224,7 +229,9 @@ Animate only `transform` and `opacity`. Never loop motion on text. Nothing flash
 
 ## 9. Responsive breakpoints
 
-Tailwind defaults: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536. Metrics scale fluidly and cap at the reference width (1672). Above 1672 the frame keeps growing, but type and components stay at their reference size.
+Tailwind defaults: `sm` 640, `md` 768, `lg` 1024, `xl` 1280, `2xl` 1536. Metrics are `max(floor, ref × --u)` with `--u = min(100vw / 1672, 100dvh / 941)`. There is **no cap**: above 1672 everything keeps scaling with the window, in step with the scene art (the old vw clamps froze at 1672px and left the hero undersized on large monitors). Below 16:9 `--u` is width-limited. Px floors keep phones and tablets readable.
+
+Spare-height tokens (`styles/tokens.css`): `--u-slack` = `100dvh − 941u`, the height left over when the window is taller than 16:9 (0 otherwise); `--u-lag` = `min(--u-slack × 0.4, 50u)`. The Home scene and hero use them from `xl` up (§6 Home).
 
 ## 10. Imagery
 

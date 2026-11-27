@@ -67,17 +67,20 @@ export function BrandMark({ className, compact = false }: BrandMarkProps) {
       href="/"
       aria-label={`${site.brand}, home`}
       className={cn(
-        "inline-flex shrink-0 items-center gap-[clamp(8px,1.08vw,18px)]",
+        "inline-flex shrink-0 items-center gap-[max(8px,calc(var(--u)*18))]",
         className,
       )}
     >
       <BracketIcon
-        className={cn("h-auto", compact ? "w-9" : "w-[clamp(36px,3.6vw,60px)]")}
+        className={cn(
+          "h-auto",
+          compact ? "w-9" : "w-[max(36px,calc(var(--u)*60))]",
+        )}
       />
       <span
         className={cn(
           "text-pixel-3d whitespace-nowrap pb-[0.15em]",
-          compact ? "text-[15px]" : "text-[clamp(15px,1.56vw,26px)]",
+          compact ? "text-[15px]" : "text-[max(15px,calc(var(--u)*26))]",
         )}
       >
         <Wordmark text={site.brand} />

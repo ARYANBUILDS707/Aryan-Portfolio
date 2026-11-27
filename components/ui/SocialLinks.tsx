@@ -23,7 +23,7 @@ interface SocialLinksProps {
   className?: string;
 }
 
-/** Square pixel-cut icon tiles (64px at reference width, 15px gaps). */
+/** Square pixel-cut icon tiles (66px at reference size, 14px gaps; icons 32px). */
 export function SocialLinks({
   links = site.social,
   className,
@@ -31,7 +31,7 @@ export function SocialLinks({
   return (
     <ul
       className={cn(
-        "flex items-center gap-[clamp(10px,0.9vw,15px)]",
+        "flex items-center gap-[max(10px,calc(var(--u)*14))]",
         className,
       )}
     >
@@ -47,7 +47,7 @@ export function SocialLinks({
                 ? { target: "_blank", rel: "noopener noreferrer" }
                 : {})}
             >
-              <span className="pixel-box pixel-box--secondary inline-flex size-[clamp(44px,3.83vw,64px)] items-center justify-center text-[clamp(20px,1.8vw,30px)] [&>svg]:size-[1em]">
+              <span className="pixel-box pixel-box--secondary inline-flex size-[max(44px,calc(var(--u)*66))] items-center justify-center text-[max(20px,calc(var(--u)*32))] [&>svg]:size-[1em]">
                 {ICONS[link.kind]}
               </span>
             </a>

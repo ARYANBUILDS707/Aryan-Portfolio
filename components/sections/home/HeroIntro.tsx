@@ -7,27 +7,40 @@ import { PixelHeading } from "@/components/ui/PixelHeading";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 
 /*
- * Home hero text column. The full-scene artwork (docs/ASSETS.md §2a) is added
- * behind it in M2 once the production files arrive.
- * Reference (1672px): column starts 129px inside the frame, ~500px wide;
- * eyebrow 26px/0.3em, name 88px pixel type on two lines, role 27px/0.28em,
- * tagline 29px/1.22, CTA row 30px gap, socials 64px tiles.
+ * Home hero text column, over the full-scene artwork (HomeScene).
+ * Every metric is reference px × --u (styles/tokens.css), so the column keeps
+ * the mockup's proportions against the art at any window size instead of
+ * freezing at 1672px. Reference (1672×941): column 129px inside the frame,
+ * ~500px wide; eyebrow 26px/0.3em, name 88px pixel type on two lines, role
+ * 27px/0.28em, tagline 28px/1.22, CTAs 72px tall with a 28px gap, socials
+ * 66px tiles.
+ *
+ * Vertical placement: 56u under the header, as in the reference. On windows
+ * taller than 16:9 (xl+, where the scene shows) the painting is width-fitted
+ * and drops by the extra height (--u-slack, see globals.css). The column
+ * follows it, lagging by --u-lag (40% of the slack, at most 50u) so the
+ * header doesn't float over a tall empty band on laptops. The lag is shared
+ * out below: half before the CTAs, a quarter before the socials, a quarter
+ * left at the bottom. Capping the lag keeps the reference's clearances on
+ * very tall windows (5:4). Horizontal clearance from the islands, castle and
+ * waterfall is the reference's own, because text and art share one scale
+ * (--u) on those windows.
  */
 export function HeroIntro() {
   const [first, ...rest] = site.name.split(" ");
   return (
     <section
       aria-labelledby="hero-name"
-      className="flex w-full flex-col pt-[clamp(24px,3.4vw,56px)] pb-12 pl-[clamp(20px,7.7vw,129px)] pr-[var(--frame-pad-x)] *:max-w-[clamp(280px,30vw,500px)]"
+      className="relative flex w-full flex-col pt-[max(24px,calc(var(--u)*56))] pb-12 xl:pt-[calc(var(--u)*56_+_var(--u-slack)_-_var(--u-lag))] pl-[max(20px,calc(var(--u)*129))] pr-[var(--frame-pad-x)] *:max-w-[max(280px,calc(var(--u)*500))]"
     >
-      <p className="font-sans text-[clamp(15px,1.55vw,26px)] font-bold uppercase leading-none tracking-[0.3em]">
+      <p className="font-sans text-[max(15px,calc(var(--u)*26))] font-bold uppercase leading-none tracking-[0.3em]">
         {home.eyebrow}
       </p>
 
       <PixelHeading
         level={1}
         size="display"
-        className="mt-[clamp(14px,1.5vw,25px)] max-w-none!"
+        className="mt-[max(14px,calc(var(--u)*25))] max-w-none!"
       >
         <span id="hero-name">
           <span className="block">{first}</span>{" "}
@@ -35,22 +48,22 @@ export function HeroIntro() {
         </span>
       </PixelHeading>
 
-      <p className="mt-[clamp(4px,0.5vw,8px)] whitespace-nowrap font-sans text-[clamp(14px,1.62vw,27px)] font-bold uppercase leading-none tracking-[0.28em] max-w-none!">
+      <p className="mt-[max(4px,calc(var(--u)*8))] whitespace-nowrap font-sans text-[max(14px,calc(var(--u)*27))] font-bold uppercase leading-none tracking-[0.28em] max-w-none!">
         {site.role}
       </p>
 
-      <PixelDivider className="mt-[clamp(14px,1.35vw,22px)]" />
+      <PixelDivider className="mt-[max(14px,calc(var(--u)*19))]" />
 
-      <p className="mt-[clamp(14px,1.35vw,22px)] max-w-[13.6em]! font-sans text-[clamp(18px,1.75vw,29px)] font-normal leading-[1.22] text-cream">
+      <p className="mt-[max(12px,calc(var(--u)*12))] max-w-[13.6em]! font-sans text-[max(18px,calc(var(--u)*28))] font-normal leading-[1.22] text-cream">
         {site.tagline}
       </p>
 
       {/*
-       * CTA row sized for BOTH buttons (ref: 298 + 30 + 345 = 673px at 1672,
-       * x 152→826). One row from sm up; stacks only on narrow phones. The
+       * CTA row sized for BOTH buttons (ref: 302 + 28 + 346 = 676px at 1672,
+       * 72px tall). One row from sm up; stacks only on narrow phones. The
        * scene artwork must keep this band clear (docs/ASSETS.md §2a).
        */}
-      <div className="mt-[clamp(18px,1.8vw,30px)] flex max-w-none! flex-wrap gap-[clamp(14px,1.8vw,30px)] sm:flex-nowrap">
+      <div className="mt-[max(18px,calc(var(--u)*34))] xl:mt-[calc(var(--u)*34_+_var(--u-lag)*0.5)] flex max-w-none! flex-wrap gap-[max(14px,calc(var(--u)*28))] sm:flex-nowrap">
         {site.resumeHref ? (
           <PixelButton
             href={site.resumeHref}
@@ -87,7 +100,7 @@ export function HeroIntro() {
         </PixelButton>
       </div>
 
-      <SocialLinks className="mt-[clamp(16px,1.45vw,24px)]" />
+      <SocialLinks className="mt-[max(16px,calc(var(--u)*24))] xl:mt-[calc(var(--u)*24_+_var(--u-lag)*0.25)]" />
     </section>
   );
 }

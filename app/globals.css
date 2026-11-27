@@ -235,6 +235,76 @@
       );
   }
 
+  /*
+   * Home scene: covers the whole gutter box (frame border + gutters) so the
+   * full-window painting lines up with the reference; .site-frame clips it to
+   * the rounded interior.
+   *
+   * 16:9 and WIDER (1920×1080, 2560×1440, 1366×768…): `cover`, anchored
+   * right-centre. The painting scales with the window width like the hero
+   * (--u), so the approved composition is exact; only sky/ground rows crop.
+   */
+  .home-scene {
+    position: absolute;
+    z-index: 0;
+    inset: calc(-1 * (var(--frame-gutter-top) + var(--frame-border)))
+      calc(-1 * (var(--frame-gutter-x) + var(--frame-border)))
+      calc(-1 * (var(--frame-gutter-bottom) + var(--frame-border)));
+    pointer-events: none;
+  }
+  .home-scene__image {
+    object-fit: cover;
+    object-position: right center;
+  }
+  /*
+   * TALLER than 16:9 (laptops: 1512×982, 1440×900, 1280×800…): `cover` would
+   * scale the painting by height and crop its left side, sliding the castle
+   * and the small island into the text column. Instead the painting is
+   * fitted to the window WIDTH (the same scale as the hero, --u) and anchored
+   * to the bottom, so every subject keeps its reference position relative to
+   * the text and nothing on the right is cropped. The strip it leaves at the
+   * top (exactly --u-slack tall) is plain sky: a gradient from the frame's
+   * top colour into the painting's measured top-edge colour, and the
+   * painting's top fades in over up to 48u so there is no seam. Strictly
+   * taller only: at exactly 1672×941 the cover rules above apply untouched.
+   */
+  @media (width >= 1280px) and (aspect-ratio < 1672 / 941) {
+    .home-scene {
+      --art-top: calc(100% - var(--u) * 941);
+      background-image: linear-gradient(
+        180deg,
+        var(--color-scene-top) 0%,
+        var(--color-scene-art-edge) var(--art-top)
+      );
+    }
+    .home-scene__image {
+      object-fit: contain;
+      object-position: center bottom;
+      mask-image: linear-gradient(
+        180deg,
+        transparent var(--art-top),
+        black calc(var(--art-top) + min(var(--u) * 48, var(--art-top) * 2))
+      );
+    }
+  }
+  /*
+   * Sky tint behind the text column only. The painting's sky is brighter
+   * than the reference's; a scene-top wash fading out before the castle
+   * restores the reference sky (measured) and keeps cream text ≥ 4.5:1.
+   * The subjects on the right are untouched.
+   */
+  .home-scene::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(
+      90deg,
+      color-mix(in srgb, var(--color-scene-top) 55%, transparent) 0%,
+      color-mix(in srgb, var(--color-scene-top) 50%, transparent) 34%,
+      transparent 50%
+    );
+  }
+
   .mobile-menu[open] {
     display: block;
   }

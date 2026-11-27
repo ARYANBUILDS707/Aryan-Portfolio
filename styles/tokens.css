@@ -26,6 +26,7 @@
   --color-scene-mid: #014b92; /* ref: frame interior, middle */
   --color-scene-low: #015caf; /* ref: frame interior, lower */
   --color-scene-glow: #0a6fc4; /* ref: light bloom behind the sun */
+  --color-scene-art-edge: #01418f; /* home-scene.png top row, x 0–1500 (measured) */
   --color-gutter: #0261be; /* ref: outside the frame (also lib/theme.ts) */
   --color-gutter-top: #01407f; /* ref: gutter gradient, top */
   --color-gutter-low: #0157a6; /* ref: gutter gradient, bottom */
@@ -41,19 +42,40 @@
 
 :root {
   /*
-   * Layout metrics scale with the viewport and cap at the reference width
-   * (1672px). vw value = reference px / 16.72.
+   * --u is ONE reference pixel: the 1672×941 mockup scaled to FIT the window
+   * (the smaller of width/1672 and height/941), so 1672×941 renders 1:1 and
+   * 1920×1080 renders every metric ×1.148, in step with the cover-scaled
+   * scene art. Below 16:9 width is the limit, so narrow windows size exactly
+   * as a vw value would. Metrics are `max(floor, ref px × --u)`: a px floor
+   * for small screens and no cap, so nothing freezes above 1672px.
    */
-  --frame-gutter-x: clamp(8px, 1.75vw, 29px);
-  --frame-gutter-top: clamp(8px, 1.2vw, 20px);
-  --frame-gutter-bottom: clamp(8px, 1.75vw, 29px);
-  --frame-radius: clamp(18px, 2.65vw, 44px);
-  --frame-border: 2px; /* ref: ~2px bright core + 1px antialiased falloff */
-  --frame-pad-x: clamp(16px, 3.65vw, 61px);
+  --u: min(calc(100vw / 1672), calc(100dvh / 941));
+  /*
+   * Height left over when the window is taller than 16:9 (0 at 16:9 and
+   * wider). On Home the width-fitted scene drops by exactly this much, and
+   * the hero shares it out between groups (HeroIntro).
+   */
+  --u-slack: calc(100dvh - var(--u) * 941);
+  /*
+   * How far the hero may sit ABOVE its reference position relative to the
+   * dropped scene: 40% of the slack, never more than 50 reference px (beyond
+   * that the role line and divider would reach the small floating island).
+   */
+  --u-lag: min(var(--u-slack) * 0.4, var(--u) * 50);
 
-  --header-pad-top: clamp(12px, 1.55vw, 26px);
-  --nav-font: clamp(15px, 1.26vw, 21px);
-  --nav-gap: clamp(18px, 2.6vw, 44px);
+  --frame-gutter-x: max(8px, calc(var(--u) * 29));
+  --frame-gutter-top: max(8px, calc(var(--u) * 20));
+  --frame-gutter-bottom: max(8px, calc(var(--u) * 29));
+  --frame-radius: max(18px, calc(var(--u) * 44));
+  --frame-border: 2px; /* ref: ~2px bright core + 1px antialiased falloff */
+  --frame-pad-x: max(16px, calc(var(--u) * 61));
+
+  --header-pad-top: max(12px, calc(var(--u) * 26));
+  --nav-font: max(
+    15px,
+    calc(var(--u) * 22.5)
+  ); /* ref: "Experience" 123px wide */
+  --nav-gap: max(18px, calc(var(--u) * 40));
 
   /* Pixel-cut corner step (one "pixel" of the notch) */
   --notch: 2px;

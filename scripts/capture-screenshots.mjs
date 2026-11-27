@@ -16,11 +16,17 @@ const BASE = `http://localhost:${PORT}`;
 const OUT = `docs/screenshots/${process.env.SHOT_LABEL ?? "latest"}`;
 
 const VIEWPORTS = [
-  ["desktop-1672", { viewport: { width: 1672, height: 941 } }], // reference size
-  ["desktop-1440", { viewport: { width: 1440, height: 900 } }],
-  ["desktop-1280", { viewport: { width: 1280, height: 800 } }],
-  ["tablet-1024", { viewport: { width: 1024, height: 768 } }],
-  ["mobile-390", { ...devices["iPhone 13"] }],
+  ["desktop-2560x1440", { viewport: { width: 2560, height: 1440 } }],
+  ["desktop-1920x1080", { viewport: { width: 1920, height: 1080 } }],
+  ["desktop-1672x941", { viewport: { width: 1672, height: 941 } }], // reference
+  ["laptop-1512x982", { viewport: { width: 1512, height: 982 } }], // MBP 14"
+  ["laptop-1440x900", { viewport: { width: 1440, height: 900 } }],
+  ["laptop-1366x768", { viewport: { width: 1366, height: 768 } }],
+  ["laptop-1280x800", { viewport: { width: 1280, height: 800 } }],
+  ["laptop-1280x720", { viewport: { width: 1280, height: 720 } }],
+  ["desktop-1280x1024", { viewport: { width: 1280, height: 1024 } }], // 5:4
+  ["tablet-1024x768", { viewport: { width: 1024, height: 768 } }],
+  ["mobile-390x844", { ...devices["iPhone 13"] }],
 ];
 
 async function waitForServer(url, timeoutMs = 60_000) {
@@ -55,6 +61,20 @@ try {
     const page = await context.newPage();
     await page.goto(`${BASE}/`);
     await page.evaluate(() => document.fonts.ready);
+    // Wait for visible artwork to finish decoding (hidden layers are skipped).
+    await page.waitForFunction(() =>
+      Array.from(document.images).every(
+        (img) =>
+          img.complete && (img.offsetParent === null || img.naturalWidth > 1),
+      ),
+    );
+    await page.evaluate(() =>
+      Promise.all(
+        Array.from(document.images)
+          .filter((img) => img.offsetParent !== null)
+          .map((img) => img.decode().catch(() => undefined)),
+      ),
+    );
     await page.screenshot({ path: `${OUT}/${name}-home.png` });
 
     const menu = page.getByRole("button", { name: "Open menu" });

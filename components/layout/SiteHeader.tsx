@@ -8,7 +8,8 @@ import { NavLinks } from "./NavLinks";
 /*
  * Reference (1672px): brand at frame-inset 61px, a 1px cream divider 50px
  * after the wordmark, nav centred in the remaining space, Let's Build
- * (218×61) at the right inset. Six items fit from xl (1280px) up; below that
+ * (218×61) at the right inset. Nav labels sit 8u above the CTA's centre line
+ * (ref: label caps y 63–79 vs CTA centre 78). Six items fit from xl (1280px) up; below that
  * the nav collapses into MobileMenu.
  */
 export function SiteHeader() {
@@ -18,12 +19,12 @@ export function SiteHeader() {
 
       <span
         aria-hidden="true"
-        className="ml-[clamp(16px,3vw,50px)] hidden h-[clamp(22px,1.8vw,30px)] w-px bg-cream/40 xl:block"
+        className="ml-[max(16px,calc(var(--u)*50))] hidden h-[max(22px,calc(var(--u)*30))] w-px bg-cream/40 xl:block"
       />
 
       <nav
         aria-label="Primary"
-        className="hidden flex-1 justify-center xl:flex"
+        className="hidden flex-1 justify-center xl:flex xl:-translate-y-[calc(var(--u)*8)]"
       >
         <NavLinks items={site.nav} layout="bar" />
       </nav>

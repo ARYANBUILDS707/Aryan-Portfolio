@@ -1,6 +1,12 @@
 import { HeroIntro } from "@/components/sections/home/HeroIntro";
+import { HomeScene } from "@/components/sections/home/HomeScene";
 
-// M1: hero text column only. The voxel scene arrives in M2 (needs artwork).
+// M2: full-scene artwork (desktop) behind the hero text column.
 export default function Home() {
-  return <HeroIntro />;
+  return (
+    <>
+      <HomeScene />
+      <HeroIntro />
+    </>
+  );
 }

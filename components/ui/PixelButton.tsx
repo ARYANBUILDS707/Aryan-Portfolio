@@ -10,7 +10,7 @@ interface PixelButtonProps {
   href: InternalHref | ExternalHref;
   children: ReactNode;
   variant?: Variant;
-  /** md = header CTA (61px at reference width), lg = hero CTA (70px). */
+  /** md = header CTA (61px at reference width), lg = hero CTA (72px). */
   size?: Size;
   iconStart?: ReactNode;
   iconEnd?: ReactNode;
@@ -20,8 +20,8 @@ interface PixelButtonProps {
 }
 
 const sizeClasses: Record<Size, string> = {
-  md: "h-[clamp(44px,3.65vw,61px)] px-[clamp(16px,1.9vw,32px)] text-[clamp(15px,1.32vw,22px)] gap-[clamp(8px,0.84vw,14px)]",
-  lg: "h-[clamp(48px,4.2vw,70px)] px-[clamp(16px,1.9vw,32px)] text-[clamp(16px,1.4vw,23px)] gap-[clamp(10px,1vw,16px)]",
+  md: "h-[max(44px,calc(var(--u)*61))] px-[max(16px,calc(var(--u)*32))] text-[max(15px,calc(var(--u)*22))] gap-[max(8px,calc(var(--u)*14))]",
+  lg: "h-[max(48px,calc(var(--u)*72))] px-[max(16px,calc(var(--u)*33))] text-[max(16px,calc(var(--u)*23))] gap-[max(10px,calc(var(--u)*16))]",
 };
 
 /**

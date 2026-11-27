@@ -6,7 +6,7 @@ import { PixelHeading } from "@/components/ui/PixelHeading";
  */
 export function PageStub({ title }: { title: string }) {
   return (
-    <div className="px-[clamp(20px,7.7vw,129px)] pt-[clamp(32px,4.2vw,70px)] pb-12">
+    <div className="px-[max(20px,calc(var(--u)*129))] pt-[max(32px,calc(var(--u)*70))] pb-12">
       <PixelHeading level={1} size="page">
         {title}
       </PixelHeading>

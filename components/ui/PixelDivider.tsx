@@ -36,7 +36,7 @@ export function PixelDivider({ className }: { className?: string }) {
     <div
       aria-hidden="true"
       className={cn(
-        "flex items-center gap-[clamp(14px,1.5vw,26px)]",
+        "flex items-center gap-[max(14px,calc(var(--u)*26))]",
         className,
       )}
     >
@@ -44,7 +44,7 @@ export function PixelDivider({ className }: { className?: string }) {
       <svg
         viewBox="0 0 11 11"
         shapeRendering="crispEdges"
-        className="w-[clamp(16px,1.5vw,26px)] text-cream"
+        className="w-[max(16px,calc(var(--u)*26))] text-cream"
       >
         <path d={ornamentPath} fill="currentColor" />
         <rect x="5" y="5" width="1" height="1" fill="var(--color-scene-mid)" />

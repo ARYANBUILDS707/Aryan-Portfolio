@@ -40,7 +40,7 @@ export function NavLinks({ items, layout, onNavigate }: NavLinksProps) {
               className={cn(
                 "group relative inline-flex items-center font-sans font-semibold transition-colors duration-150",
                 layout === "bar"
-                  ? "py-3 text-[length:var(--nav-font)] leading-none"
+                  ? "py-[0.53em] text-[length:var(--nav-font)] leading-none"
                   : "min-h-12 w-full px-4 text-xl",
                 active
                   ? "text-lime-bright"
@@ -48,13 +48,13 @@ export function NavLinks({ items, layout, onNavigate }: NavLinksProps) {
               )}
             >
               {item.label}
-              {/* Active indicator: 4px lime bar, ~13px wider than the label each side (ref). */}
+              {/* Active indicator: 4px lime bar, ~13px wider than the label each side, 13px under the caps (ref). */}
               <span
                 aria-hidden="true"
                 className={cn(
                   "pointer-events-none absolute rounded-full transition-opacity duration-150",
                   layout === "bar"
-                    ? "-inset-x-[0.6em] -bottom-[0.45em] h-[4px]"
+                    ? "-inset-x-[0.6em] bottom-0 h-[4px]"
                     : "inset-y-2 left-0 w-[4px]",
                   active
                     ? "bg-lime-bright opacity-100"

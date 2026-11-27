@@ -4,11 +4,12 @@ import { AboutSection } from "@/components/sections/about/AboutSection";
 import { HeroIntro } from "@/components/sections/home/HeroIntro";
 import { HomeScene } from "@/components/sections/home/HomeScene";
 import { HomeScenePortrait } from "@/components/sections/home/HomeScenePortrait";
+import { ProjectsSection } from "@/components/sections/projects/ProjectsSection";
 
 /*
  * The continuous portfolio (docs/ARCHITECTURE.md): every primary section is a
- * block of this one page, in order, linked as /#<id>. Built so far: Home and
- * About. Projects, Experience, Achievements and Contact join here in their
+ * block of this one page, in order, linked as /#<id>. Built so far: Home,
+ * About and Projects. Experience, Achievements and Contact join here in their
  * milestones (until then they keep their routes); no empty placeholders.
  * Between sections: a SectionSeam of open sky, while each section's
  * decorative art dissolves into the shared sky (`.env-fade`), so the page
@@ -25,6 +26,10 @@ export default function Home() {
       <SectionSeam />
       <PortfolioSection id="about" className="about-section">
         <AboutSection />
+      </PortfolioSection>
+      <SectionSeam />
+      <PortfolioSection id="projects" className="projects-section">
+        <ProjectsSection />
       </PortfolioSection>
     </>
   );

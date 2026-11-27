@@ -3,6 +3,14 @@ import landscape from "@/public/images/shared/landscape-footer.png";
 import { cn } from "@/lib/cn";
 
 interface LandscapeFooterProps {
+  /**
+   * Dissolve the bottom too (`.env-fade`, --seam-fade): for a section that
+   * another section follows, so its grassy foreground never meets the next
+   * section with a hard edge.
+   */
+  fadeBottom?: boolean;
+  /** Mirror horizontally, so a second use on the page is not a repeat. */
+  mirror?: boolean;
   className?: string;
 }
 
@@ -16,12 +24,18 @@ interface LandscapeFooterProps {
  * `.landscape-footer img`), so it never reads as a separate banner. Page content must be
  * `relative z-10` to sit above it. Not used on Home.
  */
-export function LandscapeFooter({ className }: LandscapeFooterProps) {
+export function LandscapeFooter({
+  fadeBottom = false,
+  mirror = false,
+  className,
+}: LandscapeFooterProps) {
   return (
     <div
       aria-hidden="true"
       className={cn(
         "landscape-footer pointer-events-none absolute inset-x-0 bottom-0 z-0",
+        fadeBottom && "landscape-footer--fade-bottom",
+        mirror && "landscape-footer--mirror",
         className,
       )}
     >

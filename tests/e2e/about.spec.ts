@@ -123,7 +123,7 @@ test("images load optimised; the tile art is fetched once", async ({
   expect(tileRequests.length).toBe(1);
 
   // Decorative landscape: hidden from assistive tech, loaded, full width.
-  const landscape = page.locator(".landscape-footer");
+  const landscape = page.locator("#about .landscape-footer");
   await expect(landscape).toHaveAttribute("aria-hidden", "true");
   await landscape.scrollIntoViewIfNeeded();
   const img = landscape.locator("img");
@@ -282,7 +282,16 @@ test("the landscape belongs to About, never to the Home section", async ({
   page,
 }) => {
   await page.goto("/");
-  await expect(page.locator(".landscape-footer")).toHaveCount(1);
+  // About and Projects each have one; Home never does.
+  await expect(page.locator(".landscape-footer")).toHaveCount(2);
   await expect(page.locator("#home .landscape-footer")).toHaveCount(0);
   await expect(page.locator("#about .landscape-footer")).toHaveCount(1);
+  // About's dissolves at the bottom (Projects follows); Projects' copy is
+  // mirrored so the scenery never reads as a repeat.
+  await expect(page.locator("#about .landscape-footer")).toHaveClass(
+    /landscape-footer--fade-bottom/,
+  );
+  await expect(page.locator("#projects .landscape-footer")).toHaveClass(
+    /landscape-footer--mirror/,
+  );
 });

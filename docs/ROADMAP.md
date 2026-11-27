@@ -8,8 +8,8 @@ Build one milestone at a time. A milestone is **done** only when its acceptance 
 | M0  | Scaffold and tooling                              | M-1                                           | ✅ Done (26 Nov 2026) |
 | M1  | Design tokens, fonts, layout shell                | M0, reference mockups                         | ✅ Done (26 Nov 2026) |
 | M2  | Home                                              | M1, home art, resume PDF                      | ✅ Done (27 Nov 2026) |
-| M3  | About                                             | M1, tech-stack list, about art                | 🟡 Awaiting review    |
-| M4  | Projects                                          | M1, approved project content, 3 illustrations |                       |
+| M3  | About                                             | M1, tech-stack list, about art                | ✅ Done (27 Nov 2026) |
+| M4  | Projects                                          | M1, approved project content, 3 illustrations | 🟡 Awaiting review    |
 | M5  | Experience and Achievements                       | M1, experience/trophy art                     |                       |
 | M6  | Contact                                           | M1, portal art                                |                       |
 | M7  | Motion polish                                     | M2–M6                                         |                       |
@@ -67,11 +67,17 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - **Accept:** FR-ABT-1–2, logical tab and reading order, no rigid single-row layout, and Aryan's visual approval.
 - ✅ **Architecture revision — continuous scrolling page** (27 Nov 2026, Aryan's decision): Home and About are blocks of one root page (`/#home`, `/#about`) under one sticky header and one frame; active section tracked while scrolling; `/about` → 308 → `/#about`; smooth anchor scrolling with reduced-motion support. Tests in `tests/e2e/scroll.spec.ts` (+ updated home/about/layout specs); screenshots in `docs/screenshots/m3-scroll-layout/`. See ARCHITECTURE.md AD-1 and §2b.
 
-## M4 — Projects and details
+## M4 — Projects and details 🟡 Implemented, awaiting review (27 Nov 2026)
 
-- **Built as the `#projects` section of the continuous root page** (ARCHITECTURE.md §2b): add a `PortfolioSection` after About, switch the Projects nav href to `/#projects`, redirect `/projects` → `/#projects`, and remove its placeholder route. The same applies to M5 (Experience, Achievements) and M6 (Contact; the Let's Build CTA then targets `/#contact`).
-- Three independent vertical cards. Detail routes are **deferred** (see M6b).
-- **Accept:** FR-PRJ-1–3, TR-3 (no placeholder links), every claim traceable to CONTENT.md.
+- ✅ `#projects` section after About (`PortfolioSection` + `SectionSeam`); Projects nav → `/#projects`; `/projects` → 308 → `/#projects`; placeholder route removed.
+- ✅ Heading group and three independent cards matching `references/03-projects.png`; one row from xl, two columns on tablets, one on phones.
+- ✅ Verified public repositories on every card (DigiVault labelled as a team repository); View Project opens an accessible on-page details dialog with README-sourced content (`content/projects.ts`).
+- ✅ Environment: About's landscape dissolves at its bottom; Projects has the shared landscape mirrored. **Sky fixed:** the page sky no longer stretches with the page (`--sky-span`), so Home and About stay pixel-identical to M3.
+- ✅ Accepted (technically) by Aryan, 27 Nov 2026; the unused mockup `public/images/projects/image.png` removed. Details copy stays 📝 draft until final content approval.
+- ✅ Tests: `tests/e2e/projects.spec.ts` (copy, artwork, GitHub links, dialog, layouts, navigation, redirect, axe), About→Projects seam in `transition.spec.ts`; screenshots in `docs/screenshots/m4-projects/`.
+- ⏳ Open: Aryan's role per project and approval of the details copy (CONTENT.md row 3); PaySetu live demo stays excluded until its sign-in issue is verified fixed.
+- The same section recipe applies to M5 (Experience, Achievements) and M6 (Contact; the Let's Build CTA then targets `/#contact`).
+- **Accept:** FR-PRJ-1–4, TR-3 (no placeholder links), every claim traceable to CONTENT.md, and Aryan's visual approval.
 
 ## M5 — Experience and Achievements
 

@@ -44,7 +44,7 @@ export interface PageCopy {
   heading: string;
 }
 
-export type PageKey = "projects" | "experience" | "achievements" | "contact";
+export type PageKey = "experience" | "achievements" | "contact";
 
 /** Logos available for tech tiles (components/sections/about/TechLogo.tsx). */
 export type TechLogoKey =
@@ -79,4 +79,44 @@ export interface AboutContent {
    * upper row, the last five the offset lower row on wider screens.
    */
   featuredTech: readonly TechItem[];
+}
+
+/** Category icons for project cards (components/sections/projects). */
+export type ProjectIconKey = "shield" | "layers" | "card";
+
+export interface ProjectDetails {
+  /** One or two sentences: what it is. */
+  overview: string;
+  /** The problem it addresses, when the project documents one. */
+  problem?: string;
+  /** Verified, built capabilities (from the project's own README). */
+  features: readonly string[];
+  /** Verified technologies (from the README's stack table or setup). */
+  stack: readonly string[];
+  /** Honest status, limits and attribution notes. */
+  notes: readonly string[];
+}
+
+export interface Project {
+  /** Stable id; also the artwork key. */
+  slug: "kavach" | "digivault" | "paysetu";
+  name: string;
+  category: string;
+  icon: ProjectIconKey;
+  description: string;
+  /** Alt text for the project illustration. */
+  imageAlt: string;
+  /** Public repository, verified accessible to anonymous visitors. */
+  github: ExternalHref;
+  /** Set when the repository belongs to a team (shown in the details). */
+  teamRepository?: { owner: string };
+  details: ProjectDetails;
+}
+
+export interface ProjectsSectionContent {
+  eyebrow: string;
+  /** Section heading (h2), rendered in mixed case. */
+  heading: string;
+  subtitle: string;
+  projects: readonly Project[];
 }

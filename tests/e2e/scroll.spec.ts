@@ -54,7 +54,8 @@ test("the page scrolls naturally from Home into About (no snapping)", async ({
   const about = await page.locator("#about").boundingBox();
   if (!home || !about) throw new Error("sections missing");
   // About follows Home after one SectionSeam of open sky (≥ 40px).
-  const seam = await page.locator(".section-seam").boundingBox();
+  // The first seam: between Home and About.
+  const seam = await page.locator(".section-seam").first().boundingBox();
   if (!seam) throw new Error("seam missing");
   expect(seam.y).toBeCloseTo(home.y + home.height, 0);
   expect(seam.height).toBeGreaterThanOrEqual(40);
@@ -198,7 +199,7 @@ test("section links on other routes return to the root page section", async ({
   page,
   isMobile,
 }) => {
-  await page.goto("/projects");
+  await page.goto("/experience");
   const nav = await primaryNav(page, isMobile);
   await nav.getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL("/#about");

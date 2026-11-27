@@ -14,7 +14,8 @@ import { TechStack } from "./TechStack";
 export function AboutSection() {
   return (
     <>
-      <LandscapeFooter />
+      {/* Projects follows, so the landscape dissolves at its bottom too. */}
+      <LandscapeFooter fadeBottom />
       <div className="relative z-10 mx-auto w-full max-w-[calc(var(--u)*1460+2*var(--frame-pad-x))] px-[var(--frame-pad-x)] pt-[max(16px,calc(var(--u)*18))] pb-[12%] lg:px-[max(32px,calc(var(--u)*77))] lg:pb-[calc(var(--u)*20)]">
         <AboutIntro />
         <TechStack heading={about.techHeading} items={about.featuredTech} />

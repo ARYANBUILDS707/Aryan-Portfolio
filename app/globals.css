@@ -53,13 +53,24 @@
 
   body {
     min-height: 100svh;
-    background-color: var(--color-gutter);
+    /*
+     * Gutter gradient with a fixed span (the M3 page: frame sky span plus
+     * borders and gutters), then its last colour: like the frame sky, it
+     * must not stretch when sections are added.
+     */
+    background-color: var(--color-gutter-low);
     background-image: linear-gradient(
       180deg,
       var(--color-gutter-top) 0%,
       var(--color-gutter) 55%,
       var(--color-gutter-low) 100%
     );
+    background-repeat: no-repeat;
+    background-size: 100%
+      calc(
+        var(--sky-span) + var(--frame-gutter-top) + 2 * var(--frame-border) +
+          var(--frame-gutter-bottom)
+      );
     color: var(--color-cream);
     font-family: var(--font-sans);
     -webkit-font-smoothing: antialiased;
@@ -263,11 +274,15 @@
     box-shadow:
       0 0 0 1px color-mix(in srgb, var(--color-frame-line) 18%, transparent),
       0 0 5px color-mix(in srgb, var(--color-frame-line) 20%, transparent);
-    background-color: var(--color-scene-mid);
+    background-color: var(--color-scene-low);
     /*
-     * One continuous sky for the whole scrolling page: the vertical gradient
-     * spans every section (sections are transparent, so there are no seams),
-     * while the sun bloom stays in the first viewport, behind Home.
+     * One continuous sky for the whole scrolling page, independent of how
+     * long the page is (so adding a section never recolours the ones above):
+     * the vertical gradient spans exactly the desktop Home + seam + About
+     * height (as approved in M3) and then holds its last colour, scene-low,
+     * for every later section. Sections are transparent, so there are no
+     * seams. The sun bloom stays in the first viewport, behind Home.
+     * Span: --sky-span (tokens.css).
      */
     background-image:
       radial-gradient(
@@ -283,7 +298,7 @@
       );
     background-size:
       100% 100svh,
-      100% 100%;
+      100% var(--sky-span);
     background-repeat: no-repeat;
   }
 
@@ -328,9 +343,13 @@
       var(--header-h) + var(--frame-gutter-top) + var(--frame-border)
     );
   }
-  /* Desktop: About is viewport-sized below the sticky header, as in M3. */
+  /*
+   * Desktop: About and Projects are each viewport-sized below the sticky
+   * header, so an anchor jump shows the whole composition (M3, M4).
+   */
   @media (width >= 1024px) {
-    .about-section {
+    .about-section,
+    .projects-section {
       display: flex;
       flex-direction: column;
       min-height: calc(100svh - var(--header-h));
@@ -445,6 +464,14 @@
   .landscape-footer img {
     --env-fade-top: 40%;
   }
+  /* A landscape another section follows also dissolves at the bottom. */
+  .landscape-footer--fade-bottom img {
+    --env-fade-bottom: var(--seam-fade);
+  }
+  /* A second landscape on the page is mirrored so it never reads as a repeat. */
+  .landscape-footer--mirror img {
+    transform: scaleX(-1);
+  }
 
   /*
    * Environmental blending (reusable). Any decorative scene layer that meets
@@ -469,6 +496,110 @@
         calc(100% - var(--env-fade-bottom) * 0.12),
       transparent 100%
     );
+  }
+
+  /*
+   * Projects (ref 03-projects.png). Cards: 3u cream border, 28u radius, a
+   * deep-blue body a shade lighter than the panel colour, soft ink shadow.
+   * Slots: one column on phones (max 460px), two from md (the odd card
+   * centred), three in one row from xl; every card in a row is as tall as the
+   * tallest (flex stretch + h-full).
+   */
+  .project-card {
+    overflow: hidden;
+    border: max(2px, calc(var(--u) * 3)) solid var(--color-cream);
+    border-radius: max(18px, calc(var(--u) * 28));
+    background: color-mix(
+      in srgb,
+      var(--color-panel) 78%,
+      var(--color-scene-mid)
+    );
+    box-shadow: 0 max(6px, calc(var(--u) * 10)) max(16px, calc(var(--u) * 28))
+      color-mix(in srgb, var(--color-ink) 45%, transparent);
+  }
+  .project-card-slot {
+    display: flex;
+    width: 100%;
+    max-width: 460px;
+  }
+  @media (width >= 768px) {
+    .project-card-slot {
+      width: calc((100% - max(24px, var(--u) * 35)) / 2);
+      max-width: none;
+    }
+  }
+  @media (width >= 1280px) {
+    .project-card-slot {
+      width: calc((100% - 2 * max(24px, var(--u) * 35)) / 3);
+    }
+  }
+  .project-category--outlined {
+    border: 2px solid color-mix(in srgb, var(--color-cream) 85%, transparent);
+    border-radius: max(10px, calc(var(--u) * 12));
+    padding: max(6px, calc(var(--u) * 7)) max(12px, calc(var(--u) * 18));
+  }
+
+  /*
+   * Project details dialog (native modal <dialog>): the menu panel's look,
+   * a rounded frame-line border over the scene gradient, scrolling inside
+   * when taller than the screen.
+   */
+  .project-dialog {
+    margin: auto;
+    width: min(100% - 24px, 780px);
+    max-height: calc(100dvh - 24px);
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    color: var(--color-cream);
+    /* It renders in the top layer but is a DOM child of a centred card. */
+    text-align: left;
+  }
+  .project-dialog::backdrop {
+    background: color-mix(in srgb, var(--color-ink) 72%, transparent);
+  }
+  .project-dialog__panel {
+    max-height: calc(100dvh - 24px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    border: var(--frame-border) solid var(--color-frame-line);
+    border-radius: max(18px, calc(var(--u) * 28));
+    padding: clamp(18px, 4vw, 32px);
+    background-image: linear-gradient(
+      180deg,
+      var(--color-scene-top) 0%,
+      var(--color-scene-mid) 100%
+    );
+    box-shadow: 0 0 5px
+      color-mix(in srgb, var(--color-frame-line) 20%, transparent);
+  }
+  .project-dialog__art {
+    overflow: hidden;
+    border: 2px solid var(--color-cream);
+    border-radius: 16px;
+  }
+  .project-dialog__h3 {
+    margin-bottom: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--color-lime-bright);
+  }
+  .project-dialog__list {
+    list-style: disc;
+    padding-left: 1.25em;
+  }
+  .project-dialog__list > li + li {
+    margin-top: 6px;
+  }
+  .project-dialog__chip {
+    border: 1.5px solid color-mix(in srgb, var(--color-cream) 55%, transparent);
+    border-radius: 8px;
+    padding: 4px 10px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.3;
   }
 
   /* Open sky between two portfolio sections (SectionSeam). */

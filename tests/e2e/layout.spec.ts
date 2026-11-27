@@ -7,14 +7,14 @@ import { expect, test } from "@playwright/test";
 const NAV = [
   { label: "Home", path: "/#home" },
   { label: "About", path: "/#about" },
-  { label: "Projects", path: "/projects" },
+  { label: "Projects", path: "/#projects" },
   { label: "Experience", path: "/experience" },
   { label: "Achievements", path: "/achievements" },
   { label: "Contact", path: "/contact" },
 ] as const;
 
-/** Every distinct document (About is a section of "/"). */
-const ROUTES = ["/", "/projects", "/experience", "/achievements", "/contact"];
+/** Every distinct document (About and Projects are sections of "/"). */
+const ROUTES = ["/", "/experience", "/achievements", "/contact"];
 
 for (const path of ROUTES) {
   test(`${path} has one h1 and no WCAG A/AA axe violations`, async ({

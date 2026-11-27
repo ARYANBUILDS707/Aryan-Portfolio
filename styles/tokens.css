@@ -117,8 +117,26 @@
   --seam-fade: clamp(120px, calc(var(--u) * 190), 220px);
   --seam-gap: max(40px, calc(var(--u) * 72));
 
+  /*
+   * Height of the page sky gradient (frame) before it holds its last colour,
+   * fixed so adding sections never recolours the ones above. Desktop: exactly
+   * the approved M3 page (header + Home + seam + About, inside the frame
+   * border). Below lg, where sections take their content height, the M3
+   * phone pages measured 2207–2271px, so a fixed 2240px keeps them.
+   */
+  --sky-span: calc(
+    200svh - var(--frame-gutter-top) - var(--frame-border) + var(--seam-gap) -
+      var(--header-h)
+  );
+
   /* Pixel-cut corner step (one "pixel" of the notch) */
   --notch: 2px;
+}
+
+@media (width < 1024px) {
+  :root {
+    --sky-span: 2240px;
+  }
 }
 
 /* Mirrors PORTRAIT_SCENE_QUERY in lib/scene.ts. */

@@ -7,6 +7,7 @@
  *   SHOT_SET=pages SHOT_PATH=/about ...  -> inner-page review set for a route
  *   SHOT_SECTIONS=home,about ...         -> plus one shot per page section
  *   SHOT_TRANSITIONS=home ...            -> plus the home→next seam, mid-viewport
+ *   SHOT_DIALOG="View Project: KAVACH 2.0" -> plus that dialog, opened
  *
  * `npm run screenshots` runs `next build` first, then this script starts
  * `next start` on a private port, captures each viewport and shuts it down.
@@ -111,6 +112,9 @@ const SECTIONS = (process.env.SHOT_SECTIONS ?? "").split(",").filter(Boolean);
 const TRANSITIONS = (process.env.SHOT_TRANSITIONS ?? "")
   .split(",")
   .filter(Boolean);
+// Accessible name of a button that opens a dialog to capture, e.g.
+// "View Project: KAVACH 2.0" → <name>-dialog.png (+ -dialog-end.png).
+const DIALOG = process.env.SHOT_DIALOG ?? "";
 
 /** Waits until every image currently in the viewport is loaded and decoded. */
 async function waitForVisibleImages(page) {
@@ -223,6 +227,30 @@ try {
       await page.screenshot({
         path: `${OUT}/${name}-transition-${id}-${next}.png`,
       });
+    }
+
+    if (DIALOG) {
+      const trigger = page.getByRole("button", { name: DIALOG });
+      await trigger.scrollIntoViewIfNeeded();
+      await trigger.click();
+      const dialog = page.getByRole("dialog");
+      await dialog.waitFor();
+      await page.waitForTimeout(200);
+      await waitForVisibleImages(page);
+      await page.screenshot({ path: `${OUT}/${name}-dialog.png` });
+      // Short screens: also the end of the dialog (its panel scrolls).
+      const scrolled = await page.evaluate(() => {
+        const panel = document.querySelector("dialog[open] > div");
+        if (!panel || panel.scrollHeight <= panel.clientHeight) return false;
+        panel.scrollTop = panel.scrollHeight;
+        return true;
+      });
+      if (scrolled) {
+        await page.waitForTimeout(150);
+        await page.screenshot({ path: `${OUT}/${name}-dialog-end.png` });
+      }
+      await page.keyboard.press("Escape");
+      await dialog.waitFor({ state: "hidden" });
     }
 
     // Pages that scroll also get a full-page shot (lazy images forced in).

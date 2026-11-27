@@ -209,7 +209,7 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 - **Order:** Home, About & Tech Stack (built), then Projects, Experience, Achievements, Contact as they are built. All on `/`; see ARCHITECTURE.md §2b.
 - **One frame** around the whole scrolling document (rounded at the very top and bottom), **one sticky header**, sections transparent over **one continuous sky**: the frame's vertical gradient (`scene-top → scene-mid → scene-low`) spans the whole page and the sun bloom stays in the first viewport. No per-section boxes or repeated frames.
 - **Environmental blending (reusable; M3 refinement, 27 Nov 2026).** The page must read as one world, never as stacked pages. Three rules, used for every section boundary:
-  1. **One sky.** Sections and seams are transparent (no backgrounds of their own); only the frame paints the sky. Nothing may fade _to a colour_: decorative art fades _to transparency_, so the shared sky shows through and there is no colour break.
+  1. **One sky.** Sections and seams are transparent (no backgrounds of their own); only the frame paints the sky. Nothing may fade _to a colour_: decorative art fades _to transparency_, so the shared sky shows through and there is no colour break. **The sky never stretches with the page** (fixed in M4): the frame gradient spans `--sky-span` (desktop: exactly the approved M3 header + Home + seam + About; below lg: 2240px, the measured M3 phone pages) and then holds `scene-low`; the gutter gradient on `<body>` spans the same plus the gutters and holds `gutter-low`. Adding a section can't recolour the ones above (Home and About are pixel-identical to M3 after M4).
   2. **Dissolve the art, eased.** A section's decorative scene layer gets `.env-fade` and sets `--env-fade-bottom` (and/or `--env-fade-top`) to `var(--seam-fade)`: 190u at the reference, **clamped 120–220px** (120px on phones and tablets, ~164px at 1440, 190px at 1672, 218px at 1920). The mask keeps the art strong through the first third of the fade (80% → 45% → 14% → 0%), so it thins out like distance haze rather than a gradient band, and reaches full transparency before the layer's edge. Fade lengths are `@property` lengths (typed, not inherited).
   3. **Open sky between sections.** A `SectionSeam` (decorative, `aria-hidden`) of `--seam-gap` (72u, min 40px) sits between every pair of `PortfolioSection`s. It belongs to neither section, so anchor jumps and each section's own composition are untouched, and the next section's content never starts against the previous art.
   - **Home → About today:** Home's desktop scene layer (painting, sky wash and sky strip together) and the portrait painting dissolve over `--seam-fade`; the About landscape uses the same class for its top 40%. The fade sits in the bottom of Home's first viewport, so the lowest forest and cliff thin out; the approved composition above it is unchanged.
@@ -228,14 +228,21 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 - **Tablet:** 1024×768 keeps the two columns (px floors apply); 768×1024 stacks the intro (cabin first) and keeps the staggered tiles.
 - **Phones:** cabin, then text; the h1 wraps to two lines; the signature frame is full width with the motto on two balanced lines.
 
+**Projects `#projects` (M4, implemented against `references/03-projects.png`)**
+
+- **Heading group (centred):** eyebrow PROJECTS (Lexend 700, 19u, 0.3em), "Things I've Built" (`PixelHeading` size `feature`, 44u, mixed case, green extrusion), subtitle (Lexend 22u, cream).
+- **Cards:** three independent cards, KAVACH 2.0 · DigiVault · PaySetu, content up to 1436u wide with 35u gaps. Each: 3u cream border, 28u radius, deep-blue body (`panel` mixed 22% toward `scene-mid`), soft ink shadow; the illustration fills the top at 16:9 (`object-fit: cover`, never stretched); pixel title (34u, mixed case, h3); outlined category with a Lucide icon (shield, layers, credit card); centred description (Lexend 19u/1.38, max 34ch); **View Project** (lime, `PixelButton` size `sm`, 50u / ≥44px) and **GitHub** (dark-blue, GitHub mark) pinned to the bottom so every card in a row lines up.
+- **Layout:** one row of three equal cards from xl (1280px, fits the viewport below the sticky header from 1280 to 1920); two columns from md with the third card centred (1024 and 768); one column on phones (max 460px). No carousel.
+- **Details:** View Project opens a native modal `<dialog>` on the page (no route change): name, category, artwork, overview, problem (when documented), "What's built", tech-stack chips, "Status and limits", and the GitHub button. Escape, Close and the backdrop close it; focus returns to View Project. The panel scrolls inside on short screens.
+- **Environment:** About's landscape now dissolves at its bottom too (`LandscapeFooter fadeBottom`), a `SectionSeam` of open sky follows, and Projects has its own copy of the shared landscape **mirrored** (`LandscapeFooter mirror`) behind the lower cards, so the scenery doesn't read as a repeat and no mountain covers content (cards are opaque and above it).
+
 Still unchanged from the brief **[verify against their references]**:
 
-- **Projects:** three independent vertical cards. Detail routes are deferred.
 - **Experience:** a timeline / quest log.
 - **Achievements:** the single featured 1st Place.
 - **Contact:** "Let's Build Together", three link buttons and a portal scene. No form.
 
-Projects, Experience, Achievements and Contact are still heading-only stubs.
+Experience, Achievements and Contact are still heading-only stubs.
 
 ## 7. Content density
 

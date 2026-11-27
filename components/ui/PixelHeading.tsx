@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
 
 type Level = 1 | 2 | 3;
-type Size = "display" | "page" | "title" | "section";
+type Size = "display" | "page" | "feature" | "title" | "section";
 
 interface PixelHeadingProps {
   level?: Level;
@@ -23,7 +23,9 @@ interface PixelHeadingProps {
 const sizeClasses: Record<Size, string> = {
   display: "text-[length:var(--text-display)] leading-[1.12]",
   page: "text-[max(28px,calc(var(--u)*60))] leading-[1.15]",
-  /* About h1 (ref "A Curious Builder", 02-about.png): 40u, two lines on phones. */
+  /* Projects heading (ref "Things I've Built", 03-projects.png): 44u. */
+  feature: "text-[max(24px,calc(var(--u)*44))] leading-[1.2]",
+  /* About heading (ref "A Curious Builder", 02-about.png): 40u, two lines on phones. */
   title: "text-[max(26px,calc(var(--u)*40))] leading-[1.25]",
   section: "text-[max(20px,calc(var(--u)*34))] leading-[1.2]",
 };

@@ -64,12 +64,13 @@ The earlier `about-island.png` / CSS inventory-tile plan is superseded by the M3
 
 ### Projects (`public/images/projects/`)
 
-| File                               | Size (px)      | Format   | Alpha         | Notes                                                                                                             | Status             |
-| ---------------------------------- | -------------- | -------- | ------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------ |
-| `project-kavach.png`               | 1200×900 (4:3) | PNG      | yes preferred | Voxel illustration of the SMS fraud-shield concept (phone and shield, for example). No fake UI numbers or claims. | Missing            |
-| `project-digivault.png`            | 1200×900       | PNG      | yes preferred | Voxel vault or chain-of-blocks motif                                                                              | Missing            |
-| `project-paysetu.png`              | 1200×900       | PNG      | yes preferred | Voxel bridge, ledger or document motif ("Setu" means bridge)                                                      | Missing            |
-| Project screenshots (detail pages) | 1600×1000      | PNG/WebP | no            | _Optional:_ real screenshots only, with synthetic data                                                            | Missing (optional) |
+| File            | Size (px)                | Format | Alpha | Notes                                                                      | Status                              |
+| --------------- | ------------------------ | ------ | ----- | -------------------------------------------------------------------------- | ----------------------------------- |
+| `kavach.png`    | 1672×941 (16:9), 2.30 MB | PNG    | no    | Stone fortress with a glowing blue shield and padlock, code banners        | ✅ Delivered, used (card + details) |
+| `digivault.png` | 1672×941, 2.35 MB        | PNG    | no    | Stone courthouse with golden scales of justice                             | ✅ Delivered, used                  |
+| `paysetu.png`   | 1672×941, 2.18 MB        | PNG    | no    | Merchant shop with a green-striped awning and a receipt with a green check | ✅ Delivered, used                  |
+
+A stray full-page Projects UI mockup (`image.png`) was removed on 27 Nov 2026 at Aryan's request; it was never used. Served through `next/image` (AVIF/WebP, responsive `sizes`): on the cards at 16:9 with `object-fit: cover` (no distortion), in the details dialog at full width. The originals are unchanged. Project screenshots for detail pages remain optional (M6b).
 
 ### Experience (`public/images/experience/`)
 
@@ -171,6 +172,7 @@ No separate laptop artwork is needed or planned.
 - **M2 (Home scene):** `home-scene.png` ✅ delivered (1672×941; 3840×2160 re-export deferred). `home-scene-mobile.png` ✅ delivered (1007×1562; a 1290×2000 re-export would sharpen 430px phones at 3× and tablet portrait, deferred with the desktop re-export). No tablet artwork needed. The ambient layers are optional. The resume PDF is delivered and **View Resume** is live.
 - **Still needed:** the Contact reference mockup, plus mobile references if they exist.
 - **About:** ✅ complete (cabin, tile, shared landscape).
-- **Blocking per page:** Projects (3 illustrations), Experience (scene), Achievements (trophy), Contact (portal). These page plans may move to the same full-scene approach once their references arrive.
+- **Projects:** ✅ complete (three illustrations; the shared landscape, mirrored).
+- **Blocking per page:** Experience (scene), Achievements (trophy), Contact (portal). These page plans may move to the same full-scene approach once their references arrive.
 - **Shared:** app icons and the OG image. The shared clouds, mountains and islands become optional if each scene is a full illustration.
 - **Built in code (no artwork needed):** the brand bracket SVG, pixel buttons and tiles, the frame, sky gradients and the portal glow.

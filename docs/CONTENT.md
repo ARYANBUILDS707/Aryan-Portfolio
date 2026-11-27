@@ -58,38 +58,45 @@ Home · About · Projects · Experience · Achievements · Contact. Header CTA: 
 
   The grouping is a layout proposal, not part of the approved copy. "Python (basic)" keeps its qualifier.
 
-## Projects
+## Projects ✅ (card copy approved by Aryan for M4, 27 Nov 2026)
 
-Order: KAVACH 2.0 → DigiVault → PaySetu ✅. Each card has a title, subtitle, short description, a **Details** link and a **GitHub** link. Detail routes (`/projects/<slug>`) are **deferred** until the six main pages are complete. Until then, "Details" is not rendered (decision pending; see below).
+Section: eyebrow **Projects** (rendered PROJECTS), heading **Things I've Built** (mixed case), subtitle **A collection of products built to solve real-world problems.** Order: KAVACH 2.0 → DigiVault → PaySetu.
 
-Descriptions 📝 are condensed from each project's own README (read 26 Nov 2026). They describe only what the README states, including its stated limits. Use only verified descriptions and contributions: Aryan must approve the wording and confirm Aryan's role on each project before launch.
+Every card has a title, an outlined category, a description, a **View Project** button (opens the details dialog on the page) and a **GitHub** button linking to the project's own repository (new tab). Repositories were verified on 27 Nov 2026 with `gh repo view` and an anonymous HTTP request (200): all three are **public** and reachable by any visitor.
 
-### KAVACH 2.0 — SMS Fraud Analysis Platform
+**Details dialog copy** 📝 is condensed from each repository's README on its **default branch** (read 27 Nov 2026) and repeats the README's own limits. It makes **no contribution claims**: Aryan's role on each project is still unconfirmed (row 3 below). Aryan should review the wording before launch; the source file is `content/projects.ts`.
 
-- Slug: `kavach`
-- GitHub ✅: https://github.com/ARYANBUILDS707/Kavach2.0 (public, owned by ARYANBUILDS707; checked with `gh` on 26 Nov 2026)
-- Description 📝: _A fraud-analysis platform that presents explainable risk evidence from SMS signals for human review: an analyst workspace backed by a FastAPI service, PostgreSQL and Redis._
-- **Approved constraint:** no unverified fraud-model accuracy and no live-classification claims. Background from the README: the current release is **SMS MVP-1, a local controlled demo**. The SMS model is **disabled and not validated**, so **no accuracy claims**. There is no deployment, so **no live link**. Voice/call analysis is a later milestone and must not be presented as done.
-- Live demo: none.
+### KAVACH 2.0
 
-### DigiVault — Tamper-Evident Evidence Vault
+- Category ✅: **SMS Fraud Analysis Platform**
+- Description ✅: _Full-stack platform for SMS fraud analysis with a secure admin console, incident history and system status._
+- GitHub ✅: https://github.com/ARYANBUILDS707/Kavach2.0 (public; owner ARYANBUILDS707; local clone remote matches)
+- Details 📝 (README, `main`): overview (SMS MVP-1 is a local controlled demonstration); built: protected operator console (sessions, CSRF/Origin checks, roles, fail-closed Redis throttle), idempotent SMS/call ingestion, incident history and detail, system status, admin-only fictional-SMS page (message text never kept), login-free public site with recorded examples; stack: React, TypeScript, Vite, Python 3.12, FastAPI, SQLAlchemy, PostgreSQL, Redis, Playwright.
+- **Constraints kept:** the SMS model is **disabled and not validated**, so **no accuracy claims** and no live-classification claims; no deployment, so **no live link**; voice/call analysis, correlation and deployment are stated as planned, not built.
 
-- Slug: `digivault`
-- GitHub ❓: the local repository remote is `https://github.com/HARDIKSINGH150206/digivault-BFB` (public, **owned by another account**). Do not render the link until Aryan confirms (a) this is the link to show and (b) the team credit wording and Aryan's role.
-- Description 📝: _Tamper-evident case-document management: every document version is fingerprinted with a SHA-256 Merkle tree, hash-chained and anchored on the Polygon Amoy testnet, with officer-confirmed redaction and a public verification page._
-- Hackathon ✅: Aryan's resume identifies DigiVault as the winning project at the NITK Build for Billions hackathon. The card and the achievement may reference each other. Team credits are still ❓.
+### DigiVault
 
-### PaySetu — MSME Payment Evidence Platform
+- Category ✅: **Tamper-Evident Evidence Vault**
+- Description ✅: _Case-evidence system with AI redaction review, WebAuthn verification and a public court portal._
+- GitHub ✅: https://github.com/HARDIKSINGH150206/digivault-BFB (public; **team repository owned by HARDIKSINGH150206**; default branch `dev`; the local clone's remote matches). Contributors on GitHub: HARDIKSINGH150206 (86 commits) and ARYANBUILDS707 (1 merged commit, PR #6 "Latest-Frontend").
+- Attribution ✅ (as shown): the card's GitHub link is named "DigiVault on GitHub (team repository)"; the details say "Team project: winning project at the NITK Build for Billions hackathon. The repository belongs to teammate HARDIKSINGH150206." **No individual contribution is described.** The README has no team section.
+- Details 📝 (README, `dev`): overview and problem from the README; built: per-page SHA-256 tile Merkle trees recomputed by the server, hash chain anchored on the Polygon Amoy testnet, AI-suggested redaction (OCR + NER) confirmed with a WebAuthn step-up, insert-only audit log, public court verification page; stack: Next.js 14, React 18, TypeScript, FastAPI, Tesseract OCR, spaCy, PostgreSQL, Prisma, MinIO, Solidity, Hardhat, Polygon Amoy, SimpleWebAuthn; status: hackathon MVP.
 
-- Slug: `paysetu`
-- GitHub ✅: https://github.com/ARYANBUILDS707/Srujana_hackathon2026_PaySetu (public, owned by ARYANBUILDS707; checked with `gh` on 26 Nov 2026)
-- Description 📝: _An evidence-first LegalTech prototype that helps Indian micro and small enterprises track MSMED Act payment deadlines, estimate statutory interest and export tamper-evident evidence packs._
-- Required disclaimer if shown: prototype, **not legal advice**.
-- Live demo ⛔ **excluded** until the sign-in issue recorded in the README (26 Oct 2026) is verified or resolved. Do not render a demo link.
+### PaySetu
 
-### Project detail pages ⏸ deferred
+- Category ✅: **MSME Payment Evidence Platform**
+- Description ✅: _LegalTech platform to track payment deadlines, evidence and statutory interest for suppliers._
+- GitHub ✅: https://github.com/ARYANBUILDS707/Srujana_hackathon2026_PaySetu (public; owner ARYANBUILDS707; local clone remote matches)
+- Details 📝 (README, `main`): overview and problem from the README; built: DeemedClock deadlines from a versioned rule set, statutory interest calculator with assumptions shown, Evidence Vault (SHA-256 seals, integrity check, hash-chained timeline), Evidence Pack ZIP with a SHA-256 manifest, Udyam onboarding with a manual reviewer workflow; stack: Next.js, React, TypeScript, Tailwind CSS, Python 3.12, FastAPI, SQLAlchemy, PostgreSQL, Playwright; notes: built for Srujana Tech Fest 2026 (Legal Services track), prototype and **not legal advice**, interest figures illustrative.
+- Live demo ⛔ **excluded**: the README still records the sign-in issue (26 Oct 2026). On 27 Nov 2026 the web app answered 200 but its `/api` proxy timed out, so the fix is **not verified**. No demo link is rendered anywhere.
 
-Detail routes are deferred until Home, About, Projects, Experience, Achievements and Contact are complete. Their content (problem, role, stack, key features, real screenshots) must come from each repo's README and be approved. Until then, cards show only the confirmed GitHub link.
+### Detail routes ⏸
+
+Not needed for M4: details open in an on-page dialog (ARCHITECTURE.md §2b). `/projects/[slug]` stays deferred (M6b) and would only be added for content the dialog can't hold.
+
+### Not used
+
+A full Projects UI mockup that arrived as `public/images/projects/image.png` (headings, cards and buttons baked into the image) was never production artwork or referenced by the site. **Removed at Aryan's request (27 Nov 2026).** The approved reference remains `docs/references/03-projects.png`.
 
 ## Experience
 
@@ -144,13 +151,12 @@ The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-
 
 ## Missing content checklist
 
-| #   | Item                                                       | Blocks                    |
-| --- | ---------------------------------------------------------- | ------------------------- |
-| 3   | Approved project descriptions and Aryan's role per project | Projects                  |
-| 4   | DigiVault: link to show, team credit wording               | Projects (DigiVault card) |
-| 5   | PaySetu sign-in issue verified or resolved                 | PaySetu live-demo link    |
-| 6   | Project detail-page content                                | Deferred detail routes    |
-| 8   | Production domain                                          | SEO / metadata            |
+| #   | Item                                                               | Blocks                                                    |
+| --- | ------------------------------------------------------------------ | --------------------------------------------------------- |
+| 3   | Aryan's role per project (and approval of the details-dialog copy) | Project details (contribution text is omitted until then) |
+| 5   | PaySetu sign-in issue verified or resolved                         | PaySetu live-demo link                                    |
+| 6   | Project detail-page content                                        | Deferred detail routes                                    |
+| 8   | Production domain                                                  | SEO / metadata                                            |
 
 Resolved in M0: the tech-stack list, the public status of the KAVACH and PaySetu repos, DigiVault as the hackathon project, and the leadership dates (not shown).
 

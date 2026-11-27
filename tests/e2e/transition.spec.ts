@@ -1,23 +1,40 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Seamless environment between Home and About (docs/DESIGN.md §6, continuous
- * page): Home's art dissolves into the shared page sky (`.env-fade`), then a
- * SectionSeam of open sky separates it from About. These checks measure the
- * rendered pixels across the seam, so a hard horizontal edge, a colour jump
- * or clipped art fails the test.
+ * Seamless environment between sections (docs/DESIGN.md §6, continuous
+ * page): each section's art dissolves into the shared page sky (`.env-fade`),
+ * then a SectionSeam of open sky separates it from the next section. These
+ * checks measure the rendered pixels across every seam, so a hard horizontal
+ * edge, a colour jump or clipped art fails the test.
  */
+
+interface Seam {
+  from: string;
+  to: string;
+  /** Sampled column [left, width] as fractions of the viewport width: where
+   *  only decorative art (never content) reaches the fade's last third. */
+  column: readonly [number, number];
+}
+
+const SEAMS: readonly Seam[] = [
+  // Home's cliff on the right half.
+  { from: "home", to: "about", column: [0.6, 0.32] },
+  // About's landscape across the width: the tiles end well above the last
+  // third of the fade that the smoothness check reads, and a wide band
+  // averages out single pixel-art features (a flower, a trunk).
+  { from: "about", to: "projects", column: [0.05, 0.9] },
+];
 
 interface SeamProfile {
   /** Per-row average colour (r, g, b) down the seam band. */
   rows: number[][];
-  homeBottom: number;
-  aboutTop: number;
+  fromBottom: number;
+  toTop: number;
   seamGap: number;
   fadeLength: number;
 }
 
-async function seamProfile(page: Page): Promise<SeamProfile> {
+async function seamProfile(page: Page, seam: Seam): Promise<SeamProfile> {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
   await page.evaluate(() => {
@@ -28,14 +45,12 @@ async function seamProfile(page: Page): Promise<SeamProfile> {
   await page.waitForLoadState("networkidle");
 
   // Centre the seam in the viewport (below the sticky header).
-  const geo = await page.evaluate(() => {
-    const home = document.getElementById("home");
-    const about = document.getElementById("about");
-    if (!home || !about) throw new Error("sections missing");
+  const geo = await page.evaluate(({ from, to }) => {
+    const a = document.getElementById(from);
+    const b = document.getElementById(to);
+    if (!a || !b) throw new Error("sections missing");
     const seamMid =
-      (home.getBoundingClientRect().bottom +
-        about.getBoundingClientRect().top) /
-        2 +
+      (a.getBoundingClientRect().bottom + b.getBoundingClientRect().top) / 2 +
       window.scrollY;
     window.scrollTo({
       top: seamMid - window.innerHeight / 2,
@@ -47,20 +62,20 @@ async function seamProfile(page: Page): Promise<SeamProfile> {
     const fadeLength = probe.getBoundingClientRect().height;
     probe.remove();
     return {
-      homeBottom: home.getBoundingClientRect().bottom,
-      aboutTop: about.getBoundingClientRect().top,
+      fromBottom: a.getBoundingClientRect().bottom,
+      toTop: b.getBoundingClientRect().top,
       fadeLength,
       width: window.innerWidth,
     };
-  });
+  }, seam);
   await page.waitForTimeout(200);
 
-  // A text-free column over the right half (cliff on desktop and phones):
-  // from where the fade starts to the first rows of About.
-  const x = Math.round(geo.width * 0.6);
-  const w = Math.round(geo.width * 0.32);
-  const top = Math.max(0, Math.round(geo.homeBottom - geo.fadeLength));
-  const bottom = Math.round(geo.aboutTop + 10);
+  // The seam's art-only column, from where the fade starts to the first rows
+  // of the next section.
+  const x = Math.round(geo.width * seam.column[0]);
+  const w = Math.max(8, Math.round(geo.width * seam.column[1]));
+  const top = Math.max(0, Math.round(geo.fromBottom - geo.fadeLength));
+  const bottom = Math.round(geo.toTop + 10);
   const shot = await page.screenshot({
     clip: { x, y: top, width: w, height: bottom - top },
     scale: "css", // one image row per CSS pixel, also on 3× phones
@@ -94,9 +109,9 @@ async function seamProfile(page: Page): Promise<SeamProfile> {
 
   return {
     rows,
-    homeBottom: geo.homeBottom - top,
-    aboutTop: geo.aboutTop - top,
-    seamGap: geo.aboutTop - geo.homeBottom,
+    fromBottom: geo.fromBottom - top,
+    toTop: geo.toTop - top,
+    seamGap: geo.toTop - geo.fromBottom,
     fadeLength: geo.fadeLength,
   };
 }
@@ -106,8 +121,8 @@ const step = (a: number[], b: number[]) =>
 
 /**
  * Largest row-to-row step over the last third of the fade (art opacity
- * ≤ 45% with the `.env-fade` easing), Home's edge and the open sky down to
- * About's top: where a hard seam would show.
+ * ≤ 45% with the `.env-fade` easing), the section's edge and the open sky
+ * down to the next section: where a hard seam would show.
  */
 function smoothness(p: SeamProfile): number {
   let worst = 0;
@@ -118,53 +133,52 @@ function smoothness(p: SeamProfile): number {
   return worst;
 }
 
-for (const [width, height] of [
-  [1920, 1080],
-  [1672, 941],
-  [1440, 900],
-  [1280, 800],
-  [768, 1024],
-] as const) {
-  test.describe(`${width}×${height}`, () => {
-    test.skip(({ isMobile }) => isMobile, "desktop project sizes");
-    test.use({ viewport: { width, height } });
+function expectSeamless(p: SeamProfile, label: string) {
+  // Fade length scales: 120px floor, about 190u on desktop, 220px cap.
+  expect(p.fadeLength).toBeGreaterThanOrEqual(120);
+  expect(p.fadeLength).toBeLessThanOrEqual(220);
+  // Breathing room between the sections (open sky).
+  expect(p.seamGap).toBeGreaterThanOrEqual(40);
+  // No sharp row-to-row jump where an artificial edge would appear: the last
+  // third of the fade, the section's edge and the open sky after it. (Above
+  // that the art is still strong; its own pixel-art edges are the artwork,
+  // not a seam.) A real art/sky edge measures 30+.
+  expect(smoothness(p), `${label}: largest row-to-row step`).toBeLessThan(8);
+  // The art is fully gone at the edge: the section's last rows match the
+  // open sky of the seam (one shared background, no colour break).
+  const edge = p.rows[Math.round(p.fromBottom) - 2]!;
+  const sky = p.rows[Math.round((p.fromBottom + p.toTop) / 2)]!;
+  expect(step(edge, sky), `${label}: edge vs seam sky`).toBeLessThan(6);
+}
 
-    test("Home dissolves into About with no hard edge", async ({ page }) => {
-      const p = await seamProfile(page);
-      // Fade length scales: 120px floor, about 190u on desktop, 220px cap.
-      expect(p.fadeLength).toBeGreaterThanOrEqual(120);
-      expect(p.fadeLength).toBeLessThanOrEqual(220);
-      // Breathing room between the sections (open sky).
-      expect(p.seamGap).toBeGreaterThanOrEqual(40);
+for (const seam of SEAMS) {
+  const label = `${seam.from} → ${seam.to}`;
 
-      // No sharp row-to-row jump where an artificial edge would appear: the
-      // last third of the fade, Home's edge and the open sky after it. (Above
-      // that the painting is still strong; its own pixel-art edges are the
-      // artwork, not a seam.) A real art/sky edge measures 30+.
-      expect(smoothness(p), "largest row-to-row colour step").toBeLessThan(8);
+  for (const [width, height] of [
+    [1920, 1080],
+    [1672, 941],
+    [1440, 900],
+    [1280, 800],
+    [768, 1024],
+  ] as const) {
+    test.describe(`${width}×${height}`, () => {
+      test.skip(({ isMobile }) => isMobile, "desktop project sizes");
+      test.use({ viewport: { width, height } });
 
-      // The art is fully gone at Home's edge: the last Home rows match the
-      // open sky of the seam (one shared background, no colour break).
-      const edge = p.rows[Math.round(p.homeBottom) - 2]!;
-      const sky = p.rows[Math.round((p.homeBottom + p.aboutTop) / 2)]!;
-      expect(step(edge, sky), "Home edge vs seam sky").toBeLessThan(6);
+      test(`${label} dissolves with no hard edge`, async ({ page }) => {
+        expectSeamless(await seamProfile(page, seam), label);
+      });
+    });
+  }
+
+  test.describe("phones", () => {
+    test.skip(({ isMobile }) => !isMobile, "mobile only");
+
+    test(`${label} dissolves with no hard edge`, async ({ page }) => {
+      expectSeamless(await seamProfile(page, seam), label);
     });
   });
 }
-
-test.describe("phones", () => {
-  test.skip(({ isMobile }) => !isMobile, "mobile only");
-
-  test("Home dissolves into About with no hard edge", async ({ page }) => {
-    const p = await seamProfile(page);
-    expect(p.fadeLength).toBeGreaterThanOrEqual(120);
-    expect(p.seamGap).toBeGreaterThanOrEqual(40);
-    expect(smoothness(p), "largest row-to-row colour step").toBeLessThan(8);
-    const edge = p.rows[Math.round(p.homeBottom) - 2]!;
-    const sky = p.rows[Math.round((p.homeBottom + p.aboutTop) / 2)]!;
-    expect(step(edge, sky), "Home edge vs seam sky").toBeLessThan(6);
-  });
-});
 
 test("sections are transparent over the one shared page sky", async ({
   page,
@@ -179,6 +193,23 @@ test("sections are transparent over the one shared page sky", async ({
     ),
   );
   for (const bg of backgrounds) expect(bg).toBe("rgba(0, 0, 0, 0) none");
-  // Exactly one seam between the two built sections.
-  await expect(page.locator(".section-seam")).toHaveCount(1);
+  // One seam between each pair of built sections (Home, About, Projects).
+  await expect(page.locator(".section-seam")).toHaveCount(2);
+
+  // The page sky (frame and gutter gradients) has a fixed span, never the
+  // document height, so adding a section can't recolour the ones above.
+  const sky = await page.evaluate(() => {
+    const frame = document.querySelector(".site-frame");
+    if (!frame) throw new Error("frame missing");
+    const [, gradientSize] = getComputedStyle(frame).backgroundSize.split(",");
+    const bodySize = getComputedStyle(document.body).backgroundSize;
+    return {
+      gradientHeight: parseFloat(gradientSize?.trim().split(" ")[1] ?? "NaN"),
+      bodyHeight: parseFloat(bodySize.split(" ")[1] ?? "NaN"),
+      frameHeight: frame.getBoundingClientRect().height,
+    };
+  });
+  expect(sky.gradientHeight).toBeGreaterThan(0);
+  expect(sky.gradientHeight).toBeLessThan(sky.frameHeight);
+  expect(sky.bodyHeight).toBeGreaterThan(sky.gradientHeight);
 });

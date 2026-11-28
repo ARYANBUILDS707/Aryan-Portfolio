@@ -35,7 +35,10 @@ export function TechStack({ heading, items }: TechStackProps) {
       className="mt-[max(40px,calc(var(--u)*22))]"
     >
       {/* Ref: 245u rules, pixel ornaments either side of the title. */}
-      <div className="flex items-center justify-center gap-[max(12px,calc(var(--u)*50))]">
+      <div
+        data-reveal="up-sm"
+        className="flex items-center justify-center gap-[max(12px,calc(var(--u)*50))]"
+      >
         <span
           aria-hidden="true"
           className="h-[2px] max-w-[calc(var(--u)*245)] flex-1 bg-cream/90"
@@ -54,7 +57,10 @@ export function TechStack({ heading, items }: TechStackProps) {
         />
       </div>
 
-      <ul className="mx-auto mt-[max(24px,calc(var(--u)*16))] flex flex-wrap justify-center gap-x-4 gap-y-5 md:grid md:max-w-[max(700px,calc(var(--u)*1397))] md:grid-cols-11 md:gap-x-0 md:gap-y-[max(12px,calc(var(--u)*12))]">
+      <ul
+        data-reveal-group="tiles"
+        className="mx-auto mt-[max(24px,calc(var(--u)*16))] flex flex-wrap justify-center gap-x-4 gap-y-5 md:grid md:max-w-[max(700px,calc(var(--u)*1397))] md:grid-cols-11 md:gap-x-0 md:gap-y-[max(12px,calc(var(--u)*12))]"
+      >
         {items.map((item, i) => (
           <TechTile
             key={item.name}

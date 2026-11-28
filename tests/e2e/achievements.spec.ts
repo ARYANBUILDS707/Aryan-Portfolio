@@ -3,6 +3,7 @@ import { expect, test, type Page } from "@playwright/test";
 import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { achievementsSection } from "../../content/achievements";
+import { finalLayout, settle } from "./helpers";
 
 /**
  * M6 Achievements: the fifth block of the continuous root page
@@ -122,6 +123,7 @@ test.describe("certificate", () => {
   }) => {
     if (!cert) return;
     await page.goto("/#achievements");
+    await finalLayout(page);
     const link = card(page).getByRole("link", {
       name: `${cert.accessibleName} (opens in a new tab)`,
     });
@@ -295,6 +297,7 @@ test.describe("layout", () => {
     }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/#achievements");
+      await finalLayout(page);
       await page.waitForLoadState("networkidle");
       const m = await page.evaluate(() => {
         const rect = (sel: string) =>
@@ -346,6 +349,7 @@ test.describe("layout", () => {
     }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/");
+      await finalLayout(page);
       const m = await page.evaluate(() => {
         const rect = (sel: string) =>
           document.querySelector(sel)?.getBoundingClientRect();
@@ -399,6 +403,7 @@ test.describe("phones", () => {
     page,
   }) => {
     await page.goto("/");
+    await finalLayout(page);
     const m = await page.evaluate(() => {
       const rect = (sel: string) =>
         document.querySelector(sel)?.getBoundingClientRect();
@@ -475,6 +480,7 @@ test("the golden styling uses the shared gold tokens, not raw colours", async ({
 
 test("Achievements has no WCAG A/AA axe violations", async ({ page }) => {
   await page.goto("/#achievements");
+  await settle(page);
   const results = await new AxeBuilder({ page })
     .include("#achievements")
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

@@ -47,7 +47,10 @@ function Mark({ runs }: { runs: readonly Run[] }) {
  */
 export function SignatureQuote({ text }: { text: string }) {
   return (
-    <blockquote className="signature-quote mt-[max(20px,calc(var(--u)*26))] flex w-full items-center gap-[max(10px,calc(var(--u)*24))] px-[max(14px,calc(var(--u)*24))] py-[max(12px,calc(var(--u)*18))] sm:inline-flex sm:w-auto">
+    <blockquote
+      data-reveal="fade"
+      className="signature-quote mt-[max(20px,calc(var(--u)*26))] flex w-full items-center gap-[max(10px,calc(var(--u)*24))] px-[max(14px,calc(var(--u)*24))] py-[max(12px,calc(var(--u)*18))] sm:inline-flex sm:w-auto"
+    >
       <Mark runs={OPEN} />
       <p className="flex-1 font-pixel text-[max(10px,calc(var(--u)*15))] leading-[1.7] text-balance text-cream sm:text-[max(11px,calc(var(--u)*15))]">
         {text}

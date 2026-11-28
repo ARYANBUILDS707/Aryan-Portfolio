@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { experienceSection } from "../../content/experience";
+import { finalLayout, settle } from "./helpers";
 
 /**
  * M5 Experience: the fourth block of the continuous root page
@@ -143,6 +144,7 @@ test.describe("certificate", () => {
   }) => {
     if (!cert) return;
     await page.goto("/#experience");
+    await finalLayout(page);
     const card = section(page).locator("article");
     const link = card.getByRole("link", {
       name: `${cert.accessibleName} (opens in a new tab)`,
@@ -245,6 +247,7 @@ test.describe("layout", () => {
     }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/#experience");
+      await finalLayout(page);
       await expect
         .poll(() =>
           page.evaluate(() => {
@@ -288,6 +291,7 @@ test.describe("layout", () => {
   }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto("/");
+    await finalLayout(page);
     const m = await page.evaluate(() => {
       const card = document.querySelector(".experience-card");
       const scene = document.querySelector(".experience-scene");
@@ -313,6 +317,7 @@ test.describe("phones", () => {
 
   test("card stays prominent; tags wrap; no overflow", async ({ page }) => {
     await page.goto("/");
+    await finalLayout(page);
     const m = await page.evaluate(() => {
       const card = document.querySelector(".experience-card");
       const frame = document.querySelector(".site-frame");
@@ -393,6 +398,7 @@ test.describe("navigation", () => {
 
 test("Experience has no WCAG A/AA axe violations", async ({ page }) => {
   await page.goto("/#experience");
+  await settle(page);
   const results = await new AxeBuilder({ page })
     .include("#experience")
     .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])

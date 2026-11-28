@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { site } from "@/content/site";
 import { pixelFont, sansFont } from "@/lib/fonts";
+import { REVEAL_SCRIPT } from "@/lib/reveal";
 import { THEME_COLOR } from "@/lib/theme";
 import "./globals.css";
 
@@ -24,7 +25,22 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${pixelFont.variable} ${sansFont.variable}`}>
+    // suppressHydrationWarning: the reveal bootstrap below sets
+    // `data-reveal` on <html> before React hydrates (own attributes only).
+    <html
+      lang="en"
+      className={`${pixelFont.variable} ${sansFont.variable}`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/*
+         * Scroll-reveal bootstrap (lib/reveal.ts): inline and first, so the
+         * hidden state is in place before the first paint and reveals never
+         * wait for hydration. It does nothing under reduced motion or
+         * without IntersectionObserver.
+         */}
+        <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
+      </head>
       {/*
        * suppressHydrationWarning: browser extensions (e.g. ColorZilla's
        * `cz-shortcut-listen`) add attributes to <body> before React hydrates.

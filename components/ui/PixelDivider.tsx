@@ -1,4 +1,5 @@
 import { cn } from "@/lib/cn";
+import { revealAttrs, type RevealProps } from "@/lib/reveal";
 
 /*
  * Ornamental rule from the reference: two thin cream lines with a pixel
@@ -47,9 +48,14 @@ export function PixelOrnament({ className }: { className?: string }) {
   );
 }
 
-export function PixelDivider({ className }: { className?: string }) {
+interface PixelDividerProps extends RevealProps {
+  className?: string;
+}
+
+export function PixelDivider({ className, reveal, intro }: PixelDividerProps) {
   return (
     <div
+      {...revealAttrs({ reveal, intro })}
       aria-hidden="true"
       className={cn(
         "flex items-center gap-[max(14px,calc(var(--u)*26))]",

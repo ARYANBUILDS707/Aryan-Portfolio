@@ -192,9 +192,11 @@
     background: var(--box-fill);
     box-shadow:
       inset 0 2px 0 var(--box-bevel-top),
-      inset 0 -3px 0 var(--box-bevel-bottom);
+      inset 0 calc(-1 * var(--box-bevel-depth, 3px)) 0 var(--box-bevel-bottom);
     clip-path: inherit;
-    transition: background-color 120ms var(--ease-press);
+    transition:
+      background-color var(--ix-hover) var(--ix-ease),
+      box-shadow var(--ix-press) var(--ix-ease);
   }
 
   /* Primary: lime "block" button (Let's Build, View Resume) */
@@ -205,7 +207,14 @@
     --box-bevel-bottom: var(--color-lime-shade);
     color: var(--color-ink);
   }
-  .pixel-press:hover .pixel-box--primary {
+  /* Hover fill only with a real hover pointer (no sticky hover after a tap);
+     keyboard focus gets the same colour feedback. */
+  @media (hover: hover) and (pointer: fine) {
+    .pixel-press:hover .pixel-box--primary {
+      --box-fill: var(--color-lime-hover);
+    }
+  }
+  .pixel-press:focus-visible .pixel-box--primary {
     --box-fill: var(--color-lime-hover);
   }
 
@@ -229,17 +238,15 @@
   .pixel-box--secondary::before {
     inset: calc(var(--line) + 2px);
   }
-  .pixel-press:hover .pixel-box--secondary {
+  @media (hover: hover) and (pointer: fine) {
+    .pixel-press:hover .pixel-box--secondary {
+      --box-fill: var(--color-panel-hover);
+    }
+  }
+  .pixel-press:focus-visible .pixel-box--secondary {
     --box-fill: var(--color-panel-hover);
   }
-
-  /* Tactile press: the block sinks by its bevel */
-  .pixel-press {
-    transition: transform 120ms var(--ease-press);
-  }
-  .pixel-press:active {
-    transform: translateY(2px);
-  }
+  /* Hover lift, press and arrow nudges: "Interactions" (M8.2) below. */
 
   /*
    * Current location (PixelButton `current`: Let's Build while Contact is in
@@ -1090,15 +1097,7 @@
     color: var(--color-cream);
     box-shadow: 0 max(4px, calc(var(--u) * 6)) max(10px, calc(var(--u) * 16))
       color-mix(in srgb, var(--color-ink) 35%, transparent);
-    transition:
-      background-color 150ms ease,
-      border-color 150ms ease,
-      transform 150ms var(--ease-press);
-  }
-  .contact-card:hover {
-    background: var(--color-contact-card-hover);
-    border-color: var(--color-frame-line);
-    transform: translateY(-2px);
+    /* Hover and focus feedback: "Interactions" (M8.2). */
   }
   /* Keep the card's own rounding when the global focus ring applies. */
   .contact-card:focus-visible {
@@ -1323,6 +1322,372 @@
   }
 }
 
+/* ---------- Reveal (M8.1) ----------
+ * Entrance animations, switched on by lib/reveal.ts with
+ * <html data-reveal="on"> (never under reduced motion or without JS, so
+ * content is always visible then). Transform and opacity only, so nothing
+ * shifts layout; the final state is the element's own, untouched styles.
+ * Targets never carry a `transform` of their own (Tailwind translate/scale
+ * utilities use the separate `translate`/`scale` properties).
+ */
+@layer components {
+  [data-reveal] {
+    --reveal-from: translate3d(0, var(--reveal-distance), 0);
+    --reveal-base: 0ms;
+    --reveal-step: 0;
+  }
+  [data-reveal="up-sm"] {
+    --reveal-from: translate3d(0, var(--reveal-distance-sm), 0);
+  }
+  [data-reveal="left"] {
+    --reveal-from: translate3d(calc(-1 * var(--reveal-distance)), 0, 0);
+  }
+  [data-reveal="right"] {
+    --reveal-from: translate3d(var(--reveal-distance), 0, 0);
+  }
+  [data-reveal="fade"] {
+    --reveal-from: none;
+  }
+  [data-reveal="scale"] {
+    --reveal-from: scale(var(--reveal-scale));
+    transform-origin: 50% 100%;
+  }
+
+  /* Group staggers (elements of a group entering together) and base delays. */
+  [data-reveal-group="tiles"] {
+    --reveal-stagger: 55ms;
+  }
+  [data-reveal-group="cards"] {
+    --reveal-stagger: 150ms;
+  }
+  /* Phones: stacked cards each reveal as they enter, never waiting. */
+  @media (width < 768px) {
+    [data-reveal-group="cards"] {
+      --reveal-stagger: 0ms;
+    }
+  }
+  [data-reveal-group="tags"] {
+    --reveal-stagger: 70ms;
+  }
+  [data-reveal-group="tags"] [data-reveal] {
+    --reveal-base: 220ms; /* after the card has started to settle */
+  }
+  [data-reveal-group="contact-cards"] {
+    --reveal-stagger: 110ms;
+  }
+  [data-reveal-group="achievement"] [data-reveal="up-sm"] {
+    --reveal-base: 160ms; /* ribbon and details follow the trophy */
+  }
+
+  /* Order within a batch (set by lib/reveal.ts) or Home's static sequence. */
+  [data-reveal-step="1"],
+  [data-intro="1"] {
+    --reveal-step: 1;
+  }
+  [data-reveal-step="2"],
+  [data-intro="2"] {
+    --reveal-step: 2;
+  }
+  [data-reveal-step="3"],
+  [data-intro="3"] {
+    --reveal-step: 3;
+  }
+  [data-reveal-step="4"],
+  [data-intro="4"] {
+    --reveal-step: 4;
+  }
+  [data-reveal-step="5"],
+  [data-intro="5"] {
+    --reveal-step: 5;
+  }
+  [data-reveal-step="6"],
+  [data-intro="6"] {
+    --reveal-step: 6;
+  }
+  [data-reveal-step="7"] {
+    --reveal-step: 7;
+  }
+  [data-reveal-step="8"] {
+    --reveal-step: 8;
+  }
+  [data-reveal-step="9"] {
+    --reveal-step: 9;
+  }
+
+  /* Hidden until revealed. */
+  html[data-reveal="on"] [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: var(--reveal-from);
+  }
+  /* Revealing: the transition runs once, then lib/reveal.ts marks it done. */
+  html[data-reveal="on"] [data-reveal][data-revealed=""] {
+    transition-property: opacity, transform;
+    transition-duration: var(--reveal-duration);
+    transition-timing-function: var(--reveal-ease);
+    transition-delay: calc(
+      var(--reveal-base) + var(--reveal-step) * var(--reveal-stagger)
+    );
+  }
+  /* Keyboard focus never sits on invisible content (also handled in JS). */
+  html[data-reveal="on"] [data-reveal]:not([data-revealed]):focus-within {
+    opacity: 1;
+    transform: none;
+  }
+
+  /*
+   * Home's entrance: a short load sequence in pure CSS (no observer, no
+   * hydration wait): eyebrow, name, role, divider, tagline, CTAs, socials.
+   * `backwards` holds the start state only during each step's delay; after
+   * it, the element's own styles apply. The scene art is never animated.
+   */
+  html[data-reveal="on"] [data-intro] {
+    animation: reveal-intro var(--reveal-intro-duration) var(--reveal-ease)
+      backwards;
+    animation-delay: calc(var(--reveal-step, 0) * var(--reveal-intro-stagger));
+  }
+  html[data-reveal="on"] [data-intro]:focus-within {
+    animation: none;
+  }
+}
+
+@keyframes reveal-intro {
+  from {
+    opacity: 0;
+    transform: translate3d(0, var(--reveal-distance-sm), 0);
+  }
+}
+
+/* ---------- Interactions (M8.2) ----------
+ * Microinteractions: hover, press, focus and dialog feedback. Timings and
+ * distances are the --ix-* tokens (styles/tokens.css).
+ * - Movement uses the individual `translate` / `scale` properties on INNER
+ *   elements (the button block, the card, the tile body), never `transform`
+ *   and never the M8.1 reveal wrappers, so hover and reveal never conflict.
+ * - Hover movement and hover colours only with a fine hover pointer
+ *   (`(hover: hover) and (pointer: fine)`): no sticky hover on touch.
+ * - Keyboard focus gets the colour/border feedback (never movement); the
+ *   global 3px lime focus ring is unchanged.
+ * - Reduced motion: no movement at all (see "Reduced motion"); colour and
+ *   border feedback remain.
+ * - At rest nothing changes: every resting value equals the approved look.
+ */
+@layer components {
+  /* Pixel buttons (PixelButton, menu and dialog buttons, social tiles). */
+  .pixel-box {
+    transition:
+      translate var(--ix-hover) var(--ix-ease),
+      transform var(--ix-press) var(--ix-ease);
+  }
+  .pixel-box > svg {
+    transition: translate var(--ix-hover) var(--ix-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .pixel-press:hover .pixel-box {
+      translate: 0 calc(-1 * var(--ix-lift));
+    }
+    /* The current location is drawn pressed in: it does not lift. */
+    .pixel-press[aria-current="page"]:hover .pixel-box {
+      translate: none;
+    }
+    /* Directional arrows lean the way they point (last icon only). */
+    .pixel-press:hover .pixel-box > .lucide-arrow-right:last-child {
+      translate: var(--ix-nudge) 0;
+    }
+    .pixel-press:hover .pixel-box > .lucide-arrow-up-right:last-child {
+      translate: calc(var(--ix-nudge) * 0.7) calc(var(--ix-nudge) * -0.7);
+    }
+    .pixel-press:hover .pixel-box > .lucide-arrow-up:last-child {
+      translate: 0 calc(-1 * var(--ix-nudge));
+    }
+  }
+  /* Press (all pointers, touch included): the block sinks below its resting
+     place and its bottom bevel flattens, like a pressed block. */
+  .pixel-press:active .pixel-box {
+    translate: 0 var(--ix-press-depth);
+    --box-bevel-depth: 1px;
+    transition-duration: var(--ix-press);
+  }
+
+  /* Navigation underline: grows from the centre into the active link. */
+  .nav-indicator {
+    opacity: 0;
+    scale: 0.4 1;
+    background-color: color-mix(in srgb, var(--color-cream) 50%, transparent);
+    transition:
+      opacity var(--ix-nav) var(--ix-ease),
+      scale var(--ix-nav) var(--ix-ease),
+      background-color var(--ix-nav) var(--ix-ease);
+  }
+  .nav-indicator--rail {
+    scale: 1 0.4;
+  }
+  .nav-indicator[data-active] {
+    opacity: 1;
+    scale: 1;
+    background-color: var(--color-lime-bright);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .group:hover .nav-indicator:not([data-active]) {
+      opacity: 1;
+      scale: 0.75 1;
+    }
+    .group:hover .nav-indicator--rail:not([data-active]) {
+      scale: 1 0.75;
+    }
+  }
+
+  /* Tech tiles (informational: no cursor change, no tab stop, no link). */
+  .tech-tile__body {
+    transition: translate var(--ix-hover) var(--ix-ease);
+  }
+  .tech-tile__art {
+    transition: filter var(--ix-hover) var(--ix-ease);
+  }
+  .tech-tile__face > :first-child {
+    transition: scale var(--ix-hover) var(--ix-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .tech-tile:hover .tech-tile__body {
+      translate: 0 calc(-1 * var(--ix-lift-tile));
+    }
+    /* A restrained highlight and a longer shadow as it rises. */
+    .tech-tile:hover .tech-tile__art {
+      filter: brightness(1.08)
+        drop-shadow(
+          0 max(7px, calc(var(--u) * 11)) max(4px, calc(var(--u) * 7))
+            color-mix(in srgb, var(--color-ink) 45%, transparent)
+        );
+    }
+    .tech-tile:hover .tech-tile__face > :first-child {
+      scale: 1.08;
+    }
+  }
+
+  /* Project cards: lift, a lime-tinted border and deeper shadow, and the
+     illustration zooms inside its own clipped frame (no size change). */
+  .project-card {
+    transition:
+      translate var(--ix-hover) var(--ix-ease),
+      border-color var(--ix-hover) var(--ix-ease),
+      box-shadow var(--ix-hover) var(--ix-ease);
+  }
+  .project-card__art {
+    transition: scale calc(var(--ix-hover) * 1.6) var(--ix-ease);
+  }
+  .project-card:focus-within {
+    border-color: color-mix(
+      in srgb,
+      var(--color-cream) 65%,
+      var(--color-lime-bright)
+    );
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:hover {
+      translate: 0 calc(-1 * var(--ix-lift-card));
+      border-color: color-mix(
+        in srgb,
+        var(--color-cream) 65%,
+        var(--color-lime-bright)
+      );
+      box-shadow: 0 max(10px, calc(var(--u) * 16))
+        max(22px, calc(var(--u) * 36))
+        color-mix(in srgb, var(--color-ink) 55%, transparent);
+    }
+    .project-card:hover .project-card__art {
+      scale: var(--ix-zoom);
+    }
+  }
+
+  /* Project details dialog: a short fade and settle in, and out again. The
+     native dialog keeps Escape, focus containment, backdrop close and focus
+     return; closing stays in the top layer only for the fade. */
+  .project-dialog {
+    opacity: 0;
+    scale: var(--ix-dialog-scale);
+    transition:
+      opacity var(--ix-dialog) var(--ix-ease),
+      scale var(--ix-dialog) var(--ix-ease),
+      overlay var(--ix-dialog) allow-discrete,
+      display var(--ix-dialog) allow-discrete;
+  }
+  .project-dialog[open] {
+    opacity: 1;
+    scale: 1;
+  }
+  @starting-style {
+    .project-dialog[open] {
+      opacity: 0;
+      scale: var(--ix-dialog-scale);
+    }
+  }
+  .project-dialog::backdrop {
+    opacity: 0;
+    transition:
+      opacity var(--ix-dialog) var(--ix-ease),
+      overlay var(--ix-dialog) allow-discrete,
+      display var(--ix-dialog) allow-discrete;
+  }
+  .project-dialog[open]::backdrop {
+    opacity: 1;
+  }
+  @starting-style {
+    .project-dialog[open]::backdrop {
+      opacity: 0;
+    }
+  }
+
+  /* Experience tags (informational): a faint tint only, no movement. */
+  .experience-tag {
+    transition:
+      background-color var(--ix-hover) var(--ix-ease),
+      border-color var(--ix-hover) var(--ix-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .experience-tag:hover {
+      background-color: color-mix(in srgb, var(--color-cream) 9%, transparent);
+    }
+  }
+
+  /* Achievement card: the golden line warms slightly on hover. */
+  .achievement-card {
+    transition: background-color var(--ix-hover) var(--ix-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .achievement-card:hover {
+      --box-outline: var(--color-gold-light);
+    }
+  }
+
+  /* Contact cards: border emphasis and a lighter fill (hover and keyboard
+     focus), a small lift and an icon nudge (hover only). */
+  .contact-card {
+    transition:
+      background-color var(--ix-hover) var(--ix-ease),
+      border-color var(--ix-hover) var(--ix-ease),
+      translate var(--ix-hover) var(--ix-ease);
+  }
+  .contact-card__icon {
+    transition:
+      translate var(--ix-hover) var(--ix-ease),
+      scale var(--ix-hover) var(--ix-ease);
+  }
+  .contact-card:focus-visible {
+    background: var(--color-contact-card-hover);
+    border-color: var(--color-frame-line);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .contact-card:hover {
+      background: var(--color-contact-card-hover);
+      border-color: var(--color-frame-line);
+      translate: 0 calc(-1 * var(--ix-lift));
+    }
+    .contact-card:hover .contact-card__icon {
+      translate: 0 -1px;
+      scale: 1.08;
+    }
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1332,5 +1697,40 @@
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+  /*
+   * Reveals: the bootstrap never switches them on under reduced motion; if
+   * the preference changes after load, everything is shown at once anyway.
+   */
+  html[data-reveal] [data-reveal]:not([data-revealed]) {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  html[data-reveal] [data-intro] {
+    animation: none !important;
+  }
+  /*
+   * Microinteractions (M8.2): no movement or zoom; colour, border and
+   * focus feedback remain.
+   */
+  .pixel-box,
+  .pixel-box > svg,
+  .tech-tile__body,
+  .tech-tile__face > :first-child,
+  .project-card,
+  .project-card__art,
+  .contact-card,
+  .contact-card__icon {
+    translate: none !important;
+    scale: none !important;
+  }
+  .pixel-press:active .pixel-box {
+    --box-bevel-depth: 3px;
+  }
+  .nav-indicator,
+  .nav-indicator--rail,
+  .project-dialog,
+  .project-dialog[open] {
+    scale: none !important;
   }
 }

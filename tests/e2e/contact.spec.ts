@@ -2,6 +2,7 @@ import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { contactSection } from "../../content/contact";
 import { site } from "../../content/site";
+import { finalLayout, settle } from "./helpers";
 
 /**
  * M7 Contact (the Contact mockup, public/images/contact/contact-portal.png):
@@ -289,6 +290,7 @@ test.describe("navigation", () => {
     page,
   }) => {
     await page.goto("/#contact");
+    await finalLayout(page);
     await expect.poll(() => contactSettled(page)).toBe(true);
     await section(page).getByRole("link", { name: "Back to Top" }).click();
     await expect(page).toHaveURL("/#home");
@@ -393,6 +395,7 @@ test.describe("footer", () => {
     page,
   }) => {
     await page.goto("/");
+    await finalLayout(page);
     const footer = page.getByRole("contentinfo");
     await expect(footer).toHaveCount(1);
     await expect(footer).toContainText(site.footer.credit);
@@ -430,6 +433,7 @@ test.describe("footer", () => {
     // Measured with the footer text hidden, so only the real background
     // (landscape + shade pool) behind each line is sampled.
     await page.goto("/");
+    await finalLayout(page);
     await page.evaluate(() => {
       for (const img of document.querySelectorAll("img[loading=lazy]")) {
         (img as HTMLImageElement).loading = "eager";
@@ -509,6 +513,7 @@ test.describe("layout", () => {
     }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/#contact");
+      await finalLayout(page);
       await expect.poll(() => contactSettled(page)).toBe(true);
       await page.waitForLoadState("networkidle");
       const m = await page.evaluate(() => {
@@ -556,6 +561,7 @@ test.describe("layout", () => {
   }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto("/#contact");
+    await finalLayout(page);
     const m = await page.evaluate(() => {
       const r = (sel: string) => {
         const el = document.querySelector(sel);
@@ -581,6 +587,7 @@ test.describe("phones", () => {
     page,
   }) => {
     await page.goto("/#contact");
+    await finalLayout(page);
     const m = await page.evaluate(() => {
       const r = (el: Element | null) => {
         if (!el) throw new Error("missing");
@@ -614,6 +621,7 @@ test.describe("phones", () => {
   test("the email address wraps safely at 320px", async ({ page }) => {
     await page.setViewportSize({ width: 320, height: 640 });
     await page.goto("/#contact");
+    await finalLayout(page);
     const fits = await page.evaluate(() => {
       const card = document
         .querySelector(".contact-card")
@@ -633,6 +641,7 @@ test.describe("accessibility", () => {
     page,
   }) => {
     await page.goto("/#contact");
+    await settle(page);
     const results = await new AxeBuilder({ page })
       .include("#contact")
       .include("footer")
@@ -647,6 +656,7 @@ test.describe("accessibility", () => {
     const response = await page.goto("/this-route-does-not-exist");
     expect(response?.status()).toBe(404);
     await expect(page.getByRole("contentinfo")).toBeVisible();
+    await settle(page);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();

@@ -16,7 +16,11 @@ import trophy from "@/public/images/achievements/trophy-scene.png";
 export function AchievementTrophy() {
   return (
     <>
-      <div aria-hidden="true" className="achievement-trophy">
+      <div
+        aria-hidden="true"
+        data-reveal="scale"
+        className="achievement-trophy"
+      >
         <Image
           src={trophy}
           alt=""

@@ -289,17 +289,94 @@ Section components (M2–M7) live with their sections under `components/sections
 
 ## 8. Motion
 
-| Effect                                                 | Technique                                              | Reduced motion |
-| ------------------------------------------------------ | ------------------------------------------------------ | -------------- |
-| Castle island / small islands idle float (4–8px, 5–8s) | CSS keyframes, staggered phases                        | Static         |
-| Cloud drift                                            | CSS keyframes (transform only)                         | Static         |
-| Waterfall shimmer                                      | CSS `steps()` sprite or background-position            | Static frame   |
-| Cherry petals                                          | CSS keyframes on 4–6 small sprites                     | Hidden         |
-| Button press and hover                                 | CSS transitions (120ms)                                | Instant        |
-| Page entrance (stagger)                                | CSS `@starting-style` first; Motion only if needed     | No movement    |
-| Pointer parallax on Home art                           | Motion (`useReducedMotion`), desktop fine pointer only | Disabled       |
+| Effect                                                 | Technique                                              | Reduced motion    |
+| ------------------------------------------------------ | ------------------------------------------------------ | ----------------- |
+| Castle island / small islands idle float (4–8px, 5–8s) | CSS keyframes, staggered phases                        | Static            |
+| Cloud drift                                            | CSS keyframes (transform only)                         | Static            |
+| Waterfall shimmer                                      | CSS `steps()` sprite or background-position            | Static frame      |
+| Cherry petals                                          | CSS keyframes on 4–6 small sprites                     | Hidden            |
+| Button press and hover (**M8.2, built**)               | CSS transitions, `--ix-*` tokens (§8b)                 | Colour only       |
+| Scroll reveals and Home entrance (**M8.1, built**)     | CSS transitions/keyframes + one IntersectionObserver   | None, all visible |
+| Pointer parallax on Home art                           | Motion (`useReducedMotion`), desktop fine pointer only | Disabled          |
 
-Animate only `transform` and `opacity`. Never loop motion on text. Nothing flashes more than 3 times per second. No scroll-jacking. A global `prefers-reduced-motion` rule shortens every animation and transition to 0.01ms.
+Animate only `transform` and `opacity`. Never loop motion on text. Nothing flashes more than 3 times per second. No scroll-jacking. A global `prefers-reduced-motion` rule shortens every animation and transition to 0.01ms. Milestones: **M8.1** entrances (done), **M8.2** hover and microinteractions, **M8.3** ambient/environmental effects (clouds, waterfall shimmer, petals, portal energy, lanterns).
+
+### 8a. Scroll reveals (M8.1, 29 Nov 2026)
+
+**System.** One inline bootstrap script in `<head>` (`lib/reveal.ts`, no client component, no Motion) switches reveals on with `<html data-reveal="on">` before the first paint, **only** when IntersectionObserver exists and the visitor has not asked for reduced motion. One IntersectionObserver (`rootMargin: 0 0 -6% 0`) marks each `[data-reveal]` element `data-revealed` the first time it enters the viewport; CSS (`app/globals.css`, "Reveal") does the motion. Everything is progressive: without JS, without IntersectionObserver or under reduced motion nothing is ever hidden.
+
+**Tokens** (`styles/tokens.css`):
+
+| Token                     | Value                            | Use                                        |
+| ------------------------- | -------------------------------- | ------------------------------------------ |
+| `--reveal-duration`       | 640ms                            | Every scroll reveal                        |
+| `--reveal-ease`           | `cubic-bezier(0.22, 1, 0.36, 1)` | Ease-out: quick start, long soft landing   |
+| `--reveal-distance`       | 24px                             | `up`, `left`, `right`                      |
+| `--reveal-distance-sm`    | 16px                             | `up-sm` (tiles, tags, details) and Home    |
+| `--reveal-scale`          | 0.96                             | `scale` (the trophy), from its bottom edge |
+| `--reveal-stagger`        | 90ms (default)                   | Order within a batch                       |
+| `--reveal-intro-duration` | 480ms                            | Home's load sequence                       |
+| `--reveal-intro-stagger`  | 70ms                             | Home: 7 steps, done in 900ms               |
+
+**Variants** (`data-reveal`): `up` (fade + 24px rise), `up-sm` (16px), `left` / `right` (24px sideways), `fade`, `scale` (0.96 → 1). The final state is always the element's own styles: reveal targets never carry a `transform` of their own, so nothing moves from its approved place and there is no layout shift (CLS measured at 0).
+
+**Stagger by batch, not by index.** Elements of one `data-reveal-group` that enter in the same observer callback are numbered in document order (`data-reveal-step` 0–9) and delayed `step × group stagger`; an element entering alone has no delay. So the three desktop project cards come in 150ms apart, while on phones each stacked card simply reveals as it arrives. Group staggers: tiles 55ms, cards 150ms (0 below md), tags 70ms (+220ms base, after the card), contact cards 110ms, achievement details +160ms base.
+
+**Per section.**
+
+| Section      | Entrance                                                                                                                                                                                |
+| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Home         | CSS load sequence (no observer, no hydration wait): eyebrow, name, role, divider, tagline, CTAs, socials, 70ms apart, 16px rise, done in 900ms. Scene art and header never animate.     |
+| About        | Cabin from the left, text column from the right, signature fades in (90ms apart); TECH STACK heading rises; the ten tiles rise 16px, 55ms apart, into their unchanged staggered places. |
+| Projects     | Heading group rises; the three cards rise 24px, 150ms apart on desktop, independently on phones. Equal heights, buttons and dialogs untouched.                                          |
+| Experience   | Heading group, then the internship card (with View Certificate); the five tags rise 70ms apart after the card. Logo and scene untouched.                                                |
+| Achievements | Heading group, then the card; the trophy scales 0.96 → 1 from its base; ribbon and details follow (+160ms). No celebration effects.                                                     |
+| Contact      | Heading group; the three cards 110ms apart, then the actions; the portal fades in.                                                                                                      |
+| Footer       | Fades in.                                                                                                                                                                               |
+
+**Rules (reveals).** Plays once per page load (scrolling back never re-animates or re-hides). Elements already above the viewport (direct `/#…` loads) are shown at once. Keyboard focus inside a not-yet-revealed element reveals it instantly (JS `focusin` plus a CSS `:focus-within` fallback), so focus never sits on invisible content. Printing reveals everything. Controls are never disabled or delayed (opacity only; they are hit-testable throughout). A 3s safety timer turns reveals off if the observer were never set up. The sticky header, environmental art, landscapes and seams are never animated.
+
+### 8b. Microinteractions (M8.2, 29 Nov 2026)
+
+**System** (`app/globals.css`, "Interactions"; tokens in `styles/tokens.css`). Pure CSS, no dependency, no JS.
+
+| Token               | Value                            | Use                                                |
+| ------------------- | -------------------------------- | -------------------------------------------------- |
+| `--ix-press`        | 120ms                            | Button press                                       |
+| `--ix-hover`        | 180ms                            | Hover and focus feedback                           |
+| `--ix-nav`          | 200ms                            | Navigation underline                               |
+| `--ix-dialog`       | 220ms                            | Project dialog open/close                          |
+| `--ix-ease`         | `cubic-bezier(0.2, 0.8, 0.2, 1)` | Ease-out (the curve of the old `--ease-press`)     |
+| `--ix-lift`         | 2px                              | Pixel buttons, contact cards                       |
+| `--ix-press-depth`  | 2px                              | Pixel buttons, pressed (below their resting place) |
+| `--ix-lift-card`    | 4px                              | Project cards                                      |
+| `--ix-lift-tile`    | 5px                              | Tech tiles                                         |
+| `--ix-nudge`        | 3px                              | Directional arrows                                 |
+| `--ix-zoom`         | 1.03                             | Project illustrations, inside their frame          |
+| `--ix-dialog-scale` | 0.97                             | Dialog start/end scale                             |
+
+**Principles.**
+
+- **A separate layer from the reveals.** Interactions move inner elements (the button's notched block, the card, the tile body, the illustration) with the individual `translate` / `scale` properties; M8.1 reveals use `transform` on the wrappers (card slots, tile `<li>`s, contact `<li>`s, CTA rows). They compose and never overwrite each other.
+- **Hover only with a real hover pointer** (`@media (hover: hover) and (pointer: fine)`), hover colours included, so touch devices never keep a sticky hover after a tap (the old ungated `:hover` fills did, e.g. on the mobile menu's close button).
+- **Keyboard focus** gets the colour/border feedback of hover (lighter button fill, contact-card border) without movement; the global 3px lime focus ring is unchanged.
+- **Reduced motion:** no lift, press movement, arrow nudge, zoom or dialog scale; colour, border, underline and focus feedback remain.
+- **At rest nothing changes:** settled screenshots are identical to M8.1 apart from the removed sticky hover.
+- No continuous motion, bounce, rotation, flashing or sound; no permanent `will-change`.
+
+**Per component.**
+
+| Component                                                                     | Hover (fine pointer)                                                                                                                                              | Press / focus                                                                                                                                                       |
+| ----------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Pixel buttons (every `PixelButton`, social tiles, menu buttons, dialog Close) | Block lifts 2px; fill brightens (`lime-hover` / `panel-hover`); a trailing arrow leans its way (→ 3px right, ↗ 2.1px up-right, ↑ 3px up). Pixel corners unchanged | Press: the block sinks 2px below rest and its bottom bevel flattens 3px → 1px. Focus: lighter fill and the lime ring. The link (which carries the ring) never moves |
+| Let's Build while Contact is current                                          | No lift (it stays drawn pressed in)                                                                                                                               | As above                                                                                                                                                            |
+| Navigation                                                                    | A cream preview bar grows to 75% under the link                                                                                                                   | Becoming active: the lime bar grows from the centre to full width (200ms)                                                                                           |
+| Tech tiles (informational)                                                    | Body rises 5px, art brightens 8% with a longer shadow, logo scales 1.08                                                                                           | Not focusable, no link, no pointer cursor                                                                                                                           |
+| Project cards                                                                 | Card lifts 4px, border tints toward lime, deeper shadow; illustration zooms 1.03 inside its clipped frame                                                         | `:focus-within` tints the border (no movement). Sizes and neighbours unchanged                                                                                      |
+| Project dialog                                                                | Opens with a fade and settle from 0.97 (220ms) and a backdrop fade; closes in reverse, kept in the top layer only for the fade                                    | Native Escape, focus containment, backdrop click and focus return unchanged                                                                                         |
+| Experience tags (informational)                                               | Faint cream tint only                                                                                                                                             | Not focusable, no pointer cursor                                                                                                                                    |
+| Achievement card                                                              | The golden line warms to `gold-light`                                                                                                                             | —                                                                                                                                                                   |
+| Contact cards                                                                 | Border brightens to the frame line, lighter fill, 2px lift, icon nudges up and scales 1.08                                                                        | Focus: the same border and fill, no movement                                                                                                                        |
 
 ## 9. Responsive breakpoints
 

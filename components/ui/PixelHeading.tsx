@@ -1,10 +1,11 @@
 import type { ReactNode } from "react";
 import { cn } from "@/lib/cn";
+import { revealAttrs, type RevealProps } from "@/lib/reveal";
 
 type Level = 1 | 2 | 3;
 type Size = "display" | "page" | "feature" | "title" | "section" | "card";
 
-interface PixelHeadingProps {
+interface PixelHeadingProps extends RevealProps {
   level?: Level;
   size?: Size;
   children: ReactNode;
@@ -39,10 +40,13 @@ export function PixelHeading({
   children,
   className,
   uppercase = true,
+  reveal,
+  intro,
 }: PixelHeadingProps) {
   const Tag = `h${level}` as const;
   return (
     <Tag
+      {...revealAttrs({ reveal, intro })}
       className={cn(
         "text-pixel-3d pb-[0.15em] pr-[0.15em]",
         uppercase && "uppercase",

@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { projectsSection } from "../../content/projects";
+import { finalLayout, settle } from "./helpers";
 
 /**
  * M4 Projects: the third block of the continuous root page
@@ -118,6 +119,7 @@ test.describe("project details dialog", () => {
       page,
     }) => {
       await page.goto("/#projects");
+      await finalLayout(page);
       const trigger = cards(page)
         .nth(i)
         .getByRole("button", { name: `View Project: ${project.name}` });
@@ -157,6 +159,7 @@ test.describe("project details dialog", () => {
     page,
   }) => {
     await page.goto("/#projects");
+    await finalLayout(page);
     const trigger = page.getByRole("button", { name: "View Project: PaySetu" });
     const dialog = page.getByRole("dialog", { name: "PaySetu" });
 
@@ -177,6 +180,7 @@ test.describe("project details dialog", () => {
     page,
   }) => {
     await page.goto("/#projects");
+    await finalLayout(page);
     const trigger = page.getByRole("button", {
       name: "View Project: KAVACH 2.0",
     });
@@ -204,8 +208,10 @@ test.describe("project details dialog", () => {
 
   test("an open dialog has no WCAG A/AA axe violations", async ({ page }) => {
     await page.goto("/#projects");
+    await finalLayout(page);
     await page.getByRole("button", { name: "View Project: DigiVault" }).click();
     await expect(page.getByRole("dialog", { name: "DigiVault" })).toBeVisible();
+    await settle(page);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -227,6 +233,7 @@ test.describe("layout", () => {
     }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/");
+      await finalLayout(page);
       await page.evaluate(() => document.fonts.ready);
       const boxes = await cardBoxes(page);
       expect(boxes).toHaveLength(3);
@@ -285,6 +292,7 @@ test.describe("layout", () => {
     }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/");
+      await finalLayout(page);
       const [a, b, c] = (await cardBoxes(page)) as [
         { x: number; y: number; w: number; h: number },
         { x: number; y: number; w: number; h: number },
@@ -309,6 +317,7 @@ test.describe("phones", () => {
 
   test("one card per row, full-width buttons stay ≥ 44px", async ({ page }) => {
     await page.goto("/");
+    await finalLayout(page);
     const boxes = await cardBoxes(page);
     expect(boxes).toHaveLength(3);
     for (let i = 1; i < 3; i++) {

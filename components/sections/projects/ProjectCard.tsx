@@ -30,7 +30,7 @@ export function ProjectCard({ project }: ProjectCardProps) {
           alt={project.imageAlt}
           fill
           sizes="(min-width: 1280px) 28vw, (min-width: 768px) 46vw, 92vw"
-          className="object-cover"
+          className="project-card__art object-cover"
         />
       </div>
 

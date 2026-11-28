@@ -4,6 +4,7 @@ import { FaGithub, FaLinkedinIn } from "react-icons/fa6";
 import type { SocialKind, SocialLink } from "@/content/types";
 import { site } from "@/content/site";
 import { cn } from "@/lib/cn";
+import { revealAttrs, type RevealProps } from "@/lib/reveal";
 
 const ICONS: Record<SocialKind, ReactNode> = {
   github: <FaGithub aria-hidden="true" focusable="false" />,
@@ -18,7 +19,7 @@ function accessibleName(link: SocialLink): string {
   return `${link.label} (opens in a new tab)`;
 }
 
-interface SocialLinksProps {
+interface SocialLinksProps extends RevealProps {
   links?: readonly SocialLink[];
   className?: string;
 }
@@ -27,9 +28,12 @@ interface SocialLinksProps {
 export function SocialLinks({
   links = site.social,
   className,
+  reveal,
+  intro,
 }: SocialLinksProps) {
   return (
     <ul
+      {...revealAttrs({ reveal, intro })}
       className={cn(
         "flex items-center gap-[max(10px,calc(var(--u)*14))]",
         className,

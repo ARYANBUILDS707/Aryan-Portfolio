@@ -15,9 +15,13 @@ export function AboutIntro() {
   return (
     <section
       aria-labelledby="about-heading"
+      data-reveal-group="about-intro"
       className="grid items-start gap-[max(28px,calc(var(--u)*64))] lg:grid-cols-[calc(var(--u)*620)_1fr]"
     >
-      <div className="overflow-hidden rounded-[max(20px,calc(var(--u)*40))] border-[max(3px,calc(var(--u)*4))] border-cream shadow-[0_max(4px,calc(var(--u)*8))_max(10px,calc(var(--u)*24))_color-mix(in_srgb,var(--color-ink)_45%,transparent)]">
+      <div
+        data-reveal="left"
+        className="overflow-hidden rounded-[max(20px,calc(var(--u)*40))] border-[max(3px,calc(var(--u)*4))] border-cream shadow-[0_max(4px,calc(var(--u)*8))_max(10px,calc(var(--u)*24))_color-mix(in_srgb,var(--color-ink)_45%,transparent)]"
+      >
         <Image
           src={cabin}
           alt={about.cabinAlt}
@@ -28,7 +32,7 @@ export function AboutIntro() {
         />
       </div>
 
-      <div className="min-w-0">
+      <div data-reveal="right" className="min-w-0">
         <p className="font-sans text-[max(14px,calc(var(--u)*19))] leading-none font-bold tracking-[0.3em] uppercase">
           {about.eyebrow}
         </p>

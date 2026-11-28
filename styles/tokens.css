@@ -165,6 +165,43 @@
   --notch: 2px;
 
   /*
+   * Scroll reveal (M8.1; lib/reveal.ts, app/globals.css "Reveal"). One place
+   * for every entrance timing. Ease-out (fast start, long soft landing);
+   * transform and opacity only. Group staggers and base delays are set per
+   * `data-reveal-group` in globals.css from these values.
+   */
+  --reveal-duration: 640ms;
+  --reveal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --reveal-distance: 24px;
+  --reveal-distance-sm: 16px;
+  --reveal-scale: 0.96;
+  --reveal-stagger: 90ms;
+  /*
+   * Microinteractions (M8.2; app/globals.css "Interactions"). Hover, press,
+   * navigation and dialog feedback. They move elements with the individual
+   * `translate` / `scale` properties on inner elements, never `transform`,
+   * so they compose with (and never fight) the M8.1 reveal transforms on the
+   * wrappers. Movement only with a fine hover pointer; none under reduced
+   * motion, where the colour feedback remains.
+   */
+  --ix-press: 120ms;
+  --ix-hover: 180ms;
+  --ix-nav: 200ms;
+  --ix-dialog: 220ms;
+  --ix-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ix-lift: 2px; /* pixel buttons, contact cards */
+  --ix-press-depth: 2px; /* pixel buttons, :active */
+  --ix-lift-card: 4px; /* project cards */
+  --ix-lift-tile: 5px; /* tech tiles */
+  --ix-nudge: 3px; /* directional arrows */
+  --ix-zoom: 1.03; /* project illustrations, contained */
+  --ix-dialog-scale: 0.97; /* dialog open/close */
+
+  /* Home's load sequence: seven steps, done in under a second (6 × 70 + 480). */
+  --reveal-intro-duration: 480ms;
+  --reveal-intro-stagger: 70ms;
+
+  /*
    * Site footer (SiteFooter): credit and motto lines, measured on the Contact
    * mockup (credit 25u, motto 20u, ~100u from the cards' footer zone to the
    * frame bottom). --footer-h is its exact height, so the Contact section can

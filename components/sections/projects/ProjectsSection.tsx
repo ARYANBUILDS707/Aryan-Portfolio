@@ -18,9 +18,10 @@ export function ProjectsSection() {
       <LandscapeFooter mirror fadeBottom />
       <section
         aria-labelledby="projects-heading"
+        data-reveal-group="projects"
         className="relative z-10 mx-auto w-full max-w-[calc(var(--u)*1436+2*var(--frame-pad-x))] px-[var(--frame-pad-x)] pt-[max(16px,calc(var(--u)*14))] pb-[12%] lg:pb-[max(32px,calc(var(--u)*90))]"
       >
-        <div className="text-center">
+        <div data-reveal="up" className="text-center">
           <p className="font-sans text-[max(14px,calc(var(--u)*19))] leading-none font-bold tracking-[0.3em] uppercase">
             {eyebrow}
           </p>
@@ -37,9 +38,16 @@ export function ProjectsSection() {
           </p>
         </div>
 
-        <ul className="mt-[max(28px,calc(var(--u)*32))] flex flex-wrap justify-center gap-[max(24px,calc(var(--u)*35))]">
+        <ul
+          data-reveal-group="cards"
+          className="mt-[max(28px,calc(var(--u)*32))] flex flex-wrap justify-center gap-[max(24px,calc(var(--u)*35))]"
+        >
           {projects.map((project) => (
-            <li key={project.slug} className="project-card-slot">
+            <li
+              key={project.slug}
+              data-reveal="up"
+              className="project-card-slot"
+            >
               <ProjectCard project={project} />
             </li>
           ))}

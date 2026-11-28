@@ -63,7 +63,7 @@ function GrassTuft({ className }: { className?: string }) {
 export function SiteFooter() {
   const { credit, motto } = site.footer;
   return (
-    <footer className="site-footer">
+    <footer data-reveal="fade" className="site-footer">
       <p className="site-footer__credit">
         <GrassTuft />
         <span>{credit}</span>

@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { finalLayout } from "./helpers";
 
 /** M2 Home: hero CTAs and the resume PDF (FR-HOME-1, FR-HOME-2). */
 
@@ -27,6 +28,7 @@ test("hero CTAs appear in order: View Resume, then Explore My World", async ({
   page,
 }) => {
   await page.goto("/");
+  await finalLayout(page);
   const hero = page.locator('section[aria-labelledby="hero-name"]');
   const resumeBox = await hero
     .getByRole("link", { name: /View Resume/ })
@@ -84,6 +86,7 @@ test.describe("home scene artwork (desktop)", () => {
     page,
   }) => {
     await page.goto("/");
+    await finalLayout(page);
     for (const target of [
       page.locator("#hero-name"),
       page.getByRole("link", { name: /View Resume/ }),
@@ -222,6 +225,7 @@ test.describe("home desktop scene on tablet landscape", () => {
     page.on("request", (req) => requests.push(req.url()));
     await page.setViewportSize({ width: 1024, height: 768 });
     await page.goto("/");
+    await finalLayout(page);
     await page.waitForLoadState("networkidle");
     await expect(page.locator(".home-scene")).toBeVisible();
     await expect(page.locator(".home-scene-portrait")).toBeHidden();
@@ -274,6 +278,7 @@ test.describe("responsive desktop composition", () => {
       await page.setViewportSize({ width, height });
       await page.goto("/");
       await page.evaluate(() => document.fonts.ready);
+      await finalLayout(page);
 
       const u = Math.min(width / 1672, height / 941);
       const taller = width / height < 1672 / 941;

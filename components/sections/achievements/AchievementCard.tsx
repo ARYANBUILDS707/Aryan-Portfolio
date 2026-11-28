@@ -26,7 +26,7 @@ export function AchievementCard({ achievement }: AchievementCardProps) {
     >
       <AchievementTrophy />
 
-      <div className="achievement-card__info">
+      <div data-reveal="up-sm" className="achievement-card__info">
         <AwardRibbon>{award}</AwardRibbon>
 
         <h3 id="achievement-title" className="achievement-event">

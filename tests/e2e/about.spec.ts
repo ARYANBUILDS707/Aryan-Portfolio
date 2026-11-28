@@ -1,6 +1,7 @@
 import AxeBuilder from "@axe-core/playwright";
 import { expect, test, type Page } from "@playwright/test";
 import { about } from "../../content/about";
+import { finalLayout, settle } from "./helpers";
 
 /**
  * M3 About & Tech Stack: the second block of the continuous root page
@@ -149,6 +150,7 @@ test.describe("desktop and tablet: staggered tiles", () => {
     }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/#about");
+      await finalLayout(page);
       await page.evaluate(() => document.fonts.ready);
       const tiles = await tileBoxes(page);
       expect(tiles).toHaveLength(10);
@@ -194,6 +196,7 @@ test.describe("desktop and tablet: staggered tiles", () => {
     }) => {
       await page.setViewportSize({ width, height });
       await page.goto("/#about");
+      await finalLayout(page);
       await page.evaluate(() => document.fonts.ready);
       // Wait for the (smooth) anchor scroll to settle under the header.
       await expect
@@ -231,6 +234,7 @@ test.describe("desktop and tablet: staggered tiles", () => {
   test("768×1024 passes axe (stacked tablet layout)", async ({ page }) => {
     await page.setViewportSize({ width: 768, height: 1024 });
     await page.goto("/#about");
+    await settle(page);
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22aa"])
       .analyze();
@@ -247,6 +251,7 @@ test.describe("phones: wrapping tile grid", () => {
     // Layout geometry only: load without an anchor so no smooth scroll moves
     // the page between measurements.
     await page.goto("/");
+    await finalLayout(page);
     await page.evaluate(() => document.fonts.ready);
     const tiles = await tileBoxes(page);
     expect(tiles).toHaveLength(10);

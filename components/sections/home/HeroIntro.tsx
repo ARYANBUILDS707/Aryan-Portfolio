@@ -26,6 +26,10 @@ import { SocialLinks } from "@/components/ui/SocialLinks";
  * very tall windows (5:4). Horizontal clearance from the islands, castle and
  * waterfall is the reference's own, because text and art share one scale
  * (--u) on those windows.
+ *
+ * Entrance (M8.1): a short CSS load sequence, `data-intro` 0–6 (eyebrow,
+ * name, role, divider, tagline, CTAs, socials), under one second; the
+ * scene art and the header are never animated. Controls work throughout.
  */
 export function HeroIntro() {
   const [first, ...rest] = site.name.split(" ");
@@ -34,13 +38,17 @@ export function HeroIntro() {
       aria-labelledby="hero-name"
       className="relative z-10 flex w-full flex-col pt-[max(24px,calc(var(--u)*56))] pb-12 scene:pt-[calc(var(--u)*56_+_var(--u-slack)_-_var(--u-lag))] pl-[max(20px,calc(var(--u)*129))] pr-[var(--frame-pad-x)] *:max-w-[max(280px,calc(var(--u)*500))]"
     >
-      <p className="font-sans text-[max(15px,calc(var(--u-text)*26))] font-bold uppercase leading-none tracking-[0.3em]">
+      <p
+        data-intro={0}
+        className="font-sans text-[max(15px,calc(var(--u-text)*26))] font-bold uppercase leading-none tracking-[0.3em]"
+      >
         {home.eyebrow}
       </p>
 
       <PixelHeading
         level={1}
         size="display"
+        intro={1}
         className="mt-[max(14px,calc(var(--u)*25))] max-w-none!"
       >
         <span id="hero-name">
@@ -49,13 +57,19 @@ export function HeroIntro() {
         </span>
       </PixelHeading>
 
-      <p className="mt-[max(4px,calc(var(--u)*8))] whitespace-nowrap font-sans text-[max(14px,calc(var(--u-text)*27))] font-bold uppercase leading-none tracking-[0.28em] max-w-none!">
+      <p
+        data-intro={2}
+        className="mt-[max(4px,calc(var(--u)*8))] whitespace-nowrap font-sans text-[max(14px,calc(var(--u-text)*27))] font-bold uppercase leading-none tracking-[0.28em] max-w-none!"
+      >
         {site.role}
       </p>
 
-      <PixelDivider className="mt-[max(14px,calc(var(--u)*19))]" />
+      <PixelDivider intro={3} className="mt-[max(14px,calc(var(--u)*19))]" />
 
-      <p className="mt-[max(12px,calc(var(--u)*12))] max-w-[13.6em]! font-sans text-[max(18px,calc(var(--u-text)*28))] font-normal leading-[1.22] text-cream">
+      <p
+        data-intro={4}
+        className="mt-[max(12px,calc(var(--u)*12))] max-w-[13.6em]! font-sans text-[max(18px,calc(var(--u-text)*28))] font-normal leading-[1.22] text-cream"
+      >
         {site.tagline}
       </p>
 
@@ -64,7 +78,10 @@ export function HeroIntro() {
        * 72px tall). One row from sm up; stacks only on narrow phones. The
        * scene artwork must keep this band clear (docs/ASSETS.md §2a).
        */}
-      <div className="mt-[max(18px,calc(var(--u)*34))] scene:mt-[calc(var(--u)*34_+_var(--u-lag)*0.5)] flex max-w-none! flex-wrap gap-[max(14px,calc(var(--u)*28))] sm:flex-nowrap">
+      <div
+        data-intro={5}
+        className="mt-[max(18px,calc(var(--u)*34))] scene:mt-[calc(var(--u)*34_+_var(--u-lag)*0.5)] flex max-w-none! flex-wrap gap-[max(14px,calc(var(--u)*28))] sm:flex-nowrap"
+      >
         {site.resumeHref ? (
           <PixelButton
             href={site.resumeHref}
@@ -101,7 +118,10 @@ export function HeroIntro() {
         </PixelButton>
       </div>
 
-      <SocialLinks className="mt-[max(16px,calc(var(--u)*24))] scene:mt-[calc(var(--u)*24_+_var(--u-lag)*0.25)]" />
+      <SocialLinks
+        intro={6}
+        className="mt-[max(16px,calc(var(--u)*24))] scene:mt-[calc(var(--u)*24_+_var(--u-lag)*0.25)]"
+      />
     </section>
   );
 }

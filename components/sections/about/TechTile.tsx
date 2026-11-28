@@ -17,8 +17,8 @@ interface TechTileProps {
  */
 export function TechTile({ item, className }: TechTileProps) {
   return (
-    <li className={cn("tech-tile relative", className)}>
-      <div className="relative aspect-[480/501] w-[max(100px,calc(var(--u)*136))]">
+    <li data-reveal="up-sm" className={cn("tech-tile relative", className)}>
+      <div className="tech-tile__body relative aspect-[480/501] w-[max(100px,calc(var(--u)*136))]">
         <Image
           src={tile}
           alt=""
@@ -27,7 +27,7 @@ export function TechTile({ item, className }: TechTileProps) {
           className="tech-tile__art"
         />
         {/* Stone face: below the grass (31%) and inside the bevelled rim. */}
-        <div className="absolute inset-x-[10%] top-[33%] bottom-[9%] flex flex-col items-center justify-center gap-[max(4px,calc(var(--u)*6))]">
+        <div className="tech-tile__face absolute inset-x-[10%] top-[33%] bottom-[9%] flex flex-col items-center justify-center gap-[max(4px,calc(var(--u)*6))]">
           <TechLogo
             logo={item.logo}
             className="size-[max(28px,calc(var(--u)*38))]"

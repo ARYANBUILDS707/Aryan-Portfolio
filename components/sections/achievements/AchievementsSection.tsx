@@ -20,9 +20,10 @@ export function AchievementsSection() {
       <PixelClouds />
       <section
         aria-labelledby="achievements-heading"
+        data-reveal-group="achievements"
         className="relative z-10 mx-auto w-full max-w-[calc(var(--u)*1436+2*var(--frame-pad-x))] px-[var(--frame-pad-x)] pt-[max(16px,calc(var(--u)*14))] pb-[max(48px,calc(var(--u)*56))] lg:pb-[max(32px,calc(var(--u)*190))]"
       >
-        <div className="text-center">
+        <div data-reveal="up" className="text-center">
           <p className="font-sans text-[max(14px,calc(var(--u)*19))] leading-none font-bold tracking-[0.3em] uppercase">
             {eyebrow}
           </p>
@@ -37,7 +38,11 @@ export function AchievementsSection() {
           <PixelDivider className="mx-auto mt-[max(14px,calc(var(--u)*30))] w-[min(100%,calc(var(--u)*620))] min-w-[200px]" />
         </div>
 
-        <div className="achievement-card-slot mt-[max(24px,calc(var(--u)*46))]">
+        <div
+          data-reveal="up"
+          data-reveal-group="achievement"
+          className="achievement-card-slot mt-[max(24px,calc(var(--u)*46))]"
+        >
           <AchievementCard achievement={achievement} />
         </div>
       </section>

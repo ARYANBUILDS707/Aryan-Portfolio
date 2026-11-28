@@ -78,6 +78,7 @@ export function InternshipCard({ internship }: InternshipCardProps) {
 
         <ul
           aria-label="Work and contributions"
+          data-reveal-group="tags"
           className="flex flex-wrap justify-center gap-[max(10px,calc(var(--u)*16))]"
         >
           {tags.map((tag) => (

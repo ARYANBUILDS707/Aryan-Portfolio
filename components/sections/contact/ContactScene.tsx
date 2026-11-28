@@ -16,7 +16,7 @@ import portal from "@/public/images/contact/contact-portal-scene.png";
  */
 export function ContactScene() {
   return (
-    <div aria-hidden="true" className="contact-scene">
+    <div aria-hidden="true" data-reveal="fade" className="contact-scene">
       <Image
         src={portal}
         alt=""

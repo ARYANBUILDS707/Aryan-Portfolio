@@ -34,7 +34,7 @@ export function ContactSection() {
         aria-labelledby="contact-heading"
         className="contact-content relative z-10 px-[var(--frame-pad-x)]"
       >
-        <div className="text-center">
+        <div data-reveal="up" className="text-center">
           <p className="contact-eyebrow">
             <span aria-hidden="true" className="contact-eyebrow__dot" />
             {eyebrow}
@@ -53,15 +53,15 @@ export function ContactSection() {
         </div>
 
         <div className="contact-main">
-          <div className="contact-body">
+          <div data-reveal-group="contact-cards" className="contact-body">
             <ul aria-label="Ways to reach me" className="contact-cards">
               {cards.map((card) => (
-                <li key={card.kind}>
+                <li key={card.kind} data-reveal="up">
                   <ContactCard card={card} />
                 </li>
               ))}
             </ul>
-            <div className="contact-actions">
+            <div data-reveal="up" className="contact-actions">
               <PixelButton
                 href={emailAction.href}
                 accessibleName={emailAction.accessibleName}

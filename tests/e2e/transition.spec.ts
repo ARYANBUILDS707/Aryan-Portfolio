@@ -1,4 +1,5 @@
 import { expect, test, type Page } from "@playwright/test";
+import { finalLayout } from "./helpers";
 
 /**
  * Seamless environment between sections (docs/DESIGN.md §6, continuous
@@ -44,6 +45,7 @@ interface SeamProfile {
 async function seamProfile(page: Page, seam: Seam): Promise<SeamProfile> {
   await page.goto("/");
   await page.evaluate(() => document.fonts.ready);
+  await finalLayout(page);
   await page.evaluate(() => {
     for (const img of document.querySelectorAll("img[loading=lazy]")) {
       (img as HTMLImageElement).loading = "eager";

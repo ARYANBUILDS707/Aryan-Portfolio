@@ -20,9 +20,10 @@ export function ExperienceSection() {
       <LandscapeFooter wide fadeBottom className="hidden lg:block" />
       <section
         aria-labelledby="experience-heading"
+        data-reveal-group="experience"
         className="relative z-10 mx-auto w-full max-w-[calc(var(--u)*1436+2*var(--frame-pad-x))] px-[var(--frame-pad-x)] pt-[max(16px,calc(var(--u)*14))] lg:pb-[max(32px,calc(var(--u)*90))]"
       >
-        <div className="text-center">
+        <div data-reveal="up" className="text-center">
           <p className="font-sans text-[max(14px,calc(var(--u)*19))] leading-none font-bold tracking-[0.3em] uppercase">
             {eyebrow}
           </p>
@@ -40,7 +41,10 @@ export function ExperienceSection() {
           <PixelDivider className="mx-auto mt-[max(14px,calc(var(--u)*18))] w-[min(100%,calc(var(--u)*437))] min-w-[200px]" />
         </div>
 
-        <div className="experience-card-slot mt-[max(24px,calc(var(--u)*34))]">
+        <div
+          data-reveal="up"
+          className="experience-card-slot mt-[max(24px,calc(var(--u)*34))]"
+        >
           <InternshipCard internship={internship} />
         </div>
       </section>

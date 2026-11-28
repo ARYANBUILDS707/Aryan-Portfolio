@@ -60,17 +60,15 @@ export function NavLinks({ items, layout, onNavigate }: NavLinksProps) {
               )}
             >
               {item.label}
-              {/* Active indicator: 4px lime bar, ~13px wider than the label each side, 13px under the caps (ref). */}
+              {/* Active indicator: 4px lime bar, ~13px wider than the label each side, 13px under the caps (ref). It grows in from the centre when the link becomes active and previews in cream on hover (`.nav-indicator`, M8.2). */}
               <span
                 aria-hidden="true"
+                data-active={active ? "" : undefined}
                 className={cn(
-                  "pointer-events-none absolute rounded-full transition-opacity duration-150",
+                  "nav-indicator pointer-events-none absolute rounded-full",
                   layout === "bar"
-                    ? "-inset-x-[0.6em] bottom-0 h-[4px]"
-                    : "inset-y-2 left-0 w-[4px]",
-                  active
-                    ? "bg-lime-bright opacity-100"
-                    : "bg-cream/50 opacity-0 group-hover:opacity-100",
+                    ? "nav-indicator--bar -inset-x-[0.6em] bottom-0 h-[4px]"
+                    : "nav-indicator--rail inset-y-2 left-0 w-[4px]",
                 )}
               />
             </Link>

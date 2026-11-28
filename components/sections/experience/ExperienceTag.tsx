@@ -13,7 +13,10 @@ const ICONS: Record<ExperienceTagIcon, ReactNode> = {
 /** One outlined work/contribution tag with its icon (ref 04-experience.png). */
 export function ExperienceTag({ tag }: { tag: Tag }) {
   return (
-    <li className="experience-tag inline-flex items-center gap-[max(8px,calc(var(--u)*12))] font-sans text-[max(15px,calc(var(--u)*20))] leading-tight font-semibold text-cream">
+    <li
+      data-reveal="up-sm"
+      className="experience-tag inline-flex items-center gap-[max(8px,calc(var(--u)*12))] font-sans text-[max(15px,calc(var(--u)*20))] leading-tight font-semibold text-cream"
+    >
       {ICONS[tag.icon]}
       <span>{tag.label}</span>
     </li>

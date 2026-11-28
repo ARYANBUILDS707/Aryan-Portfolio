@@ -10,14 +10,13 @@ import { PixelClouds } from "./PixelClouds";
  * Centred heading group and pixel divider, then the single achievement card;
  * pixel clouds sit beside the heading on desktop and the shared landscape
  * (mountains, forest, grass) runs along the bottom, dissolving at its top
- * into the page sky. It is the last section built, so its landscape meets the
- * frame's rounded bottom (no bottom fade yet).
+ * into the page sky, and at its bottom too since Contact follows (M7).
  */
 export function AchievementsSection() {
   const { eyebrow, heading, achievement } = achievementsSection;
   return (
     <>
-      <LandscapeFooter />
+      <LandscapeFooter fadeBottom />
       <PixelClouds />
       <section
         aria-labelledby="achievements-heading"

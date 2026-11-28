@@ -33,10 +33,10 @@ const nextConfig: NextConfig = {
     return [{ source: "/:path*", headers: securityHeaders }];
   },
   /*
-   * About, Projects, Experience and Achievements live on the continuous root page
+   * Every primary section lives on the continuous root page
    * (docs/ARCHITECTURE.md). Their old routes and bookmarks land on the
-   * section; the fragment is carried
-   * in the Location header and browsers scroll to it.
+   * section; the fragment is carried in the Location header and browsers
+   * scroll to it.
    */
   async redirects() {
     return [
@@ -48,6 +48,7 @@ const nextConfig: NextConfig = {
         destination: "/#achievements",
         permanent: true,
       },
+      { source: "/contact", destination: "/#contact", permanent: true },
     ];
   },
 };

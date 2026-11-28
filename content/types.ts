@@ -15,17 +15,27 @@ export interface SocialLink {
   href: ExternalHref;
 }
 
+export interface SiteFooterContent {
+  /** Credit line, e.g. "Designed & Built by Aryan Singh". */
+  credit: string;
+  /** The signature motto under the credit. */
+  motto: string;
+}
+
 export interface SiteContent {
   brand: string;
   name: string;
   role: string;
   tagline: string;
   description: string;
+  /** The five section links (Contact is reached only through `cta`). */
   nav: readonly NavItem[];
+  /** "Let's Build": the header's only route to the Contact section. */
   cta: NavItem;
   social: readonly SocialLink[];
   /** Omitted until the PDF exists — the "View Resume" button is not rendered. */
   resumeHref?: InternalHref;
+  footer: SiteFooterContent;
 }
 
 export interface HomeContent {
@@ -36,15 +46,6 @@ export interface HomeContent {
   /** Secondary CTA into the rest of the site. */
   explore: NavItem;
 }
-
-export interface PageCopy {
-  /** Document title segment (Metadata API template). */
-  title: string;
-  /** Visible h1. */
-  heading: string;
-}
-
-export type PageKey = "contact";
 
 /** Logos available for tech tiles (components/sections/about/TechLogo.tsx). */
 export type TechLogoKey =
@@ -193,4 +194,34 @@ export interface AchievementsSectionContent {
   eyebrow: string;
   heading: string;
   achievement: Achievement;
+}
+
+/** One clickable contact card (components/sections/contact/ContactCard). */
+export interface ContactCard {
+  /** Which service it is; also picks the icon. */
+  kind: SocialKind;
+  /** Visible title, e.g. "Get in touch". */
+  title: string;
+  /** Visible detail under the title, e.g. the address or the handle. */
+  detail: string;
+  href: ExternalHref;
+  /** Spoken after the visible text, e.g. "GitHub profile". */
+  service: string;
+}
+
+export interface ContactSectionContent {
+  eyebrow: string;
+  /** Section heading (h2), rendered in mixed case. */
+  heading: string;
+  subtitle: string;
+  cards: readonly ContactCard[];
+  /** Primary action: opens the visitor's email app. */
+  emailAction: {
+    label: string;
+    href: `mailto:${string}`;
+    /** Full link name (starts with the visible label). */
+    accessibleName: string;
+  };
+  /** Secondary action: back to the top of the continuous page. */
+  backToTop: { label: string; href: InternalHref };
 }

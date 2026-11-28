@@ -1,7 +1,6 @@
-import { ArrowRight } from "lucide-react";
 import { site } from "@/content/site";
 import { BrandMark } from "@/components/ui/BrandMark";
-import { PixelButton } from "@/components/ui/PixelButton";
+import { HeaderCta } from "./HeaderCta";
 import { MobileMenu } from "./MobileMenu";
 import { NavLinks } from "./NavLinks";
 
@@ -9,8 +8,10 @@ import { NavLinks } from "./NavLinks";
  * Reference (1672px): brand at frame-inset 61px, a 1px cream divider 50px
  * after the wordmark, nav centred in the remaining space, Let's Build
  * (218×61) at the right inset. Nav labels sit 8u above the CTA's centre line
- * (ref: label caps y 63–79 vs CTA centre 78). Six items fit from xl (1280px) up; below that
- * the nav collapses into MobileMenu.
+ * (ref: label caps y 63–79 vs CTA centre 78). The five section links fit from
+ * xl (1280px) up, spaced as in references/06-contact (--nav-gap); below that
+ * they collapse into MobileMenu. Contact has no nav link: Let's Build is its
+ * only header link and shows its active state (HeaderCta).
  *
  * One sticky header for the whole continuous page; its height is the
  * --header-h token (tokens.css), which Home and anchor offsets rely on.
@@ -33,19 +34,7 @@ export function SiteHeader() {
       </nav>
 
       <div className="ml-auto flex items-center gap-3 xl:ml-0">
-        <PixelButton
-          href={site.cta.href}
-          iconEnd={
-            <ArrowRight
-              aria-hidden="true"
-              className="size-[1.1em]"
-              strokeWidth={2.5}
-            />
-          }
-          className="hidden sm:inline-flex"
-        >
-          {site.cta.label}
-        </PixelButton>
+        <HeaderCta className="hidden sm:inline-flex" />
         <MobileMenu />
       </div>
     </header>

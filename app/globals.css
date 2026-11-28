@@ -242,6 +242,23 @@
   }
 
   /*
+   * Current location (PixelButton `current`: Let's Build while Contact is in
+   * view): the block is drawn pressed in (sunk by its bevel, shade on top)
+   * and its label underlined like a nav link, so the state never depends on
+   * colour alone.
+   */
+  .pixel-press[aria-current="page"] .pixel-box--primary {
+    --box-bevel-top: var(--color-lime-shade);
+    --box-bevel-bottom: transparent;
+    transform: translateY(2px);
+  }
+  .pixel-press[aria-current="page"] .pixel-button__label {
+    text-decoration-line: underline;
+    text-decoration-thickness: max(2px, 0.12em);
+    text-underline-offset: 0.28em;
+  }
+
+  /*
    * clip-path also clips outlines, so the focusable element (the <a>/<button>)
    * stays unclipped and carries the focus ring; the clipped .pixel-box lives
    * inside it.
@@ -356,6 +373,19 @@
       flex-direction: column;
       min-height: calc(100svh - var(--header-h));
     }
+    /*
+     * Contact is the last section: it and the site footer below it together
+     * fill the viewport under the header, down to the frame's rounded bottom,
+     * so an anchor jump to /#contact shows the whole closing composition.
+     */
+    .contact-section {
+      display: flex;
+      flex-direction: column;
+      min-height: calc(
+        100svh - var(--header-h) - var(--footer-h) - var(--frame-border) -
+          var(--frame-gutter-bottom)
+      );
+    }
   }
 
   /*
@@ -463,8 +493,18 @@
    * #014ca8 and brightens toward the horizon; fading its top 40% lets it
    * dissolve into the frame's scene gradient with no visible top edge.
    */
+  .landscape-footer {
+    bottom: 0;
+  }
   .landscape-footer img {
     --env-fade-top: 40%;
+  }
+  /*
+   * The last section's landscape reaches down under the site footer to the
+   * frame's rounded bottom (the frame clips it), so the footer sits in it.
+   */
+  .landscape-footer--under-footer {
+    bottom: calc(-1 * var(--footer-h));
   }
   /* A landscape another section follows also dissolves at the bottom. */
   .landscape-footer--fade-bottom img {
@@ -924,6 +964,323 @@
       margin-left: 47.5%;
       justify-content: center;
       padding: calc(var(--u) * 22) 0 calc(var(--u) * 28);
+    }
+  }
+
+  /*
+   * Contact (the Contact mockup). Heading group centred; on desktop the
+   * portal scene stands bottom-left and the cards and actions sit on the
+   * right (564u wide, ending 246u inside the frame, as in the mockup); below
+   * lg everything stacks and the scene follows in flow at full width.
+   */
+  .contact-content {
+    padding-top: max(16px, calc(var(--u) * 30));
+    padding-bottom: max(28px, calc(var(--u) * 28));
+  }
+  @media (width >= 1024px) {
+    .contact-content {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+    }
+  }
+  .contact-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: max(10px, calc(var(--u) * 18));
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: max(14px, calc(var(--u) * 19));
+    line-height: 1;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--color-lime-bright);
+  }
+  .contact-eyebrow__dot {
+    width: max(5px, calc(var(--u) * 7));
+    height: max(5px, calc(var(--u) * 7));
+    background: currentColor;
+  }
+  /* The letter spacing trails the last letter; pull the right dot back. */
+  .contact-eyebrow__dot:last-child {
+    margin-left: -0.3em;
+  }
+  .contact-subtitle {
+    margin-top: max(10px, calc(var(--u) * 12));
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: max(16px, calc(var(--u) * 26));
+    line-height: 1.3;
+    text-wrap: balance;
+    color: var(--color-cream);
+  }
+  .contact-divider {
+    display: flex;
+    align-items: center;
+    gap: max(6px, calc(var(--u) * 10));
+    width: min(100%, max(240px, calc(var(--u) * 352)));
+    margin: max(14px, calc(var(--u) * 22)) auto 0;
+    color: var(--color-lime);
+  }
+  .contact-divider__dot {
+    flex: none;
+    width: max(4px, calc(var(--u) * 6));
+    height: max(4px, calc(var(--u) * 6));
+    background: currentColor;
+  }
+  .contact-divider__line {
+    flex: 1;
+    height: max(2px, calc(var(--u) * 3));
+    background: currentColor;
+  }
+  .contact-divider__gem {
+    flex: none;
+    width: max(6px, calc(var(--u) * 8));
+    height: max(6px, calc(var(--u) * 8));
+    border: 2px solid currentColor;
+    rotate: 45deg;
+  }
+  .contact-divider__tool {
+    flex: none;
+    width: max(24px, calc(var(--u) * 40));
+    height: max(24px, calc(var(--u) * 40));
+  }
+
+  .contact-main {
+    margin-top: max(24px, calc(var(--u) * 40));
+  }
+  .contact-body {
+    margin-inline: auto;
+    width: min(100%, 560px);
+  }
+  @media (width >= 1024px) {
+    /* The rest of the section; the cards sit centred in it, on the right. */
+    .contact-main {
+      display: flex;
+      flex: 1;
+      flex-direction: column;
+      justify-content: center;
+    }
+    .contact-body {
+      margin-right: 0;
+      width: max(400px, calc(var(--u) * 572));
+    }
+  }
+  @media (width >= 1280px) {
+    .contact-body {
+      margin-right: calc(
+        max(var(--frame-pad-x), var(--u) * 246) - var(--frame-pad-x)
+      );
+    }
+  }
+  .contact-cards {
+    display: flex;
+    flex-direction: column;
+    gap: max(8px, calc(var(--u) * 10));
+  }
+  .contact-card {
+    display: flex;
+    align-items: center;
+    gap: max(12px, calc(var(--u) * 24));
+    min-height: max(64px, calc(var(--u) * 90));
+    padding: max(10px, calc(var(--u) * 12)) max(16px, calc(var(--u) * 30));
+    border: max(2px, calc(var(--u) * 2.5)) solid var(--color-contact-line);
+    border-radius: max(10px, calc(var(--u) * 14));
+    background: var(--color-contact-card);
+    color: var(--color-cream);
+    box-shadow: 0 max(4px, calc(var(--u) * 6)) max(10px, calc(var(--u) * 16))
+      color-mix(in srgb, var(--color-ink) 35%, transparent);
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      transform 150ms var(--ease-press);
+  }
+  .contact-card:hover {
+    background: var(--color-contact-card-hover);
+    border-color: var(--color-frame-line);
+    transform: translateY(-2px);
+  }
+  /* Keep the card's own rounding when the global focus ring applies. */
+  .contact-card:focus-visible {
+    border-radius: max(10px, calc(var(--u) * 14));
+  }
+  .contact-card__icon {
+    display: flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: max(36px, calc(var(--u) * 64));
+    font-size: max(28px, calc(var(--u) * 50));
+  }
+  .contact-card__icon svg {
+    width: 1em;
+    height: 1em;
+  }
+  .contact-card__rule {
+    flex: none;
+    align-self: center;
+    width: max(2px, calc(var(--u) * 3));
+    height: max(32px, calc(var(--u) * 52));
+    background: var(--color-contact-line);
+  }
+  .contact-card__text {
+    display: flex;
+    min-width: 0;
+    flex-direction: column;
+    gap: max(2px, calc(var(--u) * 4));
+    font-family: var(--font-sans);
+    text-align: left;
+  }
+  .contact-card__title {
+    font-weight: 600;
+    font-size: max(16px, calc(var(--u) * 24));
+    line-height: 1.2;
+  }
+  .contact-card__detail {
+    font-weight: 400;
+    font-size: max(14px, calc(var(--u) * 21));
+    line-height: 1.25;
+    color: color-mix(in srgb, var(--color-cream) 88%, transparent);
+    /* The email address may break anywhere on the narrowest phones. */
+    overflow-wrap: anywhere;
+  }
+  /*
+   * Actions: one row from sm when both fit (Send Me an Email takes the larger
+   * share), otherwise each wraps to the full width; always stacked on phones.
+   */
+  .contact-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: max(12px, calc(var(--u) * 22));
+    margin-top: max(18px, calc(var(--u) * 24));
+  }
+  .contact-actions > :first-child {
+    flex: 1.5 1 auto;
+  }
+  .contact-actions > :last-child {
+    flex: 1 1 auto;
+  }
+  @media (width < 640px) {
+    .contact-actions > :first-child,
+    .contact-actions > :last-child {
+      flex-basis: 100%;
+    }
+  }
+
+  /*
+   * Portal scene (contact-portal-scene.png, 770×753, transparent sky). Its
+   * crop edges dissolve: the canopy's top (18%), the cliff's bottom into the
+   * landscape (14%) and the cliff's right end (last 16%), intersected so no
+   * straight edge is left. The tree trunk meets the frame's left edge.
+   */
+  .contact-scene {
+    position: relative;
+    max-width: 600px;
+    margin-top: max(-56px, -12vw);
+    line-height: 0;
+    pointer-events: none;
+  }
+  /*
+   * Below lg the full-width landscape is only a thin band (a third of the
+   * width tall), so the cliff's dissolve would meet its faded sky as a hazy
+   * strip. Scaled up from its bottom edge (still mirrored), its forest and
+   * grass rise behind the cliff's dissolve and under the footer.
+   */
+  @media (width < 1024px) {
+    .contact-landscape img {
+      transform: scale(-1.7, 1.7);
+      transform-origin: 50% 100%;
+    }
+  }
+  .contact-scene__img {
+    display: block;
+    width: 100%;
+    height: auto;
+    mask-image:
+      linear-gradient(180deg, transparent 0, black 18%, black 86%, transparent),
+      linear-gradient(90deg, black 84%, transparent);
+    mask-composite: intersect;
+  }
+  @media (width >= 1024px) {
+    .contact-scene {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      z-index: 1;
+      width: calc(var(--u) * 770);
+      max-width: none;
+      margin: 0;
+    }
+  }
+
+  /*
+   * Site footer: two centred lines over a soft, edgeless dark pool (a radial
+   * gradient that fades to nothing) so cream text stays readable over the
+   * landscape's grass. Exactly --footer-h tall.
+   */
+  .site-footer {
+    position: relative;
+    z-index: 10;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--footer-h);
+    padding: var(--footer-pad-top) var(--frame-pad-x) var(--footer-pad-bottom);
+    text-align: center;
+    color: var(--color-cream);
+  }
+  .site-footer::before {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    left: 50%;
+    top: 50%;
+    /* Wider than a phone's frame there (the frame clips it, so it still has
+       no visible edge), so the credit line stays inside its dense core. */
+    width: max(460px, calc(var(--u) * 820));
+    height: 190%;
+    translate: -50% -48%;
+    /* Dense across the text (≥ 4.5:1 for cream over the brightest grass,
+       measured with the text hidden), thinning out to nothing at its rim. */
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--color-scene-top) 94%, transparent) 0%,
+      color-mix(in srgb, var(--color-scene-top) 90%, transparent) 62%,
+      color-mix(in srgb, var(--color-scene-top) 50%, transparent) 82%,
+      transparent 100%
+    );
+    pointer-events: none;
+  }
+  .site-footer__credit {
+    display: inline-flex;
+    align-items: center;
+    gap: max(8px, calc(var(--u) * 16));
+    font-family: var(--font-sans);
+    font-weight: 600;
+    font-size: var(--footer-credit);
+    line-height: 1.2;
+    text-shadow: 0 1px 2px color-mix(in srgb, var(--color-ink) 70%, transparent);
+  }
+  .site-footer__motto {
+    margin-top: var(--footer-gap);
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: var(--footer-motto);
+    line-height: 1.2;
+    color: var(--color-cream);
+    text-shadow: 0 1px 2px color-mix(in srgb, var(--color-ink) 70%, transparent);
+  }
+  .site-footer__tuft {
+    display: none;
+    flex: none;
+    width: max(14px, calc(var(--u) * 26));
+    height: auto;
+  }
+  @media (width >= 640px) {
+    .site-footer__tuft {
+      display: block;
     }
   }
 

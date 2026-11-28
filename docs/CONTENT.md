@@ -20,7 +20,9 @@ Status legend: ✅ approved (from the brief or Aryan's M0 instructions, 26 Nov 2
 
 ## Navigation ✅
 
-Home · About · Projects · Experience · Achievements · Contact. Header CTA: **Let's Build** (goes to Contact).
+Home · About · Projects · Experience · Achievements (five section links, `/#home` … `/#achievements`). Header CTA: **Let's Build →**, which goes to the Contact section (`/#contact`).
+
+**Decision (Aryan, M7, 28 Nov 2026):** there is **no Contact nav link** (desktop or mobile menu). Let's Build is the only header link to Contact and shows Contact's active state; do not add a Contact link back.
 
 ## Home ✅
 
@@ -29,7 +31,7 @@ Home · About · Projects · Experience · Achievements · Contact. Header CTA: 
 - Role: **Full-Stack Developer** (rendered uppercase)
 - Tagline: **Turning ideas into things that actually work.**
 - Primary CTA ✅: **View Resume** → `/resume/aryan-singh-resume.pdf`, opens in a new tab (see "Resume" below)
-- Secondary CTA: **Explore My World** → `/about`
+- Secondary CTA: **Explore My World** → `/#about`
 - Social: GitHub, LinkedIn, Email
 
 ## About ✅ (approved by Aryan for M3, 27 Nov 2026)
@@ -145,15 +147,33 @@ Not shown: fourth-place entries, education, the Social Media Head role, unrelate
 - **Publication approved by Aryan on 27 Nov 2026**, including the personal contact details it contains (phone number, email, LinkedIn, GitHub, X).
 - The website exclusions (education, fourth-place awards) apply to **website content only**. The PDF is published as supplied and may contain them. Facts in the PDF are not a source for website copy unless they are also approved in this file.
 
-## Copy in the page references ⏳
+## Copy in the page references ✅
 
-The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-achievements.png`) show eyebrows, headings, subtitles, project blurbs and experience tags that are **not yet in this file** (About, Projects, Experience and Achievements are done: their copy above was approved in M3 to M6) (for example "Things I've Built", "My Journey So Far", "Quest Completed"). Each page's milestone transcribes that copy here for Aryan's approval before it is rendered.
+All copy shown in the page references (`docs/references/02-about.png` to `05-achievements.png`, and the Contact mockup) has been transcribed above and approved milestone by milestone (M3 to M7). Nothing from a mockup is rendered unless it is in this file.
 
-## Contact ✅
+## Contact ✅ (approved by Aryan for M7, 28 Nov 2026)
 
-- Heading: **Let's Build Together**
-- Supporting line 📝: _Have an idea, a role or a problem worth solving? Let's talk._
-- Links: Email (`mailto:aryansingh345as@gmail.com`), LinkedIn, GitHub.
+Rendered from `content/contact.ts`. The URLs are not repeated there: they come from the one list in `content/site.ts` (Identity above), so the header menu, Home and Contact can never disagree.
+
+- Eyebrow: **CONTACT**
+- Heading: **Let's Build Together** (mixed case)
+- Supporting line ✅: _Have an idea, a role or a problem worth solving? Let's talk._
+- Cards (each card is one link):
+
+  | Title           | Detail                    | Action                                                            |
+  | --------------- | ------------------------- | ----------------------------------------------------------------- |
+  | Get in touch    | aryansingh345as@gmail.com | `mailto:aryansingh345as@gmail.com` (opens the visitor's mail app) |
+  | Explore my code | ARYANBUILDS707            | https://github.com/ARYANBUILDS707 (new tab)                       |
+  | Let's connect   | Aryan Singh               | https://www.linkedin.com/in/aryan-singh-77as/ (new tab)           |
+
+- Actions: **Send Me an Email ↗** (`mailto:aryansingh345as@gmail.com`; accessible name "Send Me an Email at aryansingh345as@gmail.com") and **Back to Top ↑** (`/#home`).
+- Not shown: phone numbers, education, other social accounts, a contact form, filler copy.
+
+## Footer ✅ (approved by Aryan for M7, 28 Nov 2026)
+
+- Credit: **Designed & Built by Aryan Singh**
+- Motto: **Build. Break. Debug. Ship. Repeat.** (the same approved line as About's signature; `content/site.ts` reuses it)
+- No links in the footer.
 
 ## Site metadata 📝
 
@@ -172,6 +192,6 @@ The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-
 
 Resolved in M0: the tech-stack list, the public status of the KAVACH and PaySetu repos, DigiVault as the hackathon project, and the leadership dates (not shown).
 
-Resolved on 27 Nov 2026: the resume PDF (supplied, publication approved), the achievement date (September 2026, since refined to 26–27 September 2026 from the certificate) and the About copy (row 2, approved for M3). Remaining rows keep their original numbers.
+Resolved on 27 Nov 2026: the resume PDF (supplied, publication approved), the achievement date (September 2026, since refined to 26–27 September 2026 from the certificate) and the About copy (approved for M3). Resolved on 28 Nov 2026: the Experience and Achievements copy and certificates (M5, M6), and the Contact copy, card titles and footer (M7). Rows 1, 2, 4 and 7 were resolved earlier; the remaining rows keep their original numbers.
 
 KAVACH and PaySetu live-demo links stay excluded until verified. DigiVault attribution and other project-specific decisions are deferred to the Projects milestone (M4).

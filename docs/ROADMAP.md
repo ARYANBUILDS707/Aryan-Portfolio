@@ -11,8 +11,8 @@ Build one milestone at a time. A milestone is **done** only when its acceptance 
 | M3  | About                                             | M1, tech-stack list, about art                | ✅ Done (27 Nov 2026) |
 | M4  | Projects                                          | M1, approved project content, 3 illustrations | ✅ Done (27 Nov 2026) |
 | M5  | Experience                                        | M1, experience art                            | ✅ Done (28 Nov 2026) |
-| M6  | Achievements                                      | M1, trophy art, certificate                   | 🟡 Awaiting review    |
-| M7  | Contact                                           | M1, portal art                                |                       |
+| M6  | Achievements                                      | M1, trophy art, certificate                   | ✅ Done (28 Nov 2026) |
+| M7  | Contact, footer, final navigation                 | M1, Contact mockup                            | 🟡 Awaiting review    |
 | M8  | Motion polish                                     | M2–M7                                         |                       |
 | M9  | QA: accessibility, performance, SEO, cross-device | M8                                            |                       |
 | M10 | Launch on Vercel                                  | M9, domain                                    |                       |
@@ -77,7 +77,7 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - ✅ Accepted (technically) by Aryan, 27 Nov 2026; the unused mockup `public/images/projects/image.png` removed. Details copy stays 📝 draft until final content approval.
 - ✅ Tests: `tests/e2e/projects.spec.ts` (copy, artwork, GitHub links, dialog, layouts, navigation, redirect, axe), About→Projects seam in `transition.spec.ts`; screenshots in `docs/screenshots/m4-projects/`.
 - ⏳ Open: Aryan's role per project and approval of the details copy (CONTENT.md row 3); PaySetu live demo stays excluded until its sign-in issue is verified fixed.
-- The same section recipe applied to M5 (Experience) and M6 (Achievements) and applies to M7 (Contact; the Let's Build CTA then targets `/#contact`).
+- The same section recipe applied to M5 (Experience), M6 (Achievements) and M7 (Contact; Let's Build now targets `/#contact`).
 - **Accept:** FR-PRJ-1–4, TR-3 (no placeholder links), every claim traceable to CONTENT.md, and Aryan's visual approval.
 
 ## M5 — Experience ✅ Done (accepted by Aryan, 28 Nov 2026)
@@ -90,7 +90,7 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - ✅ **Refinement (28 Nov 2026):** View Certificate button (approved, unmodified PDF in `public/certificates/`, new tab, ≥44px) under the tags; the logo is now a transparent derivative set into the stone face with a soft local glow instead of a white box. Tests extended (certificate link, PDF status/type, new tab, logo asset, no backing box); screenshots in `docs/screenshots/m5-experience-refined/`.
 - **Accept:** FR-EXP-1–3, FR-NAV-6, and Aryan's visual approval.
 
-## M6 — Achievements 🟡 Implemented, awaiting review (28 Nov 2026)
+## M6 — Achievements ✅ Done (committed by Aryan, 28 Nov 2026)
 
 - ✅ `#achievements` block after Experience (`PortfolioSection` + `SectionSeam`); Achievements nav → `/#achievements`; `/achievements` → 308 → `/#achievements`; placeholder route removed.
 - ✅ **One achievement only**, exactly as the original certificate supports it: **1st Place, Web3 & Privacy Track, Build for Billions Hackathon, NITK Surathkal, 26–27 September 2026.** Never an "overall hackathon win". Typed content in `content/achievements.ts`.
@@ -101,24 +101,30 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - ✅ Tests: `tests/e2e/achievements.spec.ts`, Experience→Achievements seam in `transition.spec.ts`; screenshots in `docs/screenshots/m6-achievements/`.
 - **Accept:** FR-ACH-1–3, FR-NAV-6, and Aryan's visual approval.
 
-## M7 — Contact
+## M7 — Contact, footer and final navigation 🟡 Implemented, awaiting review (28 Nov 2026)
 
-- Portal scene, heading, and three contact links. No form.
-- **Accept:** FR-CON-1, `mailto:` correct, portal glow static under reduced motion.
+- ✅ **Navigation:** the Contact nav link is removed everywhere (desktop, mobile menu, `content/site.ts`): five section links plus **Let's Build →**, which now goes to `/#contact` from every route and shows Contact's active state (`aria-current="page"`, pressed in, underlined label). In the mobile menu it sits right under the five links. Nav gaps redistributed to 52u (Contact mockup).
+- ✅ `#contact` block after Achievements (`PortfolioSection` + `SectionSeam`); `/contact` → 308 → `/#contact`; the stub route, `content/pages.ts` and `PageStub` removed.
+- ✅ Content in `content/contact.ts` (URLs from `site.social`): eyebrow, heading, supporting line, three card links (Email `mailto:`, GitHub, LinkedIn), **Send Me an Email** and **Back to Top**. Components: `ContactSection`, `ContactCard`, `ContactScene`, `ContactDivider`.
+- ✅ **Artwork:** the supplied `contact-portal.png` is a full UI mockup (and the visual reference, as `docs/references/06-contact.png` was never added), so it is never shown. A transparent portal scene was **derived** from it (`scripts/extract-contact-portal.mjs`: crop, erase zones, binary sky matte), with no text or UI from the mockup; its crop edges dissolve with CSS masks.
+- ✅ **Footer:** `SiteFooter` (`contentinfo`, after `<main>`, every route) with the credit and the motto, sitting in Contact's mirrored landscape, which reaches under it to the frame's rounded bottom. A soft shade pool keeps its text ≥ 4.5:1 (measured).
+- ✅ Environment: Achievements' landscape now dissolves at its bottom into the new seam (its only change); the portal canopy fades in from the sky. Fixed-span sky unchanged; earlier sections unchanged.
+- ✅ Tests: `tests/e2e/contact.spec.ts` (copy, links, safe new-tab links, actions, five-link nav, no Contact link, Let's Build from `/` and the 404 page, active state while scrolling, direct `/#contact`, `/contact` redirect, natural scroll from Achievements, Back to Top incl. reduced motion, keyboard order and focus ring, artwork, footer geometry and contrast, layouts at 1920–1024, 768 and phones, 320px email wrap, axe incl. the 404 page); Achievements→Contact seam in `transition.spec.ts`; nav, scroll and landscape specs updated for five links. Screenshots in `docs/screenshots/m7-contact/`.
+- **Accept:** FR-NAV-1, FR-NAV-3, FR-NAV-6, FR-CON-1–2, FR-FTR-1, `mailto:` correct, and Aryan's visual approval. (The portal glow is static; any animation is M8.)
 
 ## M7b — Project detail routes (deferred)
 
-- `/projects/[slug]` with `generateStaticParams`, and 404 for unknown slugs. Starts only after M2–M7 are complete and the detail content is approved.
+- `/projects/[slug]` with `generateStaticParams`, and 404 for unknown slugs. M2–M7 are now built; this starts only if Aryan wants pages beyond the on-page details dialog and approves their content (CONTENT.md rows 3 and 6).
 - **Accept:** FR-PRJ-3.
 
 ## M8 — Motion polish
 
-- Page entrance staggers (CSS `@starting-style`, or Motion if orchestration is needed). Optional pointer parallax on Home (desktop only, Motion).
+- Page entrance staggers (CSS `@starting-style`, or Motion if orchestration is needed). Optional pointer parallax on Home (desktop only, Motion). Candidates from M7: a slow portal-energy shimmer and lantern flicker on Contact (static under reduced motion).
 - **Accept:** TR-5. Motion code only in client leaves. JS budget (NFR-PERF-3) still met.
 
 ## M9 — QA
 
-- axe on every route and viewport. Keyboard walkthrough. 200% zoom and 320px reflow. Lighthouse mobile on a preview deployment. Safari and iOS check. Metadata, OG, sitemap and robots. Security headers.
+- axe on every route and viewport. Keyboard walkthrough. 200% zoom and 320px reflow. Lighthouse mobile on a preview deployment. Safari and iOS check. Metadata, OG, sitemap and robots. Security headers (full CSP). Custom 404 page (FR-GLB-5; the default one renders inside the layout today). App icons and OG image (ASSETS.md).
 - Deferred from M2: swap in a 3840×2160 re-export of `home-scene.png` (current 1672×941 is soft at 2560×1440) and a 1290×2000 re-export of `home-scene-mobile.png` (current 1007×1562) if they have been delivered. No code change needed.
 - **Accept:** every NFR is met or explicitly waived in writing.
 

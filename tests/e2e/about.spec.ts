@@ -282,8 +282,9 @@ test("the landscape belongs to About, never to the Home section", async ({
   page,
 }) => {
   await page.goto("/");
-  // About, Projects, Experience and Achievements each have one; Home never does.
-  await expect(page.locator(".landscape-footer")).toHaveCount(4);
+  // About, Projects, Experience, Achievements and Contact each have one;
+  // Home never does.
+  await expect(page.locator(".landscape-footer")).toHaveCount(5);
   await expect(page.locator("#home .landscape-footer")).toHaveCount(0);
   await expect(page.locator("#about .landscape-footer")).toHaveCount(1);
   // About's dissolves at the bottom (Projects follows); Projects' copy is

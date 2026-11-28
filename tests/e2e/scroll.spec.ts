@@ -1,9 +1,9 @@
 import { expect, test, type Page } from "@playwright/test";
 
 /**
- * Continuous scrolling portfolio (docs/ARCHITECTURE.md): Home and About are
- * blocks of one root page under one sticky header, linked as /#home and
- * /#about; unfinished sections keep their routes.
+ * Continuous scrolling portfolio (docs/ARCHITECTURE.md): all six sections
+ * are blocks of one root page under one sticky header, linked as /#home,
+ * /#about … /#contact.
  */
 
 /** About's top sits exactly under the sticky header once a scroll settles. */
@@ -199,7 +199,9 @@ test("section links on other routes return to the root page section", async ({
   page,
   isMobile,
 }) => {
-  await page.goto("/contact");
+  // Every primary section is on "/"; the 404 page is the other document
+  // that carries the header.
+  await page.goto("/this-route-does-not-exist");
   const nav = await primaryNav(page, isMobile);
   await nav.getByRole("link", { name: "About", exact: true }).click();
   await expect(page).toHaveURL("/#about");

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { ActiveSectionProvider } from "@/components/layout/ActiveSectionProvider";
 import { HeaderScrollState } from "@/components/layout/HeaderScrollState";
 import { SectionNavigation } from "@/components/layout/SectionNavigation";
+import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteFrame } from "@/components/layout/SiteFrame";
 import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           >
             {children}
           </main>
+          <SiteFooter />
         </SiteFrame>
       </body>
     </html>

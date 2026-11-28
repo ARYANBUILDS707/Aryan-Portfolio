@@ -3,18 +3,20 @@ import { expect, test } from "@playwright/test";
 
 /** M1 layout shell: navigation, mobile menu, links, accessibility. */
 
-/** Nav targets: sections of the continuous page, then routes still separate (Contact). */
+/**
+ * Nav targets: the five sections of the continuous page. Contact has no nav
+ * link; the Let's Build CTA is its only header link (M7).
+ */
 const NAV = [
   { label: "Home", path: "/#home" },
   { label: "About", path: "/#about" },
   { label: "Projects", path: "/#projects" },
   { label: "Experience", path: "/#experience" },
   { label: "Achievements", path: "/#achievements" },
-  { label: "Contact", path: "/contact" },
 ] as const;
 
-/** Every distinct document (About … Achievements are sections of "/"). */
-const ROUTES = ["/", "/contact"];
+/** Every distinct document (all six sections are on "/"). */
+const ROUTES = ["/"];
 
 for (const path of ROUTES) {
   test(`${path} has one h1 and no WCAG A/AA axe violations`, async ({
@@ -85,13 +87,14 @@ test.describe("desktop navigation", () => {
     }
   });
 
-  test("Let's Build CTA goes to contact", async ({ page }) => {
+  test("Let's Build CTA goes to the Contact section", async ({ page }) => {
     await page.goto("/");
     await page
       .getByRole("banner")
       .getByRole("link", { name: "Let’s Build" })
       .click();
-    await expect(page).toHaveURL("/contact");
+    await expect(page).toHaveURL("/#contact");
+    await expect(page.locator("#contact-heading")).toBeInViewport();
   });
 });
 
@@ -119,13 +122,16 @@ test.describe("mobile navigation", () => {
     await expect(toggle).toHaveAttribute("aria-expanded", "false");
   });
 
-  test("choosing a link navigates and closes the menu", async ({ page }) => {
+  test("choosing Let's Build scrolls to Contact and closes the menu", async ({
+    page,
+  }) => {
     await page.goto("/");
     await page.getByRole("button", { name: "Open menu" }).click();
     const dialog = page.getByRole("dialog", { name: "Site menu" });
-    await dialog.getByRole("link", { name: "Contact" }).click();
-    await expect(page).toHaveURL("/contact");
+    await dialog.getByRole("link", { name: "Let’s Build" }).click();
+    await expect(page).toHaveURL("/#contact");
     await expect(dialog).toBeHidden();
+    await expect(page.locator("#contact-heading")).toBeInViewport();
   });
 
   test("choosing About scrolls the page to About and closes the menu", async ({

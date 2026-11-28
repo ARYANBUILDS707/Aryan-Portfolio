@@ -2,7 +2,7 @@ import type { ExperienceSectionContent } from "./types";
 
 /*
  * Mirrors docs/CONTENT.md (Experience), approved by Aryan for M5
- * (27 Nov 2026). Experience shows only the Dhyana internship; the
+ * (28 Nov 2026). Experience shows only the Dhyana internship; the
  * leadership role is intentionally not shown on the site. The certificate
  * PDF's public distribution, including the company representative's
  * contact details it contains, was approved by Aryan on 28 Nov 2026.

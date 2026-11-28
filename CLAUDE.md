@@ -8,15 +8,16 @@ A frontend-only personal portfolio for **Aryan Singh, Full-Stack Developer**, st
 
 ## Source-of-truth documents
 
-| Topic                                             | File                                         |
-| ------------------------------------------------- | -------------------------------------------- |
-| Visual system, layouts, motion                    | [docs/DESIGN.md](docs/DESIGN.md)             |
-| Functional and non-functional requirements        | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md) |
-| Approved copy, links and facts                    | [docs/CONTENT.md](docs/CONTENT.md)           |
-| Folder structure and architecture decisions       | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) |
-| Required artwork (filenames, sizes, transparency) | [docs/ASSETS.md](docs/ASSETS.md)             |
-| Milestones and acceptance criteria                | [docs/ROADMAP.md](docs/ROADMAP.md)           |
-| Visual reference mockups (the visual truth)       | [docs/references/](docs/references/)         |
+| Topic                                             | File                                             |
+| ------------------------------------------------- | ------------------------------------------------ |
+| Visual system, layouts, motion                    | [docs/DESIGN.md](docs/DESIGN.md)                 |
+| Functional and non-functional requirements        | [docs/REQUIREMENTS.md](docs/REQUIREMENTS.md)     |
+| Approved copy, links and facts                    | [docs/CONTENT.md](docs/CONTENT.md)               |
+| Folder structure and architecture decisions       | [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)     |
+| Required artwork (filenames, sizes, transparency) | [docs/ASSETS.md](docs/ASSETS.md)                 |
+| Milestones and acceptance criteria                | [docs/ROADMAP.md](docs/ROADMAP.md)               |
+| Visual reference mockups (the visual truth)       | [docs/references/](docs/references/)             |
+| Current status, for recovering context            | [docs/PROJECT_STATUS.md](docs/PROJECT_STATUS.md) |
 
 If these documents disagree, the order of precedence is: **reference mockups → CONTENT.md → DESIGN.md → REQUIREMENTS.md → everything else**. Raise the conflict instead of silently picking one.
 
@@ -41,8 +42,9 @@ If these documents disagree, the order of precedence is: **reference mockups →
 7. **Accessible by default:** semantic landmarks, one `h1` per page, visible focus, full keyboard support, `alt=""` for decorative art, WCAG 2.2 AA contrast, and `prefers-reduced-motion` respected everywhere.
 8. **No secrets in the repo.** This site needs none. If one ever appears necessary, stop and ask.
 9. **Ship small.** Follow [docs/ROADMAP.md](docs/ROADMAP.md) one milestone at a time. Do not build pages ahead of their milestone.
-10. **One continuous page.** The portfolio is a single scrolling homepage (decision of 27 Nov 2026). Every primary section (Home, About & Tech Stack, Projects, Experience, Achievements, Contact) is built as a `PortfolioSection` block of `app/page.tsx`, in that order, linked as `/#<id>`, with its old route redirecting to the anchor. Do not add new top-level page routes for primary sections; only future detail pages (e.g. `/projects/[slug]`) may be separate routes. Never add empty placeholder sections to the page. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §2b.
-11. **Seamless world between sections.** Sections are transparent over the one page sky; never give a section its own background or a rectangular band. Put a `SectionSeam` between every two `PortfolioSection`s, and give any decorative art that meets a boundary `.env-fade` with `--env-fade-top`/`--env-fade-bottom: var(--seam-fade)`, fading to transparency, never to a colour. Verify with a screenshot centred on the seam (`SHOT_TRANSITIONS`) and extend `tests/e2e/transition.spec.ts`. See [docs/DESIGN.md](docs/DESIGN.md) §6.
+10. **One continuous page.** The portfolio is a single scrolling homepage (decision of 27 Nov 2026). Every primary section (Home, About & Tech Stack, Projects, Experience, Achievements, Contact) is built as a `PortfolioSection` block of `app/page.tsx`, in that order, linked as `/#<id>`, with its old route redirecting to the anchor. Do not add new top-level page routes for primary sections; only future detail pages (e.g. `/projects/[slug]`) may be separate routes. Never add empty placeholder sections to the page. All six are built (M7). See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) §2b.
+11. **Five nav links, one Contact CTA.** The header nav is Home, About, Projects, Experience, Achievements. Contact has **no nav link** (Aryan's M7 decision): **Let's Build →** (`HeaderCta`) is its only header link, goes to `/#contact` and carries Contact's active state. Do not add a Contact nav link back. The `SiteFooter` (credit + motto, no links) is rendered once by `app/layout.tsx` after `<main>`.
+12. **Seamless world between sections.** Sections are transparent over the one page sky; never give a section its own background or a rectangular band. Put a `SectionSeam` between every two `PortfolioSection`s, and give any decorative art that meets a boundary `.env-fade` with `--env-fade-top`/`--env-fade-bottom: var(--seam-fade)`, fading to transparency, never to a colour. Verify with a screenshot centred on the seam (`SHOT_TRANSITIONS`) and extend `tests/e2e/transition.spec.ts`. See [docs/DESIGN.md](docs/DESIGN.md) §6.
 
 ## Coding conventions
 

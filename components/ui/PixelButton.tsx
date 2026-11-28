@@ -22,6 +22,18 @@ interface PixelButtonProps {
    * the "opens in a new tab" hint is appended automatically.
    */
   accessibleName?: string;
+  /**
+   * Marks the button as the current location (`aria-current="page"`), e.g.
+   * Let's Build while the Contact section is in view. Drawn pressed in, with
+   * its label underlined (`.pixel-press[aria-current]`), so it never relies
+   * on colour alone.
+   */
+  current?: boolean;
+  /**
+   * The notched box fills the link's own box, for a parent layout that sizes
+   * the link (e.g. flex-grow in a button row).
+   */
+  stretch?: boolean;
   className?: string;
 }
 
@@ -54,17 +66,20 @@ export function PixelButton({
   iconEnd,
   newTab = false,
   accessibleName,
+  current = false,
+  stretch = false,
   className,
 }: PixelButtonProps) {
   const inner = (
-    <span className={pixelBoxClasses(variant, size)}>
+    <span className={cn(pixelBoxClasses(variant, size), stretch && "w-full")}>
       {iconStart}
-      <span>{children}</span>
+      <span className="pixel-button__label">{children}</span>
       {iconEnd}
     </span>
   );
 
   const shared = cn("pixel-press", className);
+  const ariaCurrent = current ? ("page" as const) : undefined;
 
   // Client-side routing only for same-tab internal pages. New-tab targets
   // (e.g. the resume PDF in /public) need a plain <a> with target/rel.
@@ -74,7 +89,12 @@ export function PixelButton({
 
   if (href.startsWith("/") && !newTab) {
     return (
-      <Link href={href} className={shared} aria-label={label}>
+      <Link
+        href={href}
+        className={shared}
+        aria-label={label}
+        aria-current={ariaCurrent}
+      >
         {inner}
       </Link>
     );
@@ -85,6 +105,7 @@ export function PixelButton({
       href={href}
       className={shared}
       aria-label={label}
+      aria-current={ariaCurrent}
       {...(newTab ? { target: "_blank", rel: "noopener noreferrer" } : {})}
     >
       {inner}

@@ -1,17 +1,19 @@
 "use client";
 
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { usePathname } from "next/navigation";
 import { useEffect, useId, useRef, useState } from "react";
 import { site } from "@/content/site";
 import { BrandMark } from "@/components/ui/BrandMark";
-import { PixelButton } from "@/components/ui/PixelButton";
 import { SocialLinks } from "@/components/ui/SocialLinks";
+import { HeaderCta } from "./HeaderCta";
 import { NavLinks } from "./NavLinks";
 
 /**
- * Below xl the six links collapse into a modal <dialog>: native focus
- * containment, Esc to close, inert page behind, focus returned to the toggle.
+ * Below xl the five section links and Let's Build collapse into a modal
+ * <dialog>: native focus containment, Esc to close, inert page behind, focus
+ * returned to the toggle. A section link closes it (SectionNavigation on the
+ * root page, the route change elsewhere).
  */
 export function MobileMenu() {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -77,18 +79,11 @@ export function MobileMenu() {
             <NavLinks items={site.nav} layout="stack" onNavigate={closeMenu} />
           </nav>
 
-          <div className="mt-auto flex flex-col gap-6">
-            <PixelButton
-              href={site.cta.href}
-              iconEnd={
-                <ArrowRight aria-hidden="true" className="size-[1.1em]" />
-              }
-              className="self-start"
-            >
-              {site.cta.label}
-            </PixelButton>
-            <SocialLinks />
-          </div>
+          {/* Contact's only link: right under the five sections, in reach
+              without scrolling on every phone. */}
+          <HeaderCta className="self-start" />
+
+          <SocialLinks className="mt-auto" />
         </div>
       </dialog>
     </>

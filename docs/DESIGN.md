@@ -1,6 +1,6 @@
 # Design System — ARYAN.DEV
 
-> **Status:** v1.1 (M1 accepted, with minor corrections). Home, header and the shared system come from the approved reference [`references/home-desktop.png`](references/home-desktop.png) (1672×941). Page references for About, Projects, Experience and Achievements arrived on 27 Nov 2026 (`references/02-…05-*.png`); `home-desktop.png` remains the canonical Home reference. Each page is analysed against its reference in its own milestone; until then those pages follow the written brief. Contact has no reference yet. Items marked **[verify]** are waiting on a reference.
+> **Status:** v1.2 (M7, 28 Nov 2026). Home, header and the shared system come from the approved reference [`references/home-desktop.png`](references/home-desktop.png) (1672×941). Page references for About, Projects, Experience and Achievements arrived on 27 Nov 2026 (`references/02-…05-*.png`); the Contact mockup arrived on 28 Nov 2026 as `public/images/contact/contact-portal.png` (it is also the source of the portal art; there is no `references/06-contact.png`). Every section is now implemented against its reference; no **[verify]** items remain.
 
 ## 0. Reference analysis — `home-desktop.png`
 
@@ -65,25 +65,28 @@ Source of truth: [`styles/tokens.css`](../styles/tokens.css) (Tailwind v4 `@them
 
 ### Reference-measured palette
 
-| Token                    | Hex       | Measured from                                      |
-| ------------------------ | --------- | -------------------------------------------------- |
-| `--color-lime`           | `#B7F35C` | Lime button fills                                  |
-| `--color-lime-bright`    | `#CFF56A` | Active nav text and underline; also the focus ring |
-| `--color-lime-highlight` | `#E4FB87` | 1–2px top bevel on lime buttons                    |
-| `--color-lime-shade`     | `#3F7F1A` | 3px bottom bevel on lime buttons                   |
-| `--color-ink`            | `#0A1A1F` | All outlines; text on lime                         |
-| `--color-extrude`        | `#1E4816` | Green extrusion on pixel type                      |
-| `--color-panel`          | `#0B2D5C` | Secondary button and social tile fill              |
-| `--color-scene-top`      | `#013469` | Frame interior, top                                |
-| `--color-scene-mid`      | `#014B92` | Frame interior, middle                             |
-| `--color-scene-low`      | `#015CAF` | Frame interior, lower                              |
-| `--color-scene-glow`     | `#0A6FC4` | Bloom behind the sun                               |
-| `--color-gutter`         | `#0261BE` | Outside the frame                                  |
-| `--color-frame-line`     | `#92E9FD` | Frame border and its subtle falloff                |
-| `--color-lime-hover`     | `#C6F977` | Lime button fill on hover                          |
-| `--color-panel-hover`    | `#12407A` | Secondary button fill on hover                     |
-| `--color-gutter-top`     | `#01407F` | Gutter gradient, top                               |
-| `--color-gutter-low`     | `#0157A6` | Gutter gradient, bottom                            |
+| Token                        | Hex       | Measured from                                      |
+| ---------------------------- | --------- | -------------------------------------------------- |
+| `--color-lime`               | `#B7F35C` | Lime button fills                                  |
+| `--color-lime-bright`        | `#CFF56A` | Active nav text and underline; also the focus ring |
+| `--color-lime-highlight`     | `#E4FB87` | 1–2px top bevel on lime buttons                    |
+| `--color-lime-shade`         | `#3F7F1A` | 3px bottom bevel on lime buttons                   |
+| `--color-ink`                | `#0A1A1F` | All outlines; text on lime                         |
+| `--color-extrude`            | `#1E4816` | Green extrusion on pixel type                      |
+| `--color-panel`              | `#0B2D5C` | Secondary button and social tile fill              |
+| `--color-scene-top`          | `#013469` | Frame interior, top                                |
+| `--color-scene-mid`          | `#014B92` | Frame interior, middle                             |
+| `--color-scene-low`          | `#015CAF` | Frame interior, lower                              |
+| `--color-scene-glow`         | `#0A6FC4` | Bloom behind the sun                               |
+| `--color-gutter`             | `#0261BE` | Outside the frame                                  |
+| `--color-frame-line`         | `#92E9FD` | Frame border and its subtle falloff                |
+| `--color-lime-hover`         | `#C6F977` | Lime button fill on hover                          |
+| `--color-panel-hover`        | `#12407A` | Secondary button fill on hover                     |
+| `--color-gutter-top`         | `#01407F` | Gutter gradient, top                               |
+| `--color-gutter-low`         | `#0157A6` | Gutter gradient, bottom                            |
+| `--color-contact-card`       | `#0C3B6F` | Contact card fill (Contact mockup, measured)       |
+| `--color-contact-card-hover` | `#124A85` | Contact card fill on hover                         |
+| `--color-contact-line`       | `#8CC5F4` | Contact card outline and rule (measured)           |
 
 > **Approved (M1 acceptance):** keep the brighter reference lime `#B7F35C` as `--color-lime`. The brief's `#A8E17C` remains available as `--color-lime-soft`. The scene gradient uses the measured blues.
 
@@ -170,21 +173,23 @@ The approach is static, has no blur, needs no images, works in every browser and
 | `PixelHeading` | [components/ui/PixelHeading.tsx](../components/ui/PixelHeading.tsx)     | `display`/`page`/`section` sizes, `.text-pixel-3d`                                        |
 | `PixelDivider` | [components/ui/PixelDivider.tsx](../components/ui/PixelDivider.tsx)     | Cream lines and a pixel four-petal ornament (11×11 grid)                                  |
 | `SocialLinks`  | [components/ui/SocialLinks.tsx](../components/ui/SocialLinks.tsx)       | 64px secondary tiles: GitHub, LinkedIn (react-icons/fa6), Email (Lucide `Mail`)           |
-| `PageStub`     | [components/layout/PageStub.tsx](../components/layout/PageStub.tsx)     | Temporary heading-only body so every nav link resolves                                    |
+| `HeaderCta`    | [components/layout/HeaderCta.tsx](../components/layout/HeaderCta.tsx)   | Let's Build (header + menu): `/#contact`, Contact's active state (M7)                     |
+| `SiteFooter`   | [components/layout/SiteFooter.tsx](../components/layout/SiteFooter.tsx) | Credit and motto, `contentinfo`, in Contact's landscape on `/` (M7)                       |
 
 Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2` + `ArrowRight` (Explore My World), `ArrowRight` (Let's Build).
 
-**Still to build:** `SceneLayer`, `InventoryTile`, `ProjectCard`, `TimelineEntry` and `PortalScene`, each in its own milestone. There's also a footer: the reference shows none on Home, so the decision is deferred to the other page references **[verify]**.
+Section components (M2–M7) live with their sections under `components/sections/` (e.g. `ContactSection`, `ContactCard`, `ContactScene`, `ContactDivider`). The footer, decided in M7 from the Contact mockup, is `SiteFooter`. `PageStub` was removed in M7 (no stub routes remain).
 
 ## 6. Page layouts
 
 ### Header (all pages)
 
-- **≥1280 (xl):** brand, then a divider, then six links centred in the remaining space, then Let's Build. Achievements is accommodated by shrinking the nav text from 22px to 21px and the gaps from 72px to 44px at the reference width. At 1280 there's still room around each item.
+- **≥1280 (xl):** brand, then a divider, then **five** links (Home, About, Projects, Experience, Achievements) centred in the remaining space, then Let's Build. Nav text 22.5u; gaps `--nav-gap` = 52u, as measured on the Contact mockup (M7; it was 40u for six links). There is no Contact link (M7 decision): Let's Build is Contact's only header link.
 - **640–1279:** brand + Let's Build + menu button.
-- **<640:** brand + menu button. Let's Build moves inside the menu.
+- **<640:** brand + menu button. In the menu, Let's Build sits directly under the five links (in reach without scrolling), then the social tiles at the bottom.
+- **Let's Build active state (M7):** while Contact is the section in view, Let's Build is `aria-current="page"` and drawn **pressed in** (sunk 2px, lime-shade bevel on top, no bottom bevel) with its **label underlined** (like a nav link's bar), so the state never relies on colour; no nav link shows active then.
 - **Sticky** (continuous page, M3 revision): one header for the whole page, `position: sticky` at the top of the viewport inside the frame. At the top of the page it is transparent over Home's sky, exactly as in the reference; once the page scrolls it shows a solid sky panel (`--color-scene-top` at 94%, a faint frame-line edge and a soft shadow) so it stays legible over the sections beneath. Its height is the `--header-h` token (padding + 48px menu button below xl, padding + 61u CTA from xl).
-- Links: Home → `/#home`, About → `/#about`, Projects → `/#projects`, Experience → `/#experience`, Achievements → `/#achievements`; Contact keeps its route until that section is built. The logo goes to `/#home`. The active item follows the section in view.
+- Links: Home → `/#home`, About → `/#about`, Projects → `/#projects`, Experience → `/#experience`, Achievements → `/#achievements`; Let's Build → `/#contact`. The logo goes to `/#home`. The active item follows the section in view.
 
 ### Home `/`
 
@@ -206,7 +211,7 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 
 ### Continuous page (M3 revision, 27 Nov 2026)
 
-- **Order:** Home, About & Tech Stack, Projects, Experience, Achievements (built), then Contact as it is built. All on `/`; see ARCHITECTURE.md §2b.
+- **Order:** Home, About & Tech Stack, Projects, Experience, Achievements, Contact (all built), then the site footer. All on `/`; see ARCHITECTURE.md §2b.
 - **One frame** around the whole scrolling document (rounded at the very top and bottom), **one sticky header**, sections transparent over **one continuous sky**: the frame's vertical gradient (`scene-top → scene-mid → scene-low`) spans the whole page and the sun bloom stays in the first viewport. No per-section boxes or repeated frames.
 - **Environmental blending (reusable; M3 refinement, 27 Nov 2026).** The page must read as one world, never as stacked pages. Three rules, used for every section boundary:
   1. **One sky.** Sections and seams are transparent (no backgrounds of their own); only the frame paints the sky. Nothing may fade _to a colour_: decorative art fades _to transparency_, so the shared sky shows through and there is no colour break. **The sky never stretches with the page** (fixed in M4): the frame gradient spans `--sky-span` (desktop: exactly the approved M3 header + Home + seam + About; below lg: 2240px, the measured M3 phone pages) and then holds `scene-low`; the gutter gradient on `<body>` spans the same plus the gutters and holds `gutter-low`. Adding a section can't recolour the ones above (Home and About are pixel-identical to M3 after M4).
@@ -256,14 +261,26 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
   - **Information** (right 44.5%, centred): the golden **ribbon** (`AwardRibbon`: swallow-tailed band, crown and two sparkle pairs as one decorative inline SVG in the gold tokens; "1st Place" as real Press Start 2P text in `--color-gold-ink`, sized by the ribbon's own width via container query units), the event (Lexend 800, 40u, capitals, two lines), the track (Lexend 700, 20u, 0.14em, `--color-gold-light`), the location badge (cream 3u outline pill, lime map pin, 25u capitals), the date (Lexend 500, 20u, cream 80%) and **View Certificate** (lime primary `PixelButton`, size `md`, document-badge icon and ↗ arrow, ≥44px).
 - **Gold tokens** (`styles/tokens.css`, used only here): `gold #fdc82d`, `gold-light #ffe27a`, `gold-shade #d4901a`, `gold-deep #8b5a0e`, `gold-ink #2b1a04`, `gold-border #f6e7a4`; plus `cloud` and `cloud-shade`. No neon glows and no continuous animation: the sparkles and rays are static.
 - **Responsive:** from lg (1024px) two columns in the reference proportions, scaled by `--u` (checked 1024, 1280, 1440, 1512, 1672, 1920). Below lg the trophy leads the card at full width (never cropped), then the information stacks centred (ribbon ≥340px wide where there is room, event ≥22px, other text ≥14px). The card is at most 640px wide on tablets, full width on phones, and grows with its content; nothing is squeezed into one screen below lg.
-- **Environment:** `LandscapeFooter` (default framing) runs along the bottom, dissolving at its top into the shared sky; Achievements is the last section built, so it meets the frame's rounded bottom (no bottom fade yet). Experience's lantern scene and wide landscape now dissolve at their bottoms into the Experience→Achievements `SectionSeam`.
+- **Environment:** `LandscapeFooter` (default framing) runs along the bottom, dissolving at its top into the shared sky and, since M7, at its bottom too (`fadeBottom`) into the Achievements→Contact `SectionSeam` (the only change M7 made to Achievements). Experience's lantern scene and wide landscape dissolve at their bottoms into the Experience→Achievements `SectionSeam`.
 - **Measured:** `tests/e2e/achievements.spec.ts` (copy, one entry, track-specific wording, trophy loading, certificate link, new tab, byte-identical PNG, redirect, nav, layouts at 1920–1024, 768 and phones, gold tokens, axe) and the Experience→Achievements seam in `transition.spec.ts`.
 
-Still unchanged from the brief **[verify against their reference]**:
+**Contact `#contact` (M7, implemented against the Contact mockup, `public/images/contact/contact-portal.png`)**
 
-- **Contact:** "Let's Build Together", three link buttons and a portal scene. No form.
+- **Content:** CONTENT.md (Contact). Eyebrow, heading, supporting line, three cards, two actions; no form, no phone number.
+- **Heading group (centred):** eyebrow CONTACT in `lime-bright` (Lexend 700, 19u, 0.3em) between two small lime pixel squares; "Let's Build Together" (`PixelHeading` size `feature`, 44u, mixed case, green extrusion, as every section heading); the supporting line (Lexend 500, 26u, cream, balanced wrap); the **lime divider** (`ContactDivider`): a pixel dot, a 3u line, a small outlined diamond, a Lucide pickaxe (40u, the builder's tool for "Let's Build"), then the same mirrored, 352u wide.
+- **Cards** (`ContactCard`, each one link, in a `<ul>`): 572u wide (≥ 400px from lg), ~90u tall, 10u apart. Fill `--color-contact-card` (#0c3b6f), a 2.5u `--color-contact-line` (#8cc5f4) outline, 14u radius, soft ink shadow. Inside: the icon (Lucide `Mail`, react-icons `FaGithub` / `FaLinkedin`, 50u, cream, in a 64u column), a 3u × 52u vertical rule in the line colour, then the title (Lexend 600, 24u) over the detail (Lexend 400, 21u, cream 88%; the email may wrap anywhere). Hover: fill `--color-contact-card-hover`, outline brightens to the frame line, lifts 2px; focus: the global 3px lime ring, keeping the card's rounding.
+- **Actions** (under the cards, 24u gap): **Send Me an Email ↗** (lime primary `PixelButton` `md`) and **Back to Top ↑** (secondary `PixelButton` `md`), one row from `sm` sharing the cards' width (1.5 : 1 when there is spare room), each full width and stacked below `sm`.
+- **Portal scene** (`ContactScene`, decorative): the derived `contact-portal-scene.png` (ASSETS.md). Its sky is transparent; its crop edges dissolve (canopy top 18%, cliff bottom 14%, right end 16%, intersected), so it never reads as a panel and the tree trunk meets the frame's left edge.
+- **Desktop (lg, 1024px+):** the heading group on top; the scene bottom-left at 770u wide (its canopy reaches up beside the heading, as in the mockup); the cards and actions on the right, centred vertically in the space left, ending 246u inside the frame from xl (right-aligned at the frame padding at 1024–1279, so they clear the portal). Contact plus the footer fill exactly one viewport below the header, down to the frame's rounded bottom.
+- **Tablet portrait and phones:** heading group, cards (up to 560px, full width on phones), actions, then the scene in flow at full width (≤ 600px), tucked 12vw (≤ 56px) up under the actions. Nothing is forced into one screen.
+- **Environment:** the shared `LandscapeFooter`, **mirrored** (Achievements above uses the default framing), runs along the bottom and on under the footer (`underFooter`) to the frame bottom; its top dissolves into the sky. Below lg it is scaled ×1.7 from its bottom edge, so its forest rises behind the cliff's dissolve instead of leaving a hazy strip. The canopy fades in at the top, so the Achievements→Contact seam has no edge.
 
-Contact is still a heading-only stub.
+**Site footer (M7)**
+
+- Two centred lines: **Designed & Built by Aryan Singh** (Lexend 600, 25u, with a small original lime pixel grass tuft each side from `sm`) and **Build. Break. Debug. Ship. Repeat.** (Lexend 500, 20u). Cream, a soft ink text shadow. No links, no frame or band of its own.
+- Exactly `--footer-h` tall (14u + 1.2 × 25u + 6u + 1.2 × 20u + 26u ≈ 100u at the reference; px floors on phones).
+- It sits in Contact's landscape. A soft, edgeless shade pool behind the text (a radial gradient of `scene-top`, 94% at the centre, 90% to 62% of its radius, 0 at its rim, wider than a phone's frame) keeps cream ≥ 4.5:1 over the brightest grass (measured with the text hidden; worst pixel ≥ 8.8:1 at every tested size). On phones the pool visibly darkens the bottom of the landscape; that is the trade-off for AA contrast.
+- On other routes (the 404 page) it sits on the plain sky.
 
 ## 7. Content density
 

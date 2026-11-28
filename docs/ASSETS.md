@@ -1,6 +1,6 @@
 # Asset Inventory — ARYAN.DEV
 
-> **Status (M2, 27 Nov 2026):** the approved Home reference is [`references/home-desktop.png`](references/home-desktop.png) (canonical; a pixel-identical re-export was removed). Page references for About, Projects, Experience and Achievements arrived on 27 Nov 2026; Contact is still missing. **Desktop artwork delivered and integrated:** `public/images/home/home-scene.png`, **1672×941** (the spec below asks for 3840×2160; higher resolution is deferred, see §2a). **Portrait artwork delivered and integrated** (27 Nov 2026): `public/images/home/home-scene-mobile.png`, **1007×1562** (the spec asked for 1290×2000; used at its native size, not upscaled). No tablet artwork is needed: tablets reuse these two files (§2a). The resume PDF is in place and published. The internship certificate (`public/certificates/dhyana-certificate.pdf`, 2 pages, PDF 1.7, 664 KB, unmodified) is published with Aryan's approval (28 Nov 2026). The asset folders are ready (`public/images/home/`, `public/images/shared/`, `public/resume/`). Home follows the **full-scene illustration** approach approved for M2 (§2a).
+> **Status (M7, 28 Nov 2026):** every section has its artwork (Contact: §Contact below). The rest of this note is the M2 history. The approved Home reference is [`references/home-desktop.png`](references/home-desktop.png) (canonical; a pixel-identical re-export was removed). Page references for About, Projects, Experience and Achievements arrived on 27 Nov 2026; the Contact mockup arrived on 28 Nov 2026 as `public/images/contact/contact-portal.png` (no separate `docs/references/06-contact.png` exists). **Desktop artwork delivered and integrated:** `public/images/home/home-scene.png`, **1672×941** (the spec below asks for 3840×2160; higher resolution is deferred, see §2a). **Portrait artwork delivered and integrated** (27 Nov 2026): `public/images/home/home-scene-mobile.png`, **1007×1562** (the spec asked for 1290×2000; used at its native size, not upscaled). No tablet artwork is needed: tablets reuse these two files (§2a). The resume PDF is in place and published. The internship certificate (`public/certificates/dhyana-certificate.pdf`, 2 pages, PDF 1.7, 664 KB, unmodified) is published with Aryan's approval (28 Nov 2026). The asset folders are ready (`public/images/home/`, `public/images/shared/`, `public/resume/`). Home follows the **full-scene illustration** approach approved for M2 (§2a).
 
 ## 1. Production rules
 
@@ -101,12 +101,18 @@ A stray full-page Projects UI mockup (`image.png`) was removed on 27 Nov 2026 at
 
 Limits: the trophy is a 619px-wide extraction from a 1671px mockup (soft, AI-painted pixel art), shown at about 667px at the 1672 reference, so it is slightly soft above 1920px and on 2×/3× screens; a larger trophy render would fix it. The mockup's side trees, cliff and mountains are not extracted (they sit on a sky gradient that cannot be keyed out cleanly); the shared `landscape-footer.png` provides the mountains, forest and terrain instead.
 
-### Contact (`public/images/contact/`)
+### Contact (`public/images/contact/`) ✅ (M7, 28 Nov 2026)
 
-| File                    | Size (px) | Format | Alpha | Notes                                                                                                                           | Status   |
-| ----------------------- | --------- | ------ | ----- | ------------------------------------------------------------------------------------------------------------------------------- | -------- |
-| `contact-portal.png`    | 1600×1800 | PNG    | yes   | An original glowing portal frame on an island. The glow is added with CSS on top, so keep the inner portal area flat or simple. | Missing  |
-| `contact-particles.png` | 256×256   | PNG    | yes   | _Optional:_ a particle sprite. Can be done with CSS instead                                                                     | Optional |
+| File                       | Size (px)        | Format | Alpha | Notes                                                                                                                                                                                                                                               | Status                    |
+| -------------------------- | ---------------- | ------ | ----- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `contact-portal.png`       | 1672×941, 2.2 MB | PNG    | no    | **A complete Contact UI mockup** (header, heading, subtitle, divider, cards, buttons and footer text baked in), not isolated portal art. It is the Contact visual reference. Never rendered or used as a background; kept unaltered as the source   | ✅ Delivered, source only |
+| `contact-portal-scene.png` | 770×753, 1.1 MB  | PNG    | yes   | Derived from `contact-portal.png`: the stone portal with purple energy, lanterns, vines and the `</>` sign, steps, chest, flowers, the grassy cliff and the tree at the left edge, with a transparent sky. Served by `next/image` (AVIF/WebP), lazy | ✅ Derived, used          |
+
+**Derivation** (`scripts/extract-contact-portal.mjs`, re-runnable). Crop x 10–779, y 86–838 of the mockup: inside its frame line, below its header bar and above its footer text. Erase zones remove the heading and subtitle (x ≥ 390 above the portal), the lime divider, and the mockup's background right of the portal (cloud, snowy mountain, far forest), which the shared landscape replaces. The mockup's sky is a lighter blue than the page sky, so it is removed with a **binary sky matte**, not colour-to-alpha (colour-to-alpha would make the grey stone itself partly transparent against blue). Sky, haze and cloud = bright, blue-dominant pixels with green ≥ red; the portal's purple-lit stone has more red than green, so it is never matched. The matte is flood-filled from the crop's sky only (enclosed blue details stay), small floating islands and tiny holes are cleaned up, and the edge is feathered by one pixel and defringed against the local sky colour, so there is no light-blue halo. **No UI or text from the mockup is used.**
+
+**On the page** (`ContactScene`): the crop's remaining straight edges dissolve with CSS masks (canopy top over 18%, cliff bottom over 14% into the landscape, the cliff's right end over the last 16%). Desktop: bottom-left, 770u wide. Below lg: in flow under the cards, full frame width, at most 600px.
+
+Limits: the scene is a 770px extraction from a 1672px AI-painted mockup, shown at about 770px at the 1672 reference and 885px at 1920, so it is slightly soft above 1920px and on 2×/3× screens; a larger render of the same scene would sharpen it. The portal energy is static (no glow animation): motion is M8.
 
 ### Documents
 
@@ -116,11 +122,12 @@ Limits: the trophy is a 619px-wide extraction from a 1671px mockup (soft, AI-pai
 
 ### Reference mockups (not shipped)
 
-| File                                                                                      | Path               | Format  | Status                    |
-| ----------------------------------------------------------------------------------------- | ------------------ | ------- | ------------------------- |
-| `home-desktop.png` (1672×941)                                                             | `docs/references/` | PNG     | ✅ Received (26 Nov 2026) |
-| `02-about.png`, `03-projects.png`, `04-experience.png`, `05-achievements.png` (≈1672×941) | `docs/references/` | PNG     | ✅ Received (27 Nov 2026) |
-| Contact desktop; mobile references for any page                                           | `docs/references/` | PNG/JPG | **Missing**               |
+| File                                                                                            | Path                     | Format  | Status                    |
+| ----------------------------------------------------------------------------------------------- | ------------------------ | ------- | ------------------------- |
+| `home-desktop.png` (1672×941)                                                                   | `docs/references/`       | PNG     | ✅ Received (26 Nov 2026) |
+| `02-about.png`, `03-projects.png`, `04-experience.png`, `05-achievements.png` (≈1672×941)       | `docs/references/`       | PNG     | ✅ Received (27 Nov 2026) |
+| Contact desktop (the mockup is `public/images/contact/contact-portal.png`; no `06-contact.png`) | `public/images/contact/` | PNG     | ✅ Received (28 Nov 2026) |
+| Mobile references for any page                                                                  | `docs/references/`       | PNG/JPG | **Missing**               |
 
 ## 2a. Home scene: full-scene illustration (approved approach for M2)
 
@@ -184,9 +191,10 @@ No separate laptop artwork is needed or planned.
 ## 3. Summary of gaps
 
 - **M2 (Home scene):** `home-scene.png` ✅ delivered (1672×941; 3840×2160 re-export deferred). `home-scene-mobile.png` ✅ delivered (1007×1562; a 1290×2000 re-export would sharpen 430px phones at 3× and tablet portrait, deferred with the desktop re-export). No tablet artwork needed. The ambient layers are optional. The resume PDF is delivered and **View Resume** is live.
-- **Still needed:** the Contact reference mockup, plus mobile references if they exist.
+- **Still needed:** mobile references if they exist (none so far). Optional sharper re-exports: Home scenes (M9), the trophy and the portal scene.
 - **About:** ✅ complete (cabin, tile, shared landscape).
 - **Projects:** ✅ complete (three illustrations; the shared landscape, mirrored).
-- **Blocking per page:** Contact (portal). Experience art was delivered for M5 and Achievements art for M6. These page plans may move to the same full-scene approach once their references arrive.
-- **Shared:** app icons and the OG image. The shared clouds, mountains and islands become optional if each scene is a full illustration.
-- **Built in code (no artwork needed):** the brand bracket SVG, pixel buttons and tiles, the frame, sky gradients and the portal glow.
+- **Experience, Achievements, Contact:** ✅ complete (M5–M7). Contact's portal is derived from its mockup; the shared landscape (mirrored) runs under the footer.
+- **Shared:** app icons (`icon.png`, `apple-icon.png`) and the OG image are still missing (M9). The shared clouds, mountains and islands are no longer needed: each scene is a full illustration.
+- **Built in code (no artwork needed):** the brand bracket SVG, pixel buttons and tiles, the frame, sky gradients, the Achievements ribbon and clouds, the Contact pickaxe divider and the footer's grass tufts.
+- **Kept as unaltered sources, not rendered:** `about/tech-tile.png`, `experience/experience-tile.png`, `experience/dhyana-logo.png`, `achievements/trophy.png`, `contact/contact-portal.png` (the last two are full mockups).

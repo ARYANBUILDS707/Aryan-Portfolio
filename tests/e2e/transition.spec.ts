@@ -27,6 +27,9 @@ const SEAMS: readonly Seam[] = [
   { from: "projects", to: "experience", column: [0.05, 0.9] },
   // Experience: the lantern scene and the wide landscape, both dissolving.
   { from: "experience", to: "achievements", column: [0.05, 0.9] },
+  // Achievements' landscape (now dissolving at its bottom too) above
+  // Contact, whose portal canopy fades in from transparent at its top.
+  { from: "achievements", to: "contact", column: [0.05, 0.9] },
 ];
 
 interface SeamProfile {
@@ -197,9 +200,9 @@ test("sections are transparent over the one shared page sky", async ({
     ),
   );
   for (const bg of backgrounds) expect(bg).toBe("rgba(0, 0, 0, 0) none");
-  // One seam between each pair of built sections (Home, About, Projects,
-  // Experience, Achievements).
-  await expect(page.locator(".section-seam")).toHaveCount(4);
+  // One seam between each pair of sections (Home, About, Projects,
+  // Experience, Achievements, Contact).
+  await expect(page.locator(".section-seam")).toHaveCount(5);
 
   // The page sky (frame and gutter gradients) has a fixed span, never the
   // document height, so adding a section can't recolour the ones above.

@@ -8,6 +8,7 @@
  *   SHOT_SECTIONS=home,about ...         -> plus one shot per page section
  *   SHOT_TRANSITIONS=home ...            -> plus the home→next seam, mid-viewport
  *   SHOT_DIALOG="View Project: KAVACH 2.0" -> plus that dialog, opened
+ *   SHOT_END=1 ...                       -> plus the end of the page (footer)
  *
  * `npm run screenshots` runs `next build` first, then this script starts
  * `next start` on a private port, captures each viewport and shuts it down.
@@ -227,6 +228,22 @@ try {
       await page.screenshot({
         path: `${OUT}/${name}-transition-${id}-${next}.png`,
       });
+    }
+
+    // The end of the page (last section, footer, the frame's rounded bottom).
+    if (process.env.SHOT_END) {
+      await page.evaluate(() => {
+        for (const img of document.querySelectorAll("img[loading=lazy]")) {
+          img.loading = "eager";
+        }
+        window.scrollTo({
+          top: document.documentElement.scrollHeight,
+          behavior: "instant",
+        });
+      });
+      await page.waitForTimeout(150);
+      await waitForVisibleImages(page);
+      await page.screenshot({ path: `${OUT}/${name}-${SLUG}-end.png` });
     }
 
     if (DIALOG) {

@@ -16,4 +16,6 @@ Once they are added, update every **[verify]** item in `docs/DESIGN.md`.
 | `04-experience.png`   | Experience   |                                                                     |
 | `05-achievements.png` | Achievements |                                                                     |
 
-**Missing:** Contact, and mobile references for every page.
+**Contact (28 Nov 2026):** no `06-contact.png` was added here. The Contact mockup was supplied as `public/images/contact/contact-portal.png` and serves as the Contact reference (and, through a derived crop, as the source of the portal art; see `docs/ASSETS.md`). It is not duplicated here.
+
+**Missing:** mobile references for every page.

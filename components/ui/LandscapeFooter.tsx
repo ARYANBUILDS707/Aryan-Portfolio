@@ -16,6 +16,11 @@ interface LandscapeFooterProps {
    * section's own foreground art), for a third use on the page.
    */
   wide?: boolean;
+  /**
+   * Reach down under the site footer (--footer-h) to the frame's rounded
+   * bottom, so the footer sits in this landscape: for the last section only.
+   */
+  underFooter?: boolean;
   className?: string;
 }
 
@@ -33,16 +38,19 @@ export function LandscapeFooter({
   fadeBottom = false,
   mirror = false,
   wide = false,
+  underFooter = false,
   className,
 }: LandscapeFooterProps) {
   return (
     <div
       aria-hidden="true"
       className={cn(
-        "landscape-footer pointer-events-none absolute inset-x-0 bottom-0 z-0",
+        // Bottom offset in CSS (.landscape-footer), so a modifier can move it.
+        "landscape-footer pointer-events-none absolute inset-x-0 z-0",
         fadeBottom && "landscape-footer--fade-bottom",
         mirror && "landscape-footer--mirror",
         wide && "landscape-footer--wide",
+        underFooter && "landscape-footer--under-footer",
         className,
       )}
     >

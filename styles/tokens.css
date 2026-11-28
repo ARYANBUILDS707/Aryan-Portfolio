@@ -55,6 +55,14 @@
   --color-cloud-shade: #b9bdf2;
 
   /*
+   * Contact cards (Contact mockup, measured): a dark-blue fill and a thin,
+   * softer sky-blue outline than the frame line. Used only in that section.
+   */
+  --color-contact-card: #0c3b6f;
+  --color-contact-card-hover: #124a85;
+  --color-contact-line: #8cc5f4;
+
+  /*
    * Third-party technology logo colours (Simple Icons brand hex) for the
    * About tech tiles. Next.js and Prisma ship dark marks; on the dark stone
    * tiles they use their official light variant (cream).
@@ -120,7 +128,9 @@
     15px,
     calc(var(--u) * 22.5)
   ); /* ref: "Experience" 123px wide */
-  --nav-gap: max(18px, calc(var(--u) * 40));
+  /* Five section links since M7 (Contact is reached by Let's Build): gaps
+     measured on the Contact mockup, ~52 reference px. */
+  --nav-gap: max(18px, calc(var(--u) * 52));
   /*
    * Sticky header height, exactly: top padding + its tallest control (the
    * 48px menu button below xl; the 61u "Let's Build" CTA from xl). Used to
@@ -153,6 +163,23 @@
 
   /* Pixel-cut corner step (one "pixel" of the notch) */
   --notch: 2px;
+
+  /*
+   * Site footer (SiteFooter): credit and motto lines, measured on the Contact
+   * mockup (credit 25u, motto 20u, ~100u from the cards' footer zone to the
+   * frame bottom). --footer-h is its exact height, so the Contact section can
+   * size itself to share one desktop viewport with it, and Contact's
+   * landscape can reach under it.
+   */
+  --footer-pad-top: max(12px, calc(var(--u) * 14));
+  --footer-pad-bottom: max(16px, calc(var(--u) * 26));
+  --footer-credit: max(14px, calc(var(--u) * 25));
+  --footer-motto: max(13px, calc(var(--u) * 20));
+  --footer-gap: max(4px, calc(var(--u) * 6));
+  --footer-h: calc(
+    var(--footer-pad-top) + var(--footer-credit) * 1.2 + var(--footer-gap) +
+      var(--footer-motto) * 1.2 + var(--footer-pad-bottom)
+  );
 }
 
 @media (width < 1024px) {

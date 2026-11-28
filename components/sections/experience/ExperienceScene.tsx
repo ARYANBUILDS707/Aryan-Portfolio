@@ -10,11 +10,13 @@ import scene from "@/public/images/experience/experience-scene.png";
  *   the right, leaving lantern, avatar and cliff in front of the shared
  *   landscape.
  * - Below lg: in flow after the card at full width, its sky dissolving at the
- *   top; it closes the page (its own forest is the ground there).
+ *   top (its own forest is the ground there).
+ * Its bottom dissolves into the page sky too (`.env-fade`), since the
+ * Achievements section follows Experience (M6).
  */
 export function ExperienceScene() {
   return (
-    <div aria-hidden="true" className="experience-scene">
+    <div aria-hidden="true" className="experience-scene env-fade">
       <Image
         src={scene}
         alt=""

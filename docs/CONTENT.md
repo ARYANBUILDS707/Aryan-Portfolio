@@ -92,7 +92,7 @@ Every card has a title, an outlined category, a description, a **View Project** 
 
 ### Detail routes ⏸
 
-Not needed for M4: details open in an on-page dialog (ARCHITECTURE.md §2b). `/projects/[slug]` stays deferred (M6b) and would only be added for content the dialog can't hold.
+Not needed for M4: details open in an on-page dialog (ARCHITECTURE.md §2b). `/projects/[slug]` stays deferred (M7b) and would only be added for content the dialog can't hold.
 
 ### Not used
 
@@ -122,19 +122,22 @@ Rendered from `content/experience.ts`. **Decision (Aryan, 28 Nov 2026): the webs
 - Dates: none supplied; do not invent them.
 - **Not rendered** (Aryan's M5 decision above). Do not add it back without a new decision.
 
-## Achievements ✅
+## Achievements ✅ (approved by Aryan for M6, 28 Nov 2026)
 
-Only one:
+Rendered from `content/achievements.ts`. **Only one achievement is shown**, exactly as the supplied original certificate supports it. The certificate reads: _"in recognition for qualifying for the offline round and securing **1st place in Web3 & Privacy Track** at **Build for Billions** 24-hour hackathon hosted by National Institute of Technology Karnataka, Surathkal on **26th & 27th September 2026**"_ (Certificate of Appreciation, awarded to Aryan Singh, signed by three NITK convenors).
 
-- **1st Place**
-- **Build for Billions Hackathon**
-- **Web3 & Privacy Track**
-- **NITK Surathkal**
-- Winning project: **DigiVault** (per Aryan's resume)
+- Eyebrow: **ACHIEVEMENTS**
+- Heading: **Quest Completed** (mixed case)
+- Award (ribbon): **1st Place**
+- Event: **Build for Billions Hackathon** (displayed in capitals)
+- Track: **Web3 & Privacy Track**
+- Location (badge): **NITK Surathkal**
+- Date: **26–27 September 2026** (`<time datetime="2026-09-26">` and `"2026-09-27"`); replaces the earlier "September 2026"
+- Certificate ✅: **View Certificate** button → `/certificates/nitk-surathkal.png` (new tab). Accessible name: "View Certificate: 1st place in the Web3 & Privacy Track, Build for Billions Hackathon (image) (opens in a new tab)". The file is the original (2500×1768 PNG, byte-identical to what Aryan supplied; only moved from `public/images/achievements/nitk-surathkal.PNG` to `public/certificates/`). **Public distribution approved by Aryan's M6 instruction (28 Nov 2026)**, including the three convenors' printed names and signatures and Aryan's name on it. Not altered, cropped or recompressed.
 
-- Date ✅: **September 2026** (approved by Aryan, 27 Nov 2026)
+**Wording rule:** the placement is **track-specific**. Never write or imply an overall hackathon win ("winner of Build for Billions", "champion"). The track label always sits directly under the event name.
 
-No other achievement appears on the website (no fourth-place entries).
+Not shown: fourth-place entries, education, the Social Media Head role, unrelated awards. Winning project (**DigiVault**, per Aryan's resume) is **not rendered** here: the certificate does not name a project.
 
 ## Resume ✅
 
@@ -144,7 +147,7 @@ No other achievement appears on the website (no fourth-place entries).
 
 ## Copy in the page references ⏳
 
-The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-achievements.png`) show eyebrows, headings, subtitles, project blurbs and experience tags that are **not yet in this file** (About, Projects and Experience are done: their copy above was approved in M3, M4 and M5) (for example "Things I've Built", "My Journey So Far", "Quest Completed"). Each page's milestone transcribes that copy here for Aryan's approval before it is rendered.
+The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-achievements.png`) show eyebrows, headings, subtitles, project blurbs and experience tags that are **not yet in this file** (About, Projects, Experience and Achievements are done: their copy above was approved in M3 to M6) (for example "Things I've Built", "My Journey So Far", "Quest Completed"). Each page's milestone transcribes that copy here for Aryan's approval before it is rendered.
 
 ## Contact ✅
 
@@ -169,6 +172,6 @@ The page references added on 27 Nov 2026 (`docs/references/02-about.png` to `05-
 
 Resolved in M0: the tech-stack list, the public status of the KAVACH and PaySetu repos, DigiVault as the hackathon project, and the leadership dates (not shown).
 
-Resolved on 27 Nov 2026: the resume PDF (supplied, publication approved), the achievement date (September 2026) and the About copy (row 2, approved for M3). Remaining rows keep their original numbers.
+Resolved on 27 Nov 2026: the resume PDF (supplied, publication approved), the achievement date (September 2026, since refined to 26–27 September 2026 from the certificate) and the About copy (row 2, approved for M3). Remaining rows keep their original numbers.
 
 KAVACH and PaySetu live-demo links stay excluded until verified. DigiVault attribution and other project-specific decisions are deferred to the Projects milestone (M4).

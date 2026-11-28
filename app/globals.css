@@ -344,13 +344,14 @@
     );
   }
   /*
-   * Desktop: About, Projects and Experience are each viewport-sized below
+   * Desktop: About, Projects, Experience and Achievements are each viewport-sized below
    * the sticky header, so an anchor jump shows the whole composition.
    */
   @media (width >= 1024px) {
     .about-section,
     .projects-section,
-    .experience-section {
+    .experience-section,
+    .achievements-section {
       display: flex;
       flex-direction: column;
       min-height: calc(100svh - var(--header-h));
@@ -715,6 +716,8 @@
     position: relative;
     margin-top: max(-80px, -16vw);
     pointer-events: none;
+    /* Achievements follows (M6): the scene's bottom dissolves into the sky. */
+    --env-fade-bottom: var(--seam-fade);
   }
   .experience-scene__img {
     display: block;
@@ -738,6 +741,189 @@
         linear-gradient(180deg, transparent 0%, black 32%),
         linear-gradient(90deg, black 36%, transparent 58%);
       mask-composite: intersect;
+    }
+  }
+
+  /*
+   * Achievements (ref 05-achievements.png). One golden-line card with stepped
+   * pixel corners and a dark navy gradient fill. The trophy artwork's alpha
+   * was keyed against that exact gradient (scripts/extract-trophy-art.mjs),
+   * so it sits straight on the fill. Below lg the trophy leads the card at
+   * full width and the information follows, centred; from lg (1024px) the
+   * trophy stands on the left half's floor and the information fills the
+   * right half, in the reference proportions (1170u wide, ~470u tall).
+   */
+  .achievement-card-slot {
+    margin-inline: auto;
+    width: min(100%, 640px);
+    filter: drop-shadow(
+      0 max(6px, calc(var(--u) * 10)) max(12px, calc(var(--u) * 24))
+        color-mix(in srgb, var(--color-ink) 45%, transparent)
+    );
+  }
+  .achievement-card {
+    --s: max(4px, calc(var(--u) * 5));
+    --line: max(2px, calc(var(--u) * 3));
+    --box-outline: var(--color-gold-border);
+    --box-fill: linear-gradient(
+      180deg,
+      var(--color-achievement-top),
+      var(--color-achievement-bottom)
+    );
+    display: flex;
+    flex-direction: column;
+  }
+  .achievement-trophy {
+    position: relative;
+    margin: var(--line) var(--line) 0;
+    line-height: 0;
+  }
+  .achievement-trophy__img {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+  .achievement-grass {
+    display: none;
+  }
+  .achievement-card__info {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: max(8px, calc(var(--u) * 10)) max(20px, calc(var(--u) * 40))
+      max(28px, calc(var(--u) * 34));
+  }
+
+  /* Ribbon: its text size follows its own width (container query units). */
+  .award-ribbon {
+    position: relative;
+    container-type: inline-size;
+    width: min(100%, max(340px, calc(var(--u) * 500)));
+  }
+  .award-ribbon__art {
+    display: block;
+    width: 100%;
+    height: auto;
+    overflow: visible;
+    filter: drop-shadow(0 2px 3px rgb(0 0 0 / 0.35));
+  }
+  .award-ribbon__sparkles {
+    filter: drop-shadow(0 0 1.5px var(--color-gold));
+  }
+  .award-ribbon__label {
+    position: absolute;
+    /* The band in the art: x 9–91, y 11–32 of a -13 0 126 40 viewBox. */
+    left: calc(22 / 126 * 100%);
+    width: calc(82 / 126 * 100%);
+    top: calc(11 / 40 * 100%);
+    height: calc(21 / 40 * 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0;
+    font-family: var(--font-pixel);
+    font-size: 6.4cqw;
+    line-height: 1;
+    white-space: nowrap;
+    color: var(--color-gold-ink);
+    text-shadow: 0 0.09em 0
+      color-mix(in srgb, var(--color-gold-light) 55%, transparent);
+  }
+
+  .achievement-event {
+    margin-top: max(14px, calc(var(--u) * 16));
+    font-family: var(--font-sans);
+    font-weight: 800;
+    font-size: max(22px, calc(var(--u) * 40));
+    line-height: 1.12;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+  }
+  .achievement-track {
+    margin-top: max(8px, calc(var(--u) * 8));
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: max(14px, calc(var(--u) * 20));
+    line-height: 1.2;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--color-gold-light);
+  }
+  .achievement-location {
+    margin-top: max(14px, calc(var(--u) * 14));
+    display: inline-flex;
+    align-items: center;
+    gap: max(8px, calc(var(--u) * 14));
+    border: max(2px, calc(var(--u) * 3)) solid
+      color-mix(in srgb, var(--color-cream) 88%, transparent);
+    border-radius: max(12px, calc(var(--u) * 26));
+    padding: max(7px, calc(var(--u) * 7)) max(16px, calc(var(--u) * 32));
+    font-family: var(--font-sans);
+    font-weight: 700;
+    font-size: max(15px, calc(var(--u) * 25));
+    line-height: 1.1;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-cream);
+  }
+  .achievement-location svg {
+    color: var(--color-lime);
+  }
+  .achievement-date {
+    margin-top: max(10px, calc(var(--u) * 10));
+    font-family: var(--font-sans);
+    font-weight: 500;
+    font-size: max(14px, calc(var(--u) * 20));
+    line-height: 1.2;
+    letter-spacing: 0.04em;
+    color: color-mix(in srgb, var(--color-cream) 80%, transparent);
+  }
+  .achievement-card__action {
+    margin-top: max(16px, calc(var(--u) * 16));
+  }
+
+  @media (width >= 1024px) {
+    .achievement-card-slot {
+      width: min(100%, calc(var(--u) * 1170));
+    }
+    .achievement-card {
+      display: block;
+      min-height: calc(var(--u) * 470);
+    }
+    /* Trophy: the left 57% (667u of 1170u), standing on the card's floor.
+       Its top edge (the faint light rays) fades, so a taller card never
+       shows where the artwork starts. */
+    .achievement-trophy {
+      position: absolute;
+      left: var(--line);
+      bottom: var(--line);
+      width: calc(57% - var(--line));
+      margin: 0;
+      mask-image: linear-gradient(180deg, transparent 0, black 16%);
+    }
+    .achievement-grass {
+      display: block;
+      position: absolute;
+      right: var(--line);
+      bottom: var(--line);
+      width: calc(var(--u) * 163);
+      line-height: 0;
+    }
+    .achievement-grass__img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    .achievement-card__info {
+      min-height: calc(var(--u) * 470);
+      width: 44.5%;
+      margin-left: 47.5%;
+      justify-content: center;
+      padding: calc(var(--u) * 22) 0 calc(var(--u) * 28);
     }
   }
 

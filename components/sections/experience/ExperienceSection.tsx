@@ -17,7 +17,7 @@ export function ExperienceSection() {
   const { eyebrow, heading, subtitle, internship } = experienceSection;
   return (
     <>
-      <LandscapeFooter wide className="hidden lg:block" />
+      <LandscapeFooter wide fadeBottom className="hidden lg:block" />
       <section
         aria-labelledby="experience-heading"
         className="relative z-10 mx-auto w-full max-w-[calc(var(--u)*1436+2*var(--frame-pad-x))] px-[var(--frame-pad-x)] pt-[max(16px,calc(var(--u)*14))] lg:pb-[max(32px,calc(var(--u)*90))]"

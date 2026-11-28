@@ -174,7 +174,7 @@ The approach is static, has no blur, needs no images, works in every browser and
 
 Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2` + `ArrowRight` (Explore My World), `ArrowRight` (Let's Build).
 
-**Still to build:** `SceneLayer`, `InventoryTile`, `ProjectCard`, `TimelineEntry`, `AchievementBadge` and `PortalScene`, each in its own milestone. There's also a footer: the reference shows none on Home, so the decision is deferred to the other page references **[verify]**.
+**Still to build:** `SceneLayer`, `InventoryTile`, `ProjectCard`, `TimelineEntry` and `PortalScene`, each in its own milestone. There's also a footer: the reference shows none on Home, so the decision is deferred to the other page references **[verify]**.
 
 ## 6. Page layouts
 
@@ -184,7 +184,7 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 - **640–1279:** brand + Let's Build + menu button.
 - **<640:** brand + menu button. Let's Build moves inside the menu.
 - **Sticky** (continuous page, M3 revision): one header for the whole page, `position: sticky` at the top of the viewport inside the frame. At the top of the page it is transparent over Home's sky, exactly as in the reference; once the page scrolls it shows a solid sky panel (`--color-scene-top` at 94%, a faint frame-line edge and a soft shadow) so it stays legible over the sections beneath. Its height is the `--header-h` token (padding + 48px menu button below xl, padding + 61u CTA from xl).
-- Links: Home → `/#home`, About → `/#about`, Projects → `/#projects`, Experience → `/#experience`; Achievements and Contact keep their routes until those sections are built. The logo goes to `/#home`. The active item follows the section in view.
+- Links: Home → `/#home`, About → `/#about`, Projects → `/#projects`, Experience → `/#experience`, Achievements → `/#achievements`; Contact keeps its route until that section is built. The logo goes to `/#home`. The active item follows the section in view.
 
 ### Home `/`
 
@@ -206,7 +206,7 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 
 ### Continuous page (M3 revision, 27 Nov 2026)
 
-- **Order:** Home, About & Tech Stack, Projects, Experience (built), then Achievements and Contact as they are built. All on `/`; see ARCHITECTURE.md §2b.
+- **Order:** Home, About & Tech Stack, Projects, Experience, Achievements (built), then Contact as it is built. All on `/`; see ARCHITECTURE.md §2b.
 - **One frame** around the whole scrolling document (rounded at the very top and bottom), **one sticky header**, sections transparent over **one continuous sky**: the frame's vertical gradient (`scene-top → scene-mid → scene-low`) spans the whole page and the sun bloom stays in the first viewport. No per-section boxes or repeated frames.
 - **Environmental blending (reusable; M3 refinement, 27 Nov 2026).** The page must read as one world, never as stacked pages. Three rules, used for every section boundary:
   1. **One sky.** Sections and seams are transparent (no backgrounds of their own); only the frame paints the sky. Nothing may fade _to a colour_: decorative art fades _to transparency_, so the shared sky shows through and there is no colour break. **The sky never stretches with the page** (fixed in M4): the frame gradient spans `--sky-span` (desktop: exactly the approved M3 header + Home + seam + About; below lg: 2240px, the measured M3 phone pages) and then holds `scene-low`; the gutter gradient on `<body>` spans the same plus the gutters and holds `gutter-low`. Adding a section can't recolour the ones above (Home and About are pixel-identical to M3 after M4).
@@ -247,12 +247,23 @@ Icons in buttons (Lucide): `FileText` + `ArrowUpRight` (View Resume), `Gamepad2`
 - **Landscape:** a third copy of the shared `LandscapeFooter`, `wide` variant (scaled 1.35× from the bottom-right corner) so the right side has rolling ground under the card and it doesn't read as a repeat of Projects; desktop only (below lg the scene fills that role). Projects' landscape now also dissolves at its bottom (`fadeBottom`) into the Projects→Experience `SectionSeam`.
 - **Measured:** `tests/e2e/experience.spec.ts` (copy, one card, logo, tags, layouts at 1920–1024, 768 and phones, redirect, nav, axe) and the Projects→Experience seam in `transition.spec.ts`.
 
-Still unchanged from the brief **[verify against their references]**:
+**Achievements `#achievements` (M6, implemented against `references/05-achievements.png`)**
 
-- **Achievements:** the single featured 1st Place.
+- **Content:** one achievement, exactly as the original certificate supports it (CONTENT.md): 1st Place, Web3 & Privacy Track, Build for Billions Hackathon, NITK Surathkal, 26–27 September 2026. Never an "overall win": the track label sits directly under the event name.
+- **Heading group (centred):** eyebrow ACHIEVEMENTS (Lexend 700, 19u, 0.3em), "Quest Completed" (`PixelHeading` size `feature`, 44u, mixed case, green extrusion) and the `PixelDivider` (620u). Two original pixel clouds beside the heading and a small one lower right (`PixelClouds`, SVG, desktop only, static).
+- **Card** (`AchievementCard`, an `<article>`): the notched `.pixel-box` shape with a thin golden line (`--color-gold-border`, 3u, corner step 5u) over a dark navy vertical gradient (`--color-achievement-top` → `-bottom`, measured from the mockup), soft drop shadow. 1170u wide, ~470–520u tall.
+  - **Trophy** (`AchievementTrophy`): the golden voxel trophy with laurels, stone pedestal and grassy platform on the left 57% of the card, standing on its floor, plus a grass chunk in the bottom-right corner. Both are transparent derivatives of the supplied mockup keyed against the card gradient (ASSETS.md), so they sit straight on the fill with no rectangle; the faint light rays at the top fade out so a taller card never shows where the art starts.
+  - **Information** (right 44.5%, centred): the golden **ribbon** (`AwardRibbon`: swallow-tailed band, crown and two sparkle pairs as one decorative inline SVG in the gold tokens; "1st Place" as real Press Start 2P text in `--color-gold-ink`, sized by the ribbon's own width via container query units), the event (Lexend 800, 40u, capitals, two lines), the track (Lexend 700, 20u, 0.14em, `--color-gold-light`), the location badge (cream 3u outline pill, lime map pin, 25u capitals), the date (Lexend 500, 20u, cream 80%) and **View Certificate** (lime primary `PixelButton`, size `md`, document-badge icon and ↗ arrow, ≥44px).
+- **Gold tokens** (`styles/tokens.css`, used only here): `gold #fdc82d`, `gold-light #ffe27a`, `gold-shade #d4901a`, `gold-deep #8b5a0e`, `gold-ink #2b1a04`, `gold-border #f6e7a4`; plus `cloud` and `cloud-shade`. No neon glows and no continuous animation: the sparkles and rays are static.
+- **Responsive:** from lg (1024px) two columns in the reference proportions, scaled by `--u` (checked 1024, 1280, 1440, 1512, 1672, 1920). Below lg the trophy leads the card at full width (never cropped), then the information stacks centred (ribbon ≥340px wide where there is room, event ≥22px, other text ≥14px). The card is at most 640px wide on tablets, full width on phones, and grows with its content; nothing is squeezed into one screen below lg.
+- **Environment:** `LandscapeFooter` (default framing) runs along the bottom, dissolving at its top into the shared sky; Achievements is the last section built, so it meets the frame's rounded bottom (no bottom fade yet). Experience's lantern scene and wide landscape now dissolve at their bottoms into the Experience→Achievements `SectionSeam`.
+- **Measured:** `tests/e2e/achievements.spec.ts` (copy, one entry, track-specific wording, trophy loading, certificate link, new tab, byte-identical PNG, redirect, nav, layouts at 1920–1024, 768 and phones, gold tokens, axe) and the Experience→Achievements seam in `transition.spec.ts`.
+
+Still unchanged from the brief **[verify against their reference]**:
+
 - **Contact:** "Let's Build Together", three link buttons and a portal scene. No form.
 
-Achievements and Contact are still heading-only stubs.
+Contact is still a heading-only stub.
 
 ## 7. Content density
 

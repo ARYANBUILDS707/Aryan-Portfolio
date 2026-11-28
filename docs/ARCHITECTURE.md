@@ -21,9 +21,8 @@ The repository root is `aryan-portfolio/` (git remote `https://github.com/ARYANB
 │   ├── layout.tsx            # <html>, fonts, SiteFrame, header, footer, metadata base
 │   ├── page.tsx              # THE continuous portfolio: Home, About … as PortfolioSection blocks
 │   ├── projects/[slug]/page.tsx  # DEFERRED until the six main pages are done
-│   ├── achievements/page.tsx # placeholder routes, same rule
-│   ├── contact/page.tsx
-│   │                         # /about, /projects, /experience → 308 → /#… (next.config.ts)
+│   ├── contact/page.tsx      # placeholder route, same rule
+│   │                         # /about, /projects, /experience, /achievements → 308 → /#… (next.config.ts)
 │   ├── not-found.tsx
 │   ├── icon.png  apple-icon.png  opengraph-image.png
 │   ├── sitemap.ts  robots.ts
@@ -83,13 +82,13 @@ The repository root is `aryan-portfolio/` (git remote `https://github.com/ARYANB
 
 ## 2b. Continuous page: how it is built (M3 revision, 27 Nov 2026)
 
-- **Composition.** `app/page.tsx` renders `PortfolioSection` blocks in order (`#home`, `#about`, `#projects`, `#experience`; later `#achievements`, `#contact`). A block is a positioned, transparent container with `data-section` (for tracking), `tabIndex={-1}` (focus target) and `scroll-margin-top: var(--header-h)`. The landmark `<section>`s and headings live in each block's own components. **No empty placeholder blocks**: a section joins the page only when it is built. A `SectionSeam` (open sky, `--seam-gap`) separates consecutive blocks, and each block's decorative art dissolves into the shared sky with `.env-fade` (DESIGN.md §6, environmental blending).
+- **Composition.** `app/page.tsx` renders `PortfolioSection` blocks in order (`#home`, `#about`, `#projects`, `#experience`, `#achievements`; later `#contact`). A block is a positioned, transparent container with `data-section` (for tracking), `tabIndex={-1}` (focus target) and `scroll-margin-top: var(--header-h)`. The landmark `<section>`s and headings live in each block's own components. **No empty placeholder blocks**: a section joins the page only when it is built. A `SectionSeam` (open sky, `--seam-gap`) separates consecutive blocks, and each block's decorative art dissolves into the shared sky with `.env-fade` (DESIGN.md §6, environmental blending).
 - **One frame, one header.** `SiteFrame` wraps the whole document (one rounded frame, top to bottom). `SiteHeader` is `position: sticky; top: 0` inside it (the frame's `overflow: clip` does not create a scroll container, so sticky works). Its height is the `--header-h` token, computed exactly from its padding and tallest control, so CSS can size sections and offset anchors with no layout shift. `HeaderScrollState` sets `data-scrolled` on `<html>` after scrolling; the header then shows a solid sky panel.
 - **Home stays viewport-relative.** `#home` is exactly the first viewport below the header (`100svh − gutter − border − header`). The desktop scene box is one window tall (`100svh`), positioned from the Home block, never from the document; the portrait scene is in flow at the block's bottom.
 - **Navigation.** Section links are `/#home`, `/#about`; the logo goes to `/#home`, Explore My World to `/#about`. On the root page `SectionNavigation` handles plain clicks on such links (capture phase, so Next's `<Link>` stands down): native `history.pushState` (Next's router stays in sync; back/forward restore the scroll position), `scrollIntoView()` (honours `scroll-margin-top`; smooth via CSS `scroll-behavior`, instant under `prefers-reduced-motion`), and focus moves to the section. Next's own same-page hash scroll was not used because it skips targets that are already partly visible. From other routes, section links are normal Next navigations to `/` with a hash.
 - **Active section.** `ActiveSectionProvider` runs one `IntersectionObserver` with a 1px line at 40% of the viewport (`rootMargin: -40% 0px -60% 0px`); the block crossing it is active. `NavLinks` marks section links active only on `/`, route links only on their route.
-- **Routes.** `/about` → `/#about`, `/projects` → `/#projects` and `/experience` → `/#experience` (M5) redirect permanently (308) in `next.config.ts`, so old links and bookmarks land on the section. `/achievements` and `/contact` keep their placeholder routes until their milestone moves them onto the page; then their nav hrefs change to `/#<id>` and the route redirects the same way.
-- **Project details (M4).** "View Project" opens a native modal `<dialog>` inside the card (`ProjectDetails`, a small client component) instead of a `/projects/[slug]` route: the reader stays on the continuous page, and the browser provides focus containment, Esc and an inert background; focus returns to the trigger. Dialog content is server-rendered (in the HTML, hidden until opened) and its artwork loads lazily. Detail routes remain an option (M6b) only if content outgrows a dialog.
+- **Routes.** `/about` → `/#about`, `/projects` → `/#projects`, `/experience` → `/#experience` (M5) and `/achievements` → `/#achievements` (M6) redirect permanently (308) in `next.config.ts`, so old links and bookmarks land on the section. `/contact` keeps its placeholder route until its milestone moves it onto the page; then their nav hrefs change to `/#<id>` and the route redirects the same way.
+- **Project details (M4).** "View Project" opens a native modal `<dialog>` inside the card (`ProjectDetails`, a small client component) instead of a `/projects/[slug]` route: the reader stays on the continuous page, and the browser provides focus containment, Esc and an inert background; focus returns to the trigger. Dialog content is server-rendered (in the HTML, hidden until opened) and its artwork loads lazily. Detail routes remain an option (M7b) only if content outgrows a dialog.
 - **Content.** `content/projects.ts` (typed by `ProjectsSectionContent`) holds every project string, URL and detail; components hold none. Artwork is mapped by slug in `components/sections/projects/projectArt.ts`.
 - **Headings.** One `h1` for the page (the Home name). Each later section's title is an `h2`; sub-sections use `h3`.
 - **No libraries** were added: IntersectionObserver, the History API and CSS do it all. No scroll snapping, no hidden overflow.
@@ -132,7 +131,7 @@ Checked against the installed 16.4.6 config schema and the docs bundled with tha
 
 - **Removed** `cacheComponents` (the schema default is `false`), `partialPrefetching`, and `experimental.agentFeedback`. Without them, all routes prerender as static (`○`), which matches AD-2.
 - **Kept** the `@tailwindcss/turbopack` CSS loader rule. Tailwind needs it.
-- **Added** `images.formats` (AVIF, WebP), `poweredByHeader: false`, and security headers: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and a CSP with only `frame-ancestors 'none'`. The full CSP is tuned in M8.
+- **Added** `images.formats` (AVIF, WebP), `poweredByHeader: false`, and security headers: `X-Content-Type-Options`, `Referrer-Policy`, `Permissions-Policy`, and a CSP with only `frame-ancestors 'none'`. The full CSP is tuned in M9.
 
 ## 4. Content model (sketch)
 

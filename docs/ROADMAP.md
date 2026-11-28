@@ -10,11 +10,12 @@ Build one milestone at a time. A milestone is **done** only when its acceptance 
 | M2  | Home                                              | M1, home art, resume PDF                      | ✅ Done (27 Nov 2026) |
 | M3  | About                                             | M1, tech-stack list, about art                | ✅ Done (27 Nov 2026) |
 | M4  | Projects                                          | M1, approved project content, 3 illustrations | ✅ Done (27 Nov 2026) |
-| M5  | Experience (Achievements follows separately)      | M1, experience art                            | 🟡 Awaiting review    |
-| M6  | Contact                                           | M1, portal art                                |                       |
-| M7  | Motion polish                                     | M2–M6                                         |                       |
-| M8  | QA: accessibility, performance, SEO, cross-device | M7                                            |                       |
-| M9  | Launch on Vercel                                  | M8, domain                                    |                       |
+| M5  | Experience                                        | M1, experience art                            | ✅ Done (28 Nov 2026) |
+| M6  | Achievements                                      | M1, trophy art, certificate                   | 🟡 Awaiting review    |
+| M7  | Contact                                           | M1, portal art                                |                       |
+| M8  | Motion polish                                     | M2–M7                                         |                       |
+| M9  | QA: accessibility, performance, SEO, cross-device | M8                                            |                       |
+| M10 | Launch on Vercel                                  | M9, domain                                    |                       |
 
 ## M0 — Scaffold and tooling ✅
 
@@ -50,7 +51,7 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - ✅ **Hero scaling** (27 Nov 2026): one reference unit `--u` (fit 1672×941) replaces the vw clamps, so the hero no longer freezes at 1672px on large monitors.
 - ✅ **Responsive desktop composition** (27 Nov 2026): 16:9 and wider keep `cover`/right-centre; taller laptop windows width-fit the painting, bottom-anchored, with a seamless CSS sky strip, and the hero follows with a capped lag (DESIGN.md §6 Home). Regression tests at 2560×1440, 1920×1080, 1672×941, 1512×982, 1440×900, 1366×768, 1280×800, 1280×720 and 1280×1024; live-resize sweep clean; screenshots in `docs/screenshots/m2-responsive/`. No separate laptop artwork.
 - ✅ **Mobile and tablet** (27 Nov 2026): `home-scene-mobile.png` (1007×1562) integrated under the hero on phones and tablet portrait (in flow, sky top tucked behind the hero, no crop or stretch); tablet landscape (1024px+) reuses the desktop scene, with exact-proportion CTAs. Each device downloads only its own artwork. Regression tests for phones, 768×1024, 820×1180, 1024×768 and 1180×820; screenshots in `docs/screenshots/m2-mobile-tablet/`. No dedicated tablet artwork.
-- ⏸ **Deferred:** a 3840×2160 re-export of `home-scene.png` for sharper 1920px+ displays, and a 1290×2000 re-export of `home-scene-mobile.png` (track in M8).
+- ⏸ **Deferred:** a 3840×2160 re-export of `home-scene.png` for sharper 1920px+ displays, and a 1290×2000 re-export of `home-scene-mobile.png` (track in M9).
 - Optional ambient layers (clouds, small islands, petals, shimmer) use CSS keyframes and are disabled under reduced motion. Not started: animation is out of scope until approved.
 - ✅ **View Resume** (27 Nov 2026): the PDF is published (approved), `resumeHref` is set in `content/site.ts`, and `tests/e2e/home.spec.ts` covers the new-tab link and the PDF response.
 - ✅ Cleanup (27 Nov 2026): hero and stub copy moved to `content/home.ts` and `content/pages.ts`; remaining raw hex moved into tokens (`lib/theme.ts` for the meta theme colour).
@@ -76,10 +77,10 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - ✅ Accepted (technically) by Aryan, 27 Nov 2026; the unused mockup `public/images/projects/image.png` removed. Details copy stays 📝 draft until final content approval.
 - ✅ Tests: `tests/e2e/projects.spec.ts` (copy, artwork, GitHub links, dialog, layouts, navigation, redirect, axe), About→Projects seam in `transition.spec.ts`; screenshots in `docs/screenshots/m4-projects/`.
 - ⏳ Open: Aryan's role per project and approval of the details copy (CONTENT.md row 3); PaySetu live demo stays excluded until its sign-in issue is verified fixed.
-- The same section recipe applies to M5 (Experience, Achievements) and M6 (Contact; the Let's Build CTA then targets `/#contact`).
+- The same section recipe applied to M5 (Experience) and M6 (Achievements) and applies to M7 (Contact; the Let's Build CTA then targets `/#contact`).
 - **Accept:** FR-PRJ-1–4, TR-3 (no placeholder links), every claim traceable to CONTENT.md, and Aryan's visual approval.
 
-## M5 — Experience 🟡 Implemented, awaiting review (28 Nov 2026)
+## M5 — Experience ✅ Done (accepted by Aryan, 28 Nov 2026)
 
 - ✅ `#experience` block after Projects (`PortfolioSection` + `SectionSeam`); Experience nav → `/#experience`; `/experience` → 308 → `/#experience`; placeholder route removed.
 - ✅ **Decision (Aryan, 28 Nov 2026): only the Dhyana internship is shown**; the Social Media Head / THE BIG O / Tech Habba content is not on the site. One card, composition rebalanced (scene left, card right on desktop; card then scene on tablet portrait and phones).
@@ -89,33 +90,39 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - ✅ **Refinement (28 Nov 2026):** View Certificate button (approved, unmodified PDF in `public/certificates/`, new tab, ≥44px) under the tags; the logo is now a transparent derivative set into the stone face with a soft local glow instead of a white box. Tests extended (certificate link, PDF status/type, new tab, logo asset, no backing box); screenshots in `docs/screenshots/m5-experience-refined/`.
 - **Accept:** FR-EXP-1–3, FR-NAV-6, and Aryan's visual approval.
 
-## M5b — Achievements
+## M6 — Achievements 🟡 Implemented, awaiting review (28 Nov 2026)
 
-- A single featured achievement.
-- **Accept:** FR-ACH-1. No fourth-place content anywhere.
+- ✅ `#achievements` block after Experience (`PortfolioSection` + `SectionSeam`); Achievements nav → `/#achievements`; `/achievements` → 308 → `/#achievements`; placeholder route removed.
+- ✅ **One achievement only**, exactly as the original certificate supports it: **1st Place, Web3 & Privacy Track, Build for Billions Hackathon, NITK Surathkal, 26–27 September 2026.** Never an "overall hackathon win". Typed content in `content/achievements.ts`.
+- ✅ Card recreated from `references/05-achievements.png`: thin golden line with stepped corners, dark navy gradient fill, golden voxel trophy left (two-column from lg, stacked below), golden ribbon with crown and sparkles right, event, track, location badge, date and **View Certificate**. Components: `AchievementsSection`, `AchievementCard`, `AchievementTrophy`, `AwardRibbon` (+ decorative `PixelClouds`). New gold tokens in `styles/tokens.css`.
+- ✅ Artwork: `trophy.png` is a full UI mockup, so it is never shown. A transparent trophy scene and a grass chunk were **derived from it** (`scripts/extract-trophy-art.mjs`, colour-to-alpha against the card fill); ribbon, crown, sparkles and clouds are original inline SVG; all text is real HTML.
+- ✅ Certificate: the original `nitk-surathkal.png` (2500×1768, byte-identical, moved to `public/certificates/`) opens in a new tab; publication approved by Aryan's M6 instruction.
+- ✅ Environment: Experience's bottom now dissolves into the new seam; Achievements reuses `LandscapeFooter` (meets the frame's rounded bottom). Fixed-span sky unchanged; earlier sections unchanged.
+- ✅ Tests: `tests/e2e/achievements.spec.ts`, Experience→Achievements seam in `transition.spec.ts`; screenshots in `docs/screenshots/m6-achievements/`.
+- **Accept:** FR-ACH-1–3, FR-NAV-6, and Aryan's visual approval.
 
-## M6 — Contact
+## M7 — Contact
 
 - Portal scene, heading, and three contact links. No form.
 - **Accept:** FR-CON-1, `mailto:` correct, portal glow static under reduced motion.
 
-## M6b — Project detail routes (deferred)
+## M7b — Project detail routes (deferred)
 
-- `/projects/[slug]` with `generateStaticParams`, and 404 for unknown slugs. Starts only after M2–M6 are complete and the detail content is approved.
+- `/projects/[slug]` with `generateStaticParams`, and 404 for unknown slugs. Starts only after M2–M7 are complete and the detail content is approved.
 - **Accept:** FR-PRJ-3.
 
-## M7 — Motion polish
+## M8 — Motion polish
 
 - Page entrance staggers (CSS `@starting-style`, or Motion if orchestration is needed). Optional pointer parallax on Home (desktop only, Motion).
 - **Accept:** TR-5. Motion code only in client leaves. JS budget (NFR-PERF-3) still met.
 
-## M8 — QA
+## M9 — QA
 
 - axe on every route and viewport. Keyboard walkthrough. 200% zoom and 320px reflow. Lighthouse mobile on a preview deployment. Safari and iOS check. Metadata, OG, sitemap and robots. Security headers.
 - Deferred from M2: swap in a 3840×2160 re-export of `home-scene.png` (current 1672×941 is soft at 2560×1440) and a 1290×2000 re-export of `home-scene-mobile.png` (current 1007×1562) if they have been delivered. No code change needed.
 - **Accept:** every NFR is met or explicitly waived in writing.
 
-## M9 — Launch
+## M10 — Launch
 
 - Vercel project, production domain, `metadataBase`. Final content sign-off against CONTENT.md (no 📝 or ❓ items left on rendered content).
-- **Accept:** the production URL passes the M8 checks.
+- **Accept:** the production URL passes the M9 checks.

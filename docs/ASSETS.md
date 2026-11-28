@@ -70,7 +70,7 @@ The earlier `about-island.png` / CSS inventory-tile plan is superseded by the M3
 | `digivault.png` | 1672×941, 2.35 MB        | PNG    | no    | Stone courthouse with golden scales of justice                             | ✅ Delivered, used                  |
 | `paysetu.png`   | 1672×941, 2.18 MB        | PNG    | no    | Merchant shop with a green-striped awning and a receipt with a green check | ✅ Delivered, used                  |
 
-A stray full-page Projects UI mockup (`image.png`) was removed on 27 Nov 2026 at Aryan's request; it was never used. Served through `next/image` (AVIF/WebP, responsive `sizes`): on the cards at 16:9 with `object-fit: cover` (no distortion), in the details dialog at full width. The originals are unchanged. Project screenshots for detail pages remain optional (M6b).
+A stray full-page Projects UI mockup (`image.png`) was removed on 27 Nov 2026 at Aryan's request; it was never used. Served through `next/image` (AVIF/WebP, responsive `sizes`): on the cards at 16:9 with `object-fit: cover` (no distortion), in the details dialog at full width. The originals are unchanged. Project screenshots for detail pages remain optional (M7b).
 
 ### Experience (`public/images/experience/`) ✅ (M5, 28 Nov 2026)
 
@@ -85,12 +85,21 @@ A stray full-page Projects UI mockup (`image.png`) was removed on 27 Nov 2026 at
 
 **Logo treatment (refined, 28 Nov 2026).** No transparent version was supplied, so `dhyana-logo-transparent.png` was derived from the original by _colour-to-alpha against white_: each pixel gets the least opacity that reproduces it exactly over white, and its colour is un-blended accordingly. That removes the white background without a hard cut-out edge, keeps the anti-aliasing, and keeps the emblem's own colours, proportions and pale leaf. Near-white noise (< 6/255) is dropped, then the image is cropped to the emblem and the DHYANA wordmark (+2px). Nothing was redrawn or upscaled. On the card the emblem sits straight on the tile's stone face, centred, at 94% of the face height, with **no backing box**. Its navy figure and green wordmark are dark on dark stone, so a soft elliptical cream glow (a radial gradient that fades to nothing, no edge) lights the stone behind it, and a 1px cream drop-shadow lifts its outline. The original `dhyana-logo.png` is kept unaltered and no longer rendered. A higher-resolution original would sharpen the emblem on 2×/3× screens.
 
-### Achievements (`public/images/achievements/`)
+### Achievements (`public/images/achievements/`) ✅ (M6, 28 Nov 2026)
 
-| File                     | Size (px) | Format | Alpha | Notes                                                                     | Status   |
-| ------------------------ | --------- | ------ | ----- | ------------------------------------------------------------------------- | -------- |
-| `achievement-trophy.png` | 900×900   | PNG    | yes   | A voxel trophy or podium with "1" block. No event logos unless permitted. | Missing  |
-| `achievement-island.png` | 1600×1000 | PNG    | yes   | _Optional:_ the island the trophy stands on                               | Optional |
+| File                     | Size (px)        | Format | Alpha | Notes                                                                                                                                                                   | Status                    |
+| ------------------------ | ---------------- | ------ | ----- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------------------------- |
+| `trophy.png`             | 1671×941, 2.6 MB | PNG    | no    | **A complete UI mockup** (nav, heading, card, text, button, clouds, trees baked in), not an isolated trophy. Never rendered or used as a background; kept as the source | ✅ Delivered, source only |
+| `trophy-scene.png`       | 619×423, 439 KB  | PNG    | yes   | Derived from `trophy.png`: the golden trophy, laurels, stone pedestal and left grass platform only, transparent. Used                                                   | ✅ Derived, used          |
+| `trophy-grass-right.png` | 162×98, 25 KB    | PNG    | yes   | Derived from `trophy.png`: the small grass chunk of the card's bottom-right corner. Used from lg                                                                        | ✅ Derived, used          |
+
+**Derivation** (`scripts/extract-trophy-art.mjs`, re-runnable): the mockup's card interior is a dark navy vertical gradient (`#012543` at the top to `#03365e` at the bottom, measured on navy-only pixels). Each pixel gets the least opacity that reproduces it exactly over that gradient (_colour-to-alpha_), so the navy becomes transparent and the golden glow becomes soft translucent gold. Pixels that are only shadowed or slightly lighter navy count as background (one-sided, so the glow stays), tiny disconnected specks are dropped, and the ragged edge of the faint halo is softened. The mockup's cream card border, stepped corners, sparkles, ribbon, crown, text, location badge and button are excluded by crop and erase rectangles, so **no text or UI from the mockup is used**. The card's CSS fill uses the same two gradient stops (`--color-achievement-top`/`-bottom` in `styles/tokens.css`); if they change, re-run the script.
+
+**Original SVG, no assets:** the ribbon, crown, sparkles (`AwardRibbon`) and the pixel clouds (`PixelClouds`) are drawn in code from the gold and cloud tokens. Their text is real HTML.
+
+**Certificate** (`public/certificates/nitk-surathkal.png`): the original supplied image, **2500×1768** PNG (3.3 MB), published byte-identically (SHA-256 `1818a499…f4d8`; the test compares the served bytes with this file). It was supplied as `public/images/achievements/nitk-surathkal.PNG` and moved (not altered) to the path used for the Dhyana certificate; the page links to it and never embeds it.
+
+Limits: the trophy is a 619px-wide extraction from a 1671px mockup (soft, AI-painted pixel art), shown at about 667px at the 1672 reference, so it is slightly soft above 1920px and on 2×/3× screens; a larger trophy render would fix it. The mockup's side trees, cliff and mountains are not extracted (they sit on a sky gradient that cannot be keyed out cleanly); the shared `landscape-footer.png` provides the mountains, forest and terrain instead.
 
 ### Contact (`public/images/contact/`)
 
@@ -157,7 +166,7 @@ No separate laptop artwork is needed or planned.
 
 **Tablets reuse the two paintings** (no dedicated tablet artwork): landscape tablets (1024px+, wider than tall) get the desktop scene with the desktop rules; portrait tablets get the portrait scene. Each device downloads exactly one of the two files.
 
-**Actual resolution, improvement deferred.** The delivered `home-scene.png` is **1672×941** (PNG, ≈16:9), not the 3840×2160 specified above. It is shown 1:1 at 1672px, upscaled ×1.15 at 1920×1080 and ×1.53 at 2560×1440, where it looks slightly soft. Accepted for M2. **Deferred:** a 3840×2160 re-export of the same painting (identical composition, top ≈5% plain sky) can be dropped in later with no code change; track it in M8 QA.
+**Actual resolution, improvement deferred.** The delivered `home-scene.png` is **1672×941** (PNG, ≈16:9), not the 3840×2160 specified above. It is shown 1:1 at 1672px, upscaled ×1.15 at 1920×1080 and ×1.53 at 2560×1440, where it looks slightly soft. Accepted for M2. **Deferred:** a 3840×2160 re-export of the same painting (identical composition, top ≈5% plain sky) can be dropped in later with no code change; track it in M9 QA.
 
 ### Delivery
 
@@ -178,6 +187,6 @@ No separate laptop artwork is needed or planned.
 - **Still needed:** the Contact reference mockup, plus mobile references if they exist.
 - **About:** ✅ complete (cabin, tile, shared landscape).
 - **Projects:** ✅ complete (three illustrations; the shared landscape, mirrored).
-- **Blocking per page:** Achievements (trophy), Contact (portal). Experience art was delivered for M5. These page plans may move to the same full-scene approach once their references arrive.
+- **Blocking per page:** Contact (portal). Experience art was delivered for M5 and Achievements art for M6. These page plans may move to the same full-scene approach once their references arrive.
 - **Shared:** app icons and the OG image. The shared clouds, mountains and islands become optional if each scene is a full illustration.
 - **Built in code (no artwork needed):** the brand bracket SVG, pixel buttons and tiles, the frame, sky gradients and the portal glow.

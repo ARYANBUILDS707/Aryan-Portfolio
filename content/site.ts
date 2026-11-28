@@ -15,7 +15,7 @@ export const site: SiteContent = {
     { label: "About", href: "/#about" },
     { label: "Projects", href: "/#projects" },
     { label: "Experience", href: "/#experience" },
-    { label: "Achievements", href: "/achievements" },
+    { label: "Achievements", href: "/#achievements" },
     { label: "Contact", href: "/contact" },
   ],
   cta: { label: "Let’s Build", href: "/contact" },

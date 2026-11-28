@@ -44,7 +44,7 @@ export interface PageCopy {
   heading: string;
 }
 
-export type PageKey = "achievements" | "contact";
+export type PageKey = "contact";
 
 /** Logos available for tech tiles (components/sections/about/TechLogo.tsx). */
 export type TechLogoKey =
@@ -159,4 +159,38 @@ export interface ExperienceSectionContent {
   heading: string;
   subtitle: string;
   internship: Internship;
+}
+
+export interface Achievement {
+  /** Placement, shown on the golden ribbon. */
+  award: string;
+  event: string;
+  /** The track the placement was won in (never an overall win). */
+  track: string;
+  /** Host venue, shown in the location badge. */
+  location: string;
+  /** Event days: two machine-readable days sharing one display string. */
+  date: {
+    start: { label: string; dateTime: string };
+    end: { label: string; dateTime: string };
+    /** Separator between the two, e.g. an en dash. */
+    separator: string;
+  };
+  /**
+   * The original certificate in /public. Omit it while the file is missing
+   * or its publication is not approved: "View Certificate" is then not
+   * rendered (no placeholder links).
+   */
+  certificate?: {
+    href: InternalHref;
+    label: string;
+    /** Full link name; "(opens in a new tab)" is appended automatically. */
+    accessibleName: string;
+  };
+}
+
+export interface AchievementsSectionContent {
+  eyebrow: string;
+  heading: string;
+  achievement: Achievement;
 }

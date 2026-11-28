@@ -33,6 +33,28 @@
   --color-frame-line: #92e9fd; /* ref: frame border core */
 
   /*
+   * Achievements "quest reward" gold (ref 05-achievements.png): the golden
+   * trophy, ribbon, crown and sparkles. Used only in that section; sampled
+   * from the trophy artwork (cup #fdc82d, bevel #ffe27a, shade #d4901a).
+   */
+  --color-gold: #fdc82d;
+  --color-gold-light: #ffe27a;
+  --color-gold-shade: #d4901a;
+  --color-gold-deep: #8b5a0e;
+  --color-gold-ink: #2b1a04; /* ref: lettering on the ribbon */
+  --color-gold-border: #f6e7a4; /* ref: thin golden card line */
+  /*
+   * The achievement card's dark navy fill is a vertical gradient measured
+   * from the mockup. The trophy artwork's transparency was keyed against it
+   * (scripts/extract-trophy-art.mjs), so the art only blends if these match.
+   */
+  --color-achievement-top: #012543;
+  --color-achievement-bottom: #03365e;
+  /* Pixel clouds (ref 05-achievements.png): white with a periwinkle shade. */
+  --color-cloud: #f4f4ff;
+  --color-cloud-shade: #b9bdf2;
+
+  /*
    * Third-party technology logo colours (Simple Icons brand hex) for the
    * About tech tiles. Next.js and Prisma ship dark marks; on the dark stone
    * tiles they use their official light variant (cream).

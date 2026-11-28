@@ -3,18 +3,18 @@ import { expect, test } from "@playwright/test";
 
 /** M1 layout shell: navigation, mobile menu, links, accessibility. */
 
-/** Nav targets: sections of the continuous page, then routes still separate. */
+/** Nav targets: sections of the continuous page, then routes still separate (Contact). */
 const NAV = [
   { label: "Home", path: "/#home" },
   { label: "About", path: "/#about" },
   { label: "Projects", path: "/#projects" },
   { label: "Experience", path: "/#experience" },
-  { label: "Achievements", path: "/achievements" },
+  { label: "Achievements", path: "/#achievements" },
   { label: "Contact", path: "/contact" },
 ] as const;
 
-/** Every distinct document (About, Projects, Experience are sections of "/"). */
-const ROUTES = ["/", "/achievements", "/contact"];
+/** Every distinct document (About … Achievements are sections of "/"). */
+const ROUTES = ["/", "/contact"];
 
 for (const path of ROUTES) {
   test(`${path} has one h1 and no WCAG A/AA axe violations`, async ({
@@ -123,8 +123,8 @@ test.describe("mobile navigation", () => {
     await page.goto("/");
     await page.getByRole("button", { name: "Open menu" }).click();
     const dialog = page.getByRole("dialog", { name: "Site menu" });
-    await dialog.getByRole("link", { name: "Achievements" }).click();
-    await expect(page).toHaveURL("/achievements");
+    await dialog.getByRole("link", { name: "Contact" }).click();
+    await expect(page).toHaveURL("/contact");
     await expect(dialog).toBeHidden();
   });
 

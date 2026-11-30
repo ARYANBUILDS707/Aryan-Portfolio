@@ -1,5 +1,6 @@
 import Image from "next/image";
 import scene from "@/public/images/experience/experience-scene.png";
+import { SceneAmbient } from "@/components/scene/SceneAmbient";
 
 /*
  * Decorative Experience scene (experience-scene.png, 1122×1402): the
@@ -23,6 +24,8 @@ export function ExperienceScene() {
         sizes="(min-width: 1024px) 50vw, 100vw"
         className="experience-scene__img"
       />
+      {/* The lantern's warm glow and a few rising embers. */}
+      <SceneAmbient scene="lantern" />
     </div>
   );
 }

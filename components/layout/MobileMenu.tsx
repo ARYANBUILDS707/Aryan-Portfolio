@@ -7,6 +7,7 @@ import { site } from "@/content/site";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { SocialLinks } from "@/components/ui/SocialLinks";
 import { HeaderCta } from "./HeaderCta";
+import { MotionToggle } from "./MotionToggle";
 import { NavLinks } from "./NavLinks";
 
 /**
@@ -82,6 +83,7 @@ export function MobileMenu() {
           {/* Contact's only link: right under the five sections, in reach
               without scrolling on every phone. */}
           <HeaderCta className="self-start" />
+          <MotionToggle variant="labelled" className="self-start sm:hidden" />
 
           <SocialLinks className="mt-auto" />
         </div>

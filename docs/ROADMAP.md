@@ -2,20 +2,20 @@
 
 Build one milestone at a time. A milestone is **done** only when its acceptance criteria pass and `lint`, `typecheck`, `build` and the relevant Playwright specs are green (TR-7).
 
-| #   | Milestone                                                | Depends on                                    | Status                             |
-| --- | -------------------------------------------------------- | --------------------------------------------- | ---------------------------------- |
-| M-1 | Project foundation and documentation                     | —                                             | ✅ Done (26 Nov 2026)              |
-| M0  | Scaffold and tooling                                     | M-1                                           | ✅ Done (26 Nov 2026)              |
-| M1  | Design tokens, fonts, layout shell                       | M0, reference mockups                         | ✅ Done (26 Nov 2026)              |
-| M2  | Home                                                     | M1, home art, resume PDF                      | ✅ Done (27 Nov 2026)              |
-| M3  | About                                                    | M1, tech-stack list, about art                | ✅ Done (27 Nov 2026)              |
-| M4  | Projects                                                 | M1, approved project content, 3 illustrations | ✅ Done (27 Nov 2026)              |
-| M5  | Experience                                               | M1, experience art                            | ✅ Done (28 Nov 2026)              |
-| M6  | Achievements                                             | M1, trophy art, certificate                   | ✅ Done (28 Nov 2026)              |
-| M7  | Contact, footer, final navigation                        | M1, Contact mockup                            | 🟡 Awaiting review                 |
-| M8  | Motion polish (M8.1 entrances, M8.2 hover, M8.3 ambient) | M2–M7                                         | 🟡 M8.1 done; M8.2 awaiting review |
-| M9  | QA: accessibility, performance, SEO, cross-device        | M8                                            |                                    |
-| M10 | Launch on Vercel                                         | M9, domain                                    |                                    |
+| #   | Milestone                                                | Depends on                                    | Status                                  |
+| --- | -------------------------------------------------------- | --------------------------------------------- | --------------------------------------- |
+| M-1 | Project foundation and documentation                     | —                                             | ✅ Done (26 Nov 2026)                   |
+| M0  | Scaffold and tooling                                     | M-1                                           | ✅ Done (26 Nov 2026)                   |
+| M1  | Design tokens, fonts, layout shell                       | M0, reference mockups                         | ✅ Done (26 Nov 2026)                   |
+| M2  | Home                                                     | M1, home art, resume PDF                      | ✅ Done (27 Nov 2026)                   |
+| M3  | About                                                    | M1, tech-stack list, about art                | ✅ Done (27 Nov 2026)                   |
+| M4  | Projects                                                 | M1, approved project content, 3 illustrations | ✅ Done (27 Nov 2026)                   |
+| M5  | Experience                                               | M1, experience art                            | ✅ Done (28 Nov 2026)                   |
+| M6  | Achievements                                             | M1, trophy art, certificate                   | ✅ Done (28 Nov 2026)                   |
+| M7  | Contact, footer, final navigation                        | M1, Contact mockup                            | 🟡 Awaiting review                      |
+| M8  | Motion polish (M8.1 entrances, M8.2 hover, M8.3 ambient) | M2–M7                                         | 🟡 M8.1–M8.2 done; M8.3 awaiting review |
+| M9  | QA: accessibility, performance, SEO, cross-device        | M8                                            |                                         |
+| M10 | Launch on Vercel                                         | M9, domain                                    |                                         |
 
 ## M0 — Scaffold and tooling ✅
 
@@ -119,7 +119,7 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 
 ## M8 — Motion polish
 
-### M8.1 — Scroll reveal and entrance animations ✅ Done (reviewed by Aryan, 29 Nov 2026; not yet committed)
+### M8.1 — Scroll reveal and entrance animations ✅ Done (committed as f2db5f4)
 
 - ✅ Reusable system: an inline `<head>` bootstrap (`lib/reveal.ts`) + one IntersectionObserver + CSS transitions/keyframes (`app/globals.css` "Reveal"), timings centralised in `styles/tokens.css`. No new dependency, no client component, Motion still unused. Details: DESIGN.md §8a, ARCHITECTURE.md AD-5.
 - ✅ Home: a CSS load sequence (7 steps, 900ms) that never waits for hydration; the art and header are not animated.
@@ -128,7 +128,7 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - ✅ Tests: `tests/e2e/reveal.spec.ts` (bootstrap, tokens, no-JS, Home sequence and controls, card/tile stagger, phones without stagger, all sections end visible and in place, revealed layout = approved layout, CLS 0 and no horizontal overflow while revealing, plays once, direct anchor, nav + back/forward, keyboard focus, reduced motion). Layout and click tests in the section specs now measure the final layout (`tests/e2e/helpers.ts` `finalLayout`), which reveal.spec proves identical to the revealed one. Settled screenshots: `docs/screenshots/m8-1-reveal/` (47 of 49 views pixel-identical to M7; one 1px scroll offset, one image-resampling difference).
 - **Accept:** TR-5, NFR-A11Y-5, NFR-PERF-3/6, and Aryan's review in a browser.
 
-### M8.2 — Microinteractions and interactive UI refinement 🟡 Implemented, awaiting review (29 Nov 2026)
+### M8.2 — Microinteractions and interactive UI refinement ✅ Done (committed with M8.1 as f2db5f4)
 
 - ✅ Shared CSS interaction layer (`app/globals.css` "Interactions") with `--ix-*` tokens; movement on inner elements via `translate`/`scale`, so it never conflicts with the M8.1 reveal transforms. No dependency, no JS.
 - ✅ Pixel buttons (lift, brighter fill, directional arrow nudge; press sinks and flattens the bevel), navigation underline (grows into the active link, hover preview), tech tiles (rise, highlight, logo emphasis; still informational), project cards (lift, border/shadow, contained 1.03 zoom), project dialog (220ms fade-and-settle in and out, native behaviour kept), experience tags (tint only), achievement card (golden line warms), contact cards (border, lift, icon nudge; focus border).
@@ -136,9 +136,14 @@ Completed 26 Nov 2026, against `docs/references/home-desktop.png`:
 - ✅ Tests: `tests/e2e/interactions.spec.ts`. Screenshots: `docs/screenshots/m8-2-interactions/` (rest/hover/press/focus/dialog at 1440, 1512 and 390).
 - **Accept:** FR-MOT-4–6, NFR-A11Y-2/5/7, and Aryan's review in a browser.
 
-### M8.3 — Environmental animation (not started)
+### M8.3 — Minecraft environmental animations 🟡 Implemented, awaiting review (29 Nov 2026)
 
-- Cloud drift, waterfall shimmer, cherry petals, portal energy and lantern flicker (static or hidden under reduced motion). Optional pointer parallax on Home (desktop only).
+- ✅ Ambient system: decorative layers (`components/scene`) from measured artwork-relative coordinates, CSS keyframes (opacity/transform), `--ambient-*` tokens, an inline bootstrap (`lib/ambient.ts`) that runs only on-screen layers, freezes them in hidden tabs, and never shows them without JS or under reduced motion.
+- ✅ Effects: Home waterfall highlights and cherry petals; cabin windows and lanterns; KAVACH shield, DigiVault doorway and lanterns, PaySetu shopfront; Experience lantern glow and embers; trophy glint, sparkles and crown glow; the living portal (swirl, halo, lanterns, sparks). Fewer particles on phones.
+- ✅ Pause motion / Resume motion control (header from sm, mobile menu), remembered; hidden under reduced motion.
+- ✅ Omitted for lack of isolated layers (ASSETS.md §2b): drifting clouds, bobbing islands, sprite-animated water; atmospheric motes left out for restraint.
+- ✅ Tests: `tests/e2e/ambient.spec.ts`; `settle()` now ignores infinite loops. Screenshots: `docs/screenshots/m8-3-environment/`.
+- **Accept:** FR-MOT-7–9, NFR-A11Y-5, NFR-PERF-1/3, and Aryan's review in a browser.
 
 ## M9 — QA
 

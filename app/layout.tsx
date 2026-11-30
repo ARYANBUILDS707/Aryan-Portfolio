@@ -8,6 +8,7 @@ import { SiteHeader } from "@/components/layout/SiteHeader";
 import { SkipLink } from "@/components/layout/SkipLink";
 import { site } from "@/content/site";
 import { pixelFont, sansFont } from "@/lib/fonts";
+import { AMBIENT_SCRIPT } from "@/lib/ambient";
 import { REVEAL_SCRIPT } from "@/lib/reveal";
 import { THEME_COLOR } from "@/lib/theme";
 import "./globals.css";
@@ -40,6 +41,8 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
          * without IntersectionObserver.
          */}
         <script dangerouslySetInnerHTML={{ __html: REVEAL_SCRIPT }} />
+        {/* Ambient environment bootstrap (lib/ambient.ts), same rules. */}
+        <script dangerouslySetInnerHTML={{ __html: AMBIENT_SCRIPT }} />
       </head>
       {/*
        * suppressHydrationWarning: browser extensions (e.g. ColorZilla's

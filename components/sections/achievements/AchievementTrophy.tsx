@@ -1,6 +1,7 @@
 import Image from "next/image";
 import grassRight from "@/public/images/achievements/trophy-grass-right.png";
 import trophy from "@/public/images/achievements/trophy-scene.png";
+import { SceneAmbient } from "@/components/scene/SceneAmbient";
 
 /*
  * Decorative trophy scene of the achievement card (ref 05-achievements.png):
@@ -27,6 +28,8 @@ export function AchievementTrophy() {
           sizes="(min-width: 1024px) 40vw, 640px"
           className="achievement-trophy__img"
         />
+        {/* An occasional shimmer across the cup and a few sparkles. */}
+        <SceneAmbient scene="trophy" maskSrc={trophy.src} />
       </div>
       <div aria-hidden="true" className="achievement-grass">
         <Image

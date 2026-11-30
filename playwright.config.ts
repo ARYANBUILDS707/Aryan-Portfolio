@@ -15,6 +15,14 @@ export default defineConfig({
   ],
   use: {
     baseURL,
+    /*
+     * Feature specs run against the static design, as a visitor who chose
+     * Pause motion: headless Chromium composites in software, so the endless
+     * M8.3 ambient loops would only add CPU contention and timing noise.
+     * tests/e2e/ambient.spec.ts runs with motion on and covers how the
+     * ambient layers interact with the page.
+     */
+    storageState: "tests/e2e/motion-paused.json",
     trace: "retain-on-failure",
     screenshot: "only-on-failure",
   },

@@ -14,7 +14,9 @@ export async function finalLayout(page: Page): Promise<void> {
 }
 
 /**
- * Waits until no CSS animation or transition is running on the page. A few
+ * Waits until no finite CSS animation or transition (reveals, hover and
+ * press feedback, dialog fades) is running on the page; the endless ambient
+ * loops are ignored. A few
  * frames first, so reveals the observer is about to start (its callback,
  * then one frame) are already running when the check begins.
  */
@@ -29,6 +31,10 @@ export async function settle(page: Page): Promise<void> {
       }),
   );
   await page.waitForFunction(() =>
-    document.getAnimations().every((a) => a.playState !== "running"),
+    document
+      .getAnimations()
+      // Ambient loops (M8.3) never end: only finite motion has to settle.
+      .filter((a) => a.effect?.getTiming().iterations !== Infinity)
+      .every((a) => a.playState !== "running"),
   );
 }

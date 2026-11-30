@@ -1,6 +1,7 @@
 import { getImageProps } from "next/image";
 import { DESKTOP_SCENE_QUERY } from "@/lib/scene";
 import homeScene from "@/public/images/home/home-scene.png";
+import { SceneAmbient } from "@/components/scene/SceneAmbient";
 
 /** 1×1 transparent GIF: where no scene source matches, nothing loads. */
 export const EMPTY_IMAGE =
@@ -41,6 +42,8 @@ export function HomeScene() {
         />
         <img {...img} src={EMPTY_IMAGE} alt="" className="home-scene__image" />
       </picture>
+      {/* Waterfall highlights and cherry petals, on the painting's own box. */}
+      <SceneAmbient scene="home" className="ambient--home-art" />
     </div>
   );
 }

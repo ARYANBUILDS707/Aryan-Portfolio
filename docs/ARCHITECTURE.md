@@ -31,6 +31,7 @@ The repository root is `aryan-portfolio/` (git remote `https://github.com/ARYANB
 │   │                         # PortfolioSection, SectionSeam, ActiveSectionProvider, SectionNavigation,
 │   │                         # HeaderScrollState, SiteFooter
 │   ├── ui/                   # PixelButton, PixelHeading, PixelDivider, SocialLinks, BrandMark, LandscapeFooter
+│   ├── scene/                # SceneAmbient + ambientScenes (M8.3 decorative ambient layers)
 │   └── sections/             # section compositions (one folder per section)
 │       ├── home/  about/  projects/  experience/  achievements/  contact/
 ├── content/                  # typed, centralised content (mirrors docs/CONTENT.md)
@@ -43,6 +44,7 @@ The repository root is `aryan-portfolio/` (git remote `https://github.com/ARYANB
 │   ├── scene.ts              # media queries choosing the Home artwork
 │   ├── sections.ts           # sectionIdOf(): "/#about" → "about"
 │   ├── reveal.ts             # scroll-reveal bootstrap (inline <head> script) + reveal props (M8.1)
+│   ├── ambient.ts            # ambient bootstrap (inline <head> script) + Pause motion state (M8.3)
 │   ├── metadata.ts           # buildMetadata() helper
 │   ├── theme.ts              # THEME_COLOR for <meta theme-color> (mirrors --color-gutter)
 │   └── cn.ts                 # className join helper (no extra dependency)
@@ -94,6 +96,7 @@ The repository root is `aryan-portfolio/` (git remote `https://github.com/ARYANB
 - **Content.** `content/projects.ts` (typed by `ProjectsSectionContent`) holds every project string, URL and detail; components hold none. Artwork is mapped by slug in `components/sections/projects/projectArt.ts`. `content/contact.ts` takes its three URLs from `site.social`, so every contact link on the site comes from one list.
 - **Headings.** One `h1` for the page (the Home name). Each later section's title is an `h2`; sub-sections use `h3`.
 - **No libraries** were added: IntersectionObserver, the History API and CSS do it all. No scroll snapping, no hidden overflow.
+- **Ambient environment (M8.3).** `components/scene/SceneAmbient.tsx` (server component) renders one decorative layer per painting from `components/scene/ambientScenes.ts` (artwork-relative coordinates). `lib/ambient.ts` adds a second inline `<head>` bootstrap: `data-ambient="on"` unless reduced motion, `data-motion="paused"` from localStorage, one IntersectionObserver toggling `data-ambient-active` per layer (off-screen layers paused), `data-tab-hidden` on visibility change, and a MutationObserver for client navigations. `MotionToggle` is the only client part (a `useSyncExternalStore` leaf). CSS in `app/globals.css` ("Ambient") with `--ambient-*` tokens. Test helper `settle()` ignores infinite animations.
 - **Microinteractions (M8.2).** Pure CSS in `app/globals.css` ("Interactions") with `--ix-*` tokens; no JS, no client component. Two independent motion layers: reveals animate `transform` on wrappers; interactions animate `translate` / `scale` on inner elements (`.pixel-box`, `.project-card`, `.project-card__art`, `.tech-tile__body`, `.contact-card`), so they never overwrite each other. Hover rules sit under `@media (hover: hover) and (pointer: fine)`. The project dialog animates with `@starting-style` and `transition-behavior: allow-discrete` on `display`/`overlay`, so the native `<dialog>` keeps all of its behaviour. `NavLinks` renders its indicator with the `.nav-indicator` class and `data-active`.
 - **Scroll reveals (M8.1).** `app/layout.tsx` inlines `REVEAL_SCRIPT` (from `lib/reveal.ts`) as the first thing in `<head>`; `<html>` has `suppressHydrationWarning` for the `data-reveal` attribute it sets. The script only reads and writes `data-*` attributes React never renders (`data-revealed`, `data-reveal-step`), so hydration is unaffected and no client component is involved. Server components opt in with `data-reveal` / `data-reveal-group` / `data-intro` (shared components take typed `reveal` / `intro` props via `revealAttrs()`). A MutationObserver picks up elements added by client navigation. Tests that measure layout call `finalLayout()` (`tests/e2e/helpers.ts`), which switches reveals off; `reveal.spec.ts` proves the revealed layout is identical.
 

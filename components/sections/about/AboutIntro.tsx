@@ -3,6 +3,7 @@ import { about } from "@/content/about";
 import { PixelHeading } from "@/components/ui/PixelHeading";
 import cabin from "@/public/images/about/about-cabin.png";
 import { SignatureQuote } from "./SignatureQuote";
+import { SceneAmbient } from "@/components/scene/SceneAmbient";
 
 /*
  * About upper section (02-about.png, 1672px): cabin card 620u wide at the
@@ -20,7 +21,7 @@ export function AboutIntro() {
     >
       <div
         data-reveal="left"
-        className="overflow-hidden rounded-[max(20px,calc(var(--u)*40))] border-[max(3px,calc(var(--u)*4))] border-cream shadow-[0_max(4px,calc(var(--u)*8))_max(10px,calc(var(--u)*24))_color-mix(in_srgb,var(--color-ink)_45%,transparent)]"
+        className="relative overflow-hidden rounded-[max(20px,calc(var(--u)*40))] border-[max(3px,calc(var(--u)*4))] border-cream shadow-[0_max(4px,calc(var(--u)*8))_max(10px,calc(var(--u)*24))_color-mix(in_srgb,var(--color-ink)_45%,transparent)]"
       >
         <Image
           src={cabin}
@@ -30,6 +31,8 @@ export function AboutIntro() {
           fetchPriority="high"
           className="block h-auto w-full"
         />
+        {/* Warm flicker in the windows and lanterns. */}
+        <SceneAmbient scene="cabin" />
       </div>
 
       <div data-reveal="right" className="min-w-0">

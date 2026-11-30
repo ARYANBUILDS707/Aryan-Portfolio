@@ -50,6 +50,19 @@
    */
   --color-achievement-top: #012543;
   --color-achievement-bottom: #03365e;
+  /*
+   * Ambient light colours (M8.3), sampled from the paintings they sit on:
+   * warm window/lantern light, KAVACH's cyan shield, the portal's purple,
+   * cherry petals, waterfall highlights and pale motes.
+   */
+  --color-ambient-warm: #ffc35c;
+  --color-ambient-ember: #ffb347;
+  --color-ambient-cyan: #5fe3ff;
+  --color-ambient-purple: #b45cff;
+  --color-ambient-violet: #e2b8ff;
+  --color-ambient-petal: #ffa8d6;
+  --color-ambient-water: #effcff;
+
   /* Pixel clouds (ref 05-achievements.png): white with a periwinkle shade. */
   --color-cloud: #f4f4ff;
   --color-cloud-shade: #b9bdf2;
@@ -196,6 +209,24 @@
   --ix-nudge: 3px; /* directional arrows */
   --ix-zoom: 1.03; /* project illustrations, contained */
   --ix-dialog-scale: 0.97; /* dialog open/close */
+
+  /*
+   * Ambient environment (M8.3; components/scene, app/globals.css "Ambient").
+   * Slow, looping, opacity/transform only; positions are artwork-relative
+   * (components/scene/ambientScenes.ts) and distances are in container units
+   * of each painting (cqw/cqh), so effects stay on their objects at any size.
+   */
+  --ambient-flicker: 3.8s; /* warm windows and lanterns */
+  --ambient-breathe: 4.6s; /* shield, portal halo, crown */
+  --ambient-stream: 1.6s; /* waterfall highlights, one tile */
+  --ambient-fall: 13s; /* cherry petals */
+  --ambient-rise: 6.5s; /* embers, motes, portal particles */
+  --ambient-swirl: 26s; /* portal energy, one turn */
+  --ambient-twinkle: 7s; /* trophy sparkles, mostly at rest */
+  --ambient-sweep: 9s; /* trophy shimmer, mostly at rest */
+  --ambient-glow-min: 0.45;
+  --ambient-glow-max: 0.85;
+  --ambient-particle-opacity: 0.85;
 
   /* Home's load sequence: seven steps, done in under a second (6 × 70 + 480). */
   --reveal-intro-duration: 480ms;

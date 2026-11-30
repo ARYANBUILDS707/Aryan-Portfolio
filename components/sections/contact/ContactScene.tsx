@@ -1,5 +1,6 @@
 import Image from "next/image";
 import portal from "@/public/images/contact/contact-portal-scene.png";
+import { SceneAmbient } from "@/components/scene/SceneAmbient";
 
 /*
  * Decorative Contact scene: the stone portal with purple energy, lanterns,
@@ -23,6 +24,9 @@ export function ContactScene() {
         sizes="(min-width: 1024px) 46vw, 100vw"
         className="contact-scene__img"
       />
+      {/* The portal comes alive: swirling energy, its halo, rising sparks
+          and the frame lanterns' flicker, all within the portal area. */}
+      <SceneAmbient scene="portal" />
     </div>
   );
 }

@@ -40,7 +40,8 @@ function revealBootstrap(): void {
     if (!ready) delete root.dataset.reveal;
   }, 3000);
 
-  const PENDING = "[data-reveal]:not([data-revealed])";
+  // `:not(html)`: <html data-reveal="on"> is the switch, never a target.
+  const PENDING = "[data-reveal]:not(html):not([data-revealed])";
   const MAX_STEP = 9;
 
   function init(): void {

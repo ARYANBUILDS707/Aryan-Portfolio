@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import { SceneAmbient } from "@/components/scene/SceneAmbient";
 
 /** Four-point sparkle centred on 0,0 (radius 5 before scaling). */
 const SPARKLE =
@@ -111,6 +112,8 @@ export function AwardRibbon({ children, className }: AwardRibbonProps) {
         </g>
       </svg>
       <p className="award-ribbon__label">{children}</p>
+      {/* A soft glow swelling around the crown. */}
+      <SceneAmbient scene="crown" className="ambient--unclipped" />
     </div>
   );
 }

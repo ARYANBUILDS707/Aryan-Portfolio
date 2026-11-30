@@ -2,6 +2,7 @@ import { getImageProps } from "next/image";
 import { PORTRAIT_SCENE_QUERY } from "@/lib/scene";
 import homeSceneMobile from "@/public/images/home/home-scene-mobile.png";
 import { EMPTY_IMAGE } from "./HomeScene";
+import { SceneAmbient } from "@/components/scene/SceneAmbient";
 
 /*
  * Home portrait scene (docs/ASSETS.md §2a, home-scene-mobile.png, 1007×1562),
@@ -31,6 +32,7 @@ export function HomeScenePortrait() {
           <source media={PORTRAIT_SCENE_QUERY} srcSet={srcSet} sizes="100vw" />
           <img {...img} src={EMPTY_IMAGE} alt="" className="object-cover" />
         </picture>
+        <SceneAmbient scene="homePortrait" />
       </div>
     </div>
   );

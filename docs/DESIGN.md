@@ -289,15 +289,15 @@ Section components (M2–M7) live with their sections under `components/sections
 
 ## 8. Motion
 
-| Effect                                                 | Technique                                              | Reduced motion    |
-| ------------------------------------------------------ | ------------------------------------------------------ | ----------------- |
-| Castle island / small islands idle float (4–8px, 5–8s) | CSS keyframes, staggered phases                        | Static            |
-| Cloud drift                                            | CSS keyframes (transform only)                         | Static            |
-| Waterfall shimmer                                      | CSS `steps()` sprite or background-position            | Static frame      |
-| Cherry petals                                          | CSS keyframes on 4–6 small sprites                     | Hidden            |
-| Button press and hover (**M8.2, built**)               | CSS transitions, `--ix-*` tokens (§8b)                 | Colour only       |
-| Scroll reveals and Home entrance (**M8.1, built**)     | CSS transitions/keyframes + one IntersectionObserver   | None, all visible |
-| Pointer parallax on Home art                           | Motion (`useReducedMotion`), desktop fine pointer only | Disabled          |
+| Effect                                             | Technique                                              | Reduced motion    |
+| -------------------------------------------------- | ------------------------------------------------------ | ----------------- |
+| Castle island / small islands idle float           | Needs isolated island layers (not available; see §8c)  | —                 |
+| Cloud drift                                        | CSS keyframes (transform only)                         | Static            |
+| Waterfall shimmer                                  | CSS `steps()` sprite or background-position            | Static frame      |
+| Cherry petals                                      | CSS keyframes on 4–6 small sprites                     | Hidden            |
+| Button press and hover (**M8.2, built**)           | CSS transitions, `--ix-*` tokens (§8b)                 | Colour only       |
+| Scroll reveals and Home entrance (**M8.1, built**) | CSS transitions/keyframes + one IntersectionObserver   | None, all visible |
+| Pointer parallax on Home art                       | Motion (`useReducedMotion`), desktop fine pointer only | Disabled          |
 
 Animate only `transform` and `opacity`. Never loop motion on text. Nothing flashes more than 3 times per second. No scroll-jacking. A global `prefers-reduced-motion` rule shortens every animation and transition to 0.01ms. Milestones: **M8.1** entrances (done), **M8.2** hover and microinteractions, **M8.3** ambient/environmental effects (clouds, waterfall shimmer, petals, portal energy, lanterns).
 
@@ -377,6 +377,34 @@ Animate only `transform` and `opacity`. Never loop motion on text. Nothing flash
 | Experience tags (informational)                                               | Faint cream tint only                                                                                                                                             | Not focusable, no pointer cursor                                                                                                                                    |
 | Achievement card                                                              | The golden line warms to `gold-light`                                                                                                                             | —                                                                                                                                                                   |
 | Contact cards                                                                 | Border brightens to the frame line, lighter fill, 2px lift, icon nudges up and scales 1.08                                                                        | Focus: the same border and fill, no movement                                                                                                                        |
+
+### 8c. Ambient environment (M8.3, 29 Nov 2026)
+
+**System.** Decorative layers over the paintings (`components/scene/SceneAmbient.tsx`), driven by one table of **artwork-relative** coordinates measured on the production assets (`components/scene/ambientScenes.ts`: grid overlays plus pixel classification of the water, the portal's purple and the lights). Each layer is exactly its painting's box with `container-type: size`, so positions are percentages of the painting and travel is in `cqw`/`cqh`: effects stay on their objects at every size. Home's desktop painting is width-fitted to the window (cover on 16:9 and wider, centred; contain on taller windows, bottom-anchored), so its layer is drawn as that box (`.ambient--home-art`). CSS keyframes animate opacity and transform only; no canvas, WebGL or library.
+
+**Run rules** (`lib/ambient.ts`, inline in `<head>`): layers are displayed only with `<html data-ambient="on">` (never without JS or under reduced motion) and not while the visitor has paused motion; each layer runs only while near the viewport (`data-ambient-active`, one IntersectionObserver) and everything freezes while the tab is hidden. Paused or reduced, the layers do not exist: the page is the approved static artwork (tested pixel-for-pixel).
+
+**Tokens** (`styles/tokens.css`): `--ambient-flicker` 3.8s, `--ambient-breathe` 4.6s, `--ambient-stream` 1.6s, `--ambient-fall` 13s, `--ambient-rise` 6.5s, `--ambient-swirl` 26s, `--ambient-twinkle` 7s (lit ~1s of it), `--ambient-sweep` 9s (moving ~2s of it); glow opacity 0.45–0.85, particles 0.85; colours `--color-ambient-*` sampled from the paintings.
+
+| Section      | Effect (implemented)                                                                                                                                                                                                               | Elements (desktop / phone) |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------- |
+| Home         | Falling light dashes inside both painted waterfalls (clipped to each fall, faded at both ends); cherry petals drifting down from the canopy and swaying                                                                            | 7 / 5                      |
+| About        | Warm, irregular flicker in the three lit windows and both wall lanterns of the cabin                                                                                                                                               | 5                          |
+| Projects     | KAVACH: the cyan shield breathes; DigiVault: doorway and lanterns flicker; PaySetu: the shopfront panes flicker. Inside each illustration; they zoom with it on hover                                                              | 1 + 3 + 3                  |
+| Experience   | The hanging lantern's warm halo flickers; a few embers rise from it                                                                                                                                                                | 4 / 3                      |
+| Achievements | An occasional soft glint across the trophy cup (masked by the art's own alpha, feathered); three pixel sparkles twinkle now and then; the ribbon's crown glows softly                                                              | 5                          |
+| Contact      | **The portal lives:** a slow purple swirl inside the opening only (feathered, low strength, the painted spiral stays crisp), a gentle halo, the frame lanterns' flicker and rising violet sparks within and just around the portal | 12 / 8                     |
+
+At most ~17 loops run at once on desktop (10 on phones), since only on-screen layers run. Measured (headless Chromium, production build): idle on the portal 60 fps on desktop and on a Pixel 7 with 4× CPU throttling; full-page scroll on a phone at 4× throttling 60 fps with and without ambient; desktop synthetic scroll average frame 19.7 ms with ambient vs 17.9 ms paused (long frames within noise). No layout shift, no overflow.
+
+**Pause motion** (WCAG 2.2.2): `MotionToggle`, a square secondary pixel button (Pause / Play icon, named "Pause motion" / "Resume motion") before Let's Build in the header from `sm`, and a labelled button under Let's Build in the mobile menu. It removes every ambient layer and remembers the choice (localStorage, applied before paint). It is not a navigation link, it does not affect entrances or hover feedback, and it is hidden under reduced motion (nothing to pause).
+
+**Omitted, with reasons** (see ASSETS.md "Ambient layers" for what would enable them):
+
+- Drifting clouds on Home: the sky already has painted clouds; new ones would duplicate them and cross the quiet text zone.
+- Floating-island bob, castle or character motion: painted into the composite; moving them needs isolated layers and a painting without them.
+- Atmospheric motes on Home: tried in planning, left out for restraint (the hero already has petals and water movement).
+- Any whole-painting movement, parallax or pointer tracking: excluded by design.
 
 ## 9. Responsive breakpoints
 

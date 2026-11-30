@@ -188,6 +188,19 @@ No separate laptop artwork is needed or planned.
   - Clean alpha edges (no halos) on the transparent layers.
   - No duplicates between the painting and the layers.
 
+## 2b. Ambient layers (M8.3)
+
+The M8.3 effects are built in code over the existing paintings (no new artwork, nothing regenerated or overwritten). These effects were **not** implemented because they need separate layers that do not exist yet:
+
+| Effect                     | Asset needed                                                                                                      | Format                         |
+| -------------------------- | ----------------------------------------------------------------------------------------------------------------- | ------------------------------ |
+| Drifting Home clouds       | `home-cloud-01.png` … `-04.png` (≈600×200) **and** a `home-scene.png` re-export with the painted clouds removed   | PNG, transparent, no halo      |
+| Bobbing floating islands   | `home-island-small-left.png`, `home-island-small-right.png` (positions in §2a) **and** a painting without them    | PNG, transparent, 2–4% padding |
+| A truly animated waterfall | `home-waterfall-shimmer.png`, 8-frame sprite aligned to the painted falls (the current effect is a light overlay) | PNG sprite                     |
+| Portal energy frames       | Optional `contact-portal-energy.png` (transparent, the opening only), if a hand-animated loop is wanted           | PNG / sprite                   |
+
+Until then, nothing is moved that is painted into a composite.
+
 ## 3. Summary of gaps
 
 - **M2 (Home scene):** `home-scene.png` ✅ delivered (1672×941; 3840×2160 re-export deferred). `home-scene-mobile.png` ✅ delivered (1007×1562; a 1290×2000 re-export would sharpen 430px phones at 3× and tablet portrait, deferred with the desktop re-export). No tablet artwork needed. The ambient layers are optional. The resume PDF is delivered and **View Resume** is live.

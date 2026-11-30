@@ -1688,6 +1688,380 @@
   }
 }
 
+/* ---------- Ambient environment (M8.3) ----------
+ * Decorative layers over the paintings (components/scene/SceneAmbient,
+ * coordinates in ambientScenes.ts, timings in the --ambient-* tokens).
+ * - Displayed only with <html data-ambient="on"> (lib/ambient.ts: never
+ *   without JS or under reduced motion) and not while the visitor has paused
+ *   motion (data-motion="paused"): otherwise the layers do not exist, so the
+ *   page is exactly the approved static artwork.
+ * - Each layer is exactly its painting's box (container-type: size), so
+ *   positions (%) and travel (cqw/cqh) are artwork-relative at every size.
+ * - Running only while on screen (data-ambient-active) and while the tab is
+ *   visible; opacity and transform keyframes only; aria-hidden and
+ *   pointer-events: none; no blur or filter animation.
+ */
+@layer components {
+  .ambient {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    display: none;
+    overflow: clip;
+    pointer-events: none;
+    container-type: size;
+  }
+  html[data-ambient="on"]:not([data-motion="paused"]) .ambient {
+    display: block;
+  }
+  /* Frozen off screen and in a hidden tab. */
+  html:not([data-ambient-no-observer]) .ambient:not([data-ambient-active]) *,
+  html[data-tab-hidden] .ambient * {
+    animation-play-state: paused !important;
+  }
+  /* The crown glow may spill just past the ribbon box. */
+  .ambient--unclipped {
+    overflow: visible;
+  }
+  /* Phones and small tablets animate fewer particles. */
+  @media (width < 768px) {
+    .ambient-particle--desktop {
+      display: none;
+    }
+  }
+
+  /* Home desktop: the painting is width-fitted to the window (cover on
+     16:9 and wider, centred; contain on taller windows, bottom-anchored), so
+     the layer is drawn as the painting's own box inside .home-scene. */
+  .ambient--home-art {
+    inset: auto 0;
+    top: 50%;
+    width: 100%;
+    aspect-ratio: 1672 / 941;
+    translate: 0 -50%;
+  }
+  @media (width >= 1280px) and (aspect-ratio < 1672 / 941),
+    (width >= 1024px) and (orientation: landscape) and (aspect-ratio < 1672 / 941) {
+    .ambient--home-art {
+      top: auto;
+      bottom: 0;
+      translate: none;
+    }
+  }
+
+  /* Glows: soft light over lit windows, lanterns, the shield, the portal. */
+  .ambient-glow {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    --glow: var(--color-ambient-warm);
+    --glow-core: 75%;
+    --glow-mid: 32%;
+    background: radial-gradient(
+      closest-side,
+      color-mix(in srgb, var(--glow) var(--glow-core), transparent) 0%,
+      color-mix(in srgb, var(--glow) var(--glow-mid), transparent) 55%,
+      transparent 100%
+    );
+    mix-blend-mode: screen;
+    opacity: var(--ambient-glow-min);
+  }
+  .ambient-glow--cyan {
+    --glow: var(--color-ambient-cyan);
+  }
+  /* The portal halo stays gentle: it must not tint the stone frame. */
+  .ambient-glow--purple {
+    --glow: var(--color-ambient-purple);
+    --glow-core: 42%;
+    --glow-mid: 14%;
+  }
+  .ambient-glow--gold {
+    --glow: var(--color-gold-light);
+  }
+  .ambient-glow--flicker {
+    animation: ambient-flicker var(--ambient-flicker) ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+  .ambient-glow--breathe {
+    animation: ambient-breathe var(--ambient-breathe) ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+
+  /* Waterfall highlights: crisp light dashes falling inside each fall. */
+  .ambient-stream {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    overflow: hidden;
+    opacity: 0.55;
+    mask-image: linear-gradient(
+      180deg,
+      transparent 0,
+      black 10%,
+      black 78%,
+      transparent 100%
+    );
+  }
+  .ambient-stream__flow {
+    position: absolute;
+    inset: -100% 0 0;
+    display: flex;
+    flex-direction: column;
+    animation: ambient-stream var(--ambient-stream) linear infinite;
+    animation-delay: var(--delay);
+  }
+  .ambient-stream__tile {
+    display: block;
+    width: 100%;
+    height: 50%;
+    flex: none;
+    fill: var(--color-ambient-water);
+  }
+
+  /* Particles: petals fall and sway; embers, motes and sparks rise. */
+  .ambient-particle {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    height: var(--size);
+    opacity: 0;
+    animation: ambient-rise var(--dur) linear infinite;
+    animation-delay: var(--delay);
+  }
+  .ambient-particle--petal {
+    background: var(--color-ambient-petal);
+    animation-name: ambient-fall;
+  }
+  .ambient-particle--ember {
+    background: var(--color-ambient-ember);
+  }
+  .ambient-particle--spark {
+    background: var(--color-ambient-violet);
+  }
+  .ambient-particle--mote {
+    background: var(--color-cream);
+  }
+
+  /* Sparkles: a four-point pixel star that twinkles now and then. */
+  .ambient-sparkle {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--size);
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background: var(--color-gold-light);
+    clip-path: polygon(
+      50% 0,
+      60% 40%,
+      100% 50%,
+      60% 60%,
+      50% 100%,
+      40% 60%,
+      0 50%,
+      40% 40%
+    );
+    opacity: 0;
+    animation: ambient-twinkle var(--ambient-twinkle) ease-in-out infinite;
+    animation-delay: var(--delay);
+  }
+
+  /* Trophy shimmer: a soft light band crossing the cup now and then, masked
+     by the painting's own alpha so it only lights the gold. */
+  .ambient-sweep {
+    position: absolute;
+    inset: 0;
+    mask-image: var(--mask, none);
+    mask-size: 100% 100%;
+    mask-repeat: no-repeat;
+  }
+  .ambient-sweep__clip {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    overflow: hidden;
+    /* Feathered edges: the band never shows its clip box. */
+    mask-image: radial-gradient(closest-side, black 55%, transparent 100%);
+  }
+  .ambient-sweep__band {
+    position: absolute;
+    top: -20%;
+    bottom: -20%;
+    left: -40%;
+    width: 34%;
+    background: linear-gradient(
+      100deg,
+      transparent 0%,
+      color-mix(in srgb, var(--color-cream) 70%, transparent) 50%,
+      transparent 100%
+    );
+    mix-blend-mode: screen;
+    animation: ambient-sweep var(--ambient-sweep) ease-in-out infinite;
+  }
+
+  /* Portal energy: a slow purple swirl inside the portal only. */
+  .ambient-swirl {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    width: var(--w);
+    height: var(--h);
+    overflow: hidden;
+    mix-blend-mode: screen;
+    opacity: 0.38;
+    /* Feathered, so the swirl melts into the painted spiral's edges. */
+    mask-image: radial-gradient(closest-side, black 62%, transparent 100%);
+  }
+  .ambient-swirl__energy {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    width: 230%;
+    aspect-ratio: 1;
+    translate: -50% -50%;
+    background:
+      radial-gradient(
+        closest-side,
+        color-mix(in srgb, var(--color-ambient-violet) 30%, transparent),
+        transparent 60%
+      ),
+      conic-gradient(
+        from 0deg,
+        transparent 0deg,
+        color-mix(in srgb, var(--color-ambient-purple) 70%, transparent) 40deg,
+        transparent 95deg,
+        color-mix(in srgb, var(--color-ambient-violet) 55%, transparent) 150deg,
+        transparent 205deg,
+        color-mix(in srgb, var(--color-ambient-purple) 70%, transparent) 260deg,
+        transparent 315deg
+      );
+    animation: ambient-swirl var(--ambient-swirl) linear infinite;
+  }
+
+  /* A project card's lights zoom with its illustration on hover. */
+  .project-card .ambient {
+    transition: scale calc(var(--ix-hover) * 1.6) var(--ix-ease);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .project-card:hover .ambient {
+      scale: var(--ix-zoom);
+    }
+  }
+}
+
+@keyframes ambient-flicker {
+  0%,
+  100% {
+    opacity: var(--ambient-glow-min);
+  }
+  18% {
+    opacity: var(--ambient-glow-max);
+  }
+  32% {
+    opacity: calc(var(--ambient-glow-max) * 0.8);
+  }
+  51% {
+    opacity: var(--ambient-glow-max);
+  }
+  67% {
+    opacity: calc(var(--ambient-glow-min) * 1.25);
+  }
+  84% {
+    opacity: calc(var(--ambient-glow-max) * 0.92);
+  }
+}
+@keyframes ambient-breathe {
+  0%,
+  100% {
+    opacity: var(--ambient-glow-min);
+    transform: scale(0.96);
+  }
+  50% {
+    opacity: var(--ambient-glow-max);
+    transform: scale(1.04);
+  }
+}
+@keyframes ambient-stream {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(0, 50%, 0);
+  }
+}
+@keyframes ambient-fall {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0);
+  }
+  10% {
+    opacity: var(--ambient-particle-opacity);
+  }
+  50% {
+    transform: translate3d(
+      calc(var(--dx) * 0.4 + 1.4cqw),
+      calc(var(--dy) * 0.5),
+      0
+    );
+  }
+  88% {
+    opacity: calc(var(--ambient-particle-opacity) * 0.85);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0);
+  }
+}
+@keyframes ambient-rise {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  15% {
+    opacity: var(--ambient-particle-opacity);
+  }
+  70% {
+    opacity: calc(var(--ambient-particle-opacity) * 0.7);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(0.5);
+  }
+}
+@keyframes ambient-twinkle {
+  0%,
+  14%,
+  100% {
+    opacity: 0;
+    transform: scale(0.2);
+  }
+  7% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes ambient-sweep {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  24%,
+  100% {
+    transform: translate3d(480%, 0, 0);
+  }
+}
+@keyframes ambient-swirl {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   *,
@@ -1726,6 +2100,13 @@
   }
   .pixel-press:active .pixel-box {
     --box-bevel-depth: 3px;
+  }
+  /* Ambient environment (M8.3): never displayed (artwork stays as is). */
+  .ambient {
+    display: none !important;
+  }
+  .motion-toggle {
+    display: none !important;
   }
   .nav-indicator,
   .nav-indicator--rail,

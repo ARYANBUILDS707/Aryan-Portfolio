@@ -6,6 +6,7 @@ import { PixelHeading } from "@/components/ui/PixelHeading";
 import { ProjectCategory } from "./ProjectCategory";
 import { ProjectDetails } from "./ProjectDetails";
 import { projectArt } from "./projectArt";
+import { SceneAmbient } from "@/components/scene/SceneAmbient";
 
 interface ProjectCardProps {
   project: Project;
@@ -32,6 +33,8 @@ export function ProjectCard({ project }: ProjectCardProps) {
           sizes="(min-width: 1280px) 28vw, (min-width: 768px) 46vw, 92vw"
           className="project-card__art object-cover"
         />
+        {/* Localised light: shield, doorway and lanterns, shopfront. */}
+        <SceneAmbient scene={project.slug} />
       </div>
 
       <div className="flex flex-1 flex-col items-center px-[max(16px,calc(var(--u)*26))] pt-[max(14px,calc(var(--u)*18))] pb-[max(18px,calc(var(--u)*26))] text-center">

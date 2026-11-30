@@ -2,6 +2,7 @@ import { site } from "@/content/site";
 import { BrandMark } from "@/components/ui/BrandMark";
 import { HeaderCta } from "./HeaderCta";
 import { MobileMenu } from "./MobileMenu";
+import { MotionToggle } from "./MotionToggle";
 import { NavLinks } from "./NavLinks";
 
 /*
@@ -34,6 +35,7 @@ export function SiteHeader() {
       </nav>
 
       <div className="ml-auto flex items-center gap-3 xl:ml-0">
+        <MotionToggle className="hidden sm:inline-flex" />
         <HeaderCta className="hidden sm:inline-flex" />
         <MobileMenu />
       </div>
